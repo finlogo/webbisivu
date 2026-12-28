@@ -1,6 +1,6 @@
 {
   "settings": {
-    "versio": "v0.95.16-testi",
+    "versio": "v0.95.17-testi",
     "pvm": "29.12.2026",
     "pel_soittolista": "https://www.youtube.com/playlist?list=PLZZB9dkx7LwY",
     "courier_soittolista": "https://www.youtube.com/playlist?list=PLApRUPya0x1Q",
@@ -20,7 +20,7 @@
       "info": "Jokerit -kannattajaversio",
       "genre": "Melodic Rave Trance",
       "radio": {
-        "id": "",
+        "id": "wHiKW-2JF_U",
         "bpm": "139",
         "time": "3:49",
         "available": true
