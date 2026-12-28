@@ -767,8 +767,8 @@
     mobileQuery.addEventListener?.('change', syncMobileDesc);
   }
 
-  /* === Yläbannerin animoitu ääniaalto (70 BPM lepotila -> kappaleen BPM toistossa) === */
-  const IDLE_BPM = 70;
+  /* === Yläbannerin animoitu ääniaalto (60 BPM lepotila -> kappaleen BPM toistossa) === */
+  const IDLE_BPM = 60;
   let waveTrackBpm = 100;
   let waveIsPlaying = false;
   let waveEnabled = true;
@@ -916,14 +916,14 @@
     }
 
     let currentBpm = IDLE_BPM;
-    let energy = 0.68;
+    let energy = 0.60;
     let beatPhase = 0;
     let flowPhase = 0;
     let lastTs = 0;
 
     function drawFrame(dt) {
       const targetBpm = waveIsPlaying ? waveTrackBpm : IDLE_BPM;
-      const targetEnergy = waveIsPlaying ? 1.05 : 0.68;
+      const targetEnergy = waveIsPlaying ? 1.10 : 0.60;
       const k = Math.min(1, dt * 2.8);
       currentBpm += (targetBpm - currentBpm) * k;
       energy += (targetEnergy - energy) * k;
