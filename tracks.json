@@ -1,6 +1,6 @@
 {
   "settings": {
-    "versio": "v0.95.17-testi",
+    "versio": "v0.95.18-testi",
     "pvm": "29.12.2026",
     "pel_soittolista": "https://www.youtube.com/playlist?list=PLZZB9dkx7LwY",
     "courier_soittolista": "https://www.youtube.com/playlist?list=PLApRUPya0x1Q",
@@ -146,6 +146,7 @@
       "textEn": "The opening track kicks off the Friday morning flight from Helsinki to London — nearly two decades of football, pubs, and British culture as three friends' annual tradition.\n\nA warm octave mandolin, clean British electric guitar, and driving acoustic rhythm launch the album with a lively swing.",
       "mobileEn": "The Friday flight from Helsinki to London and nearly two decades of football, pubs, and British culture driven by octave mandolin and guitars.",
       "info": "Helsinki → Lontoo",
+      "infoEn": "Helsinki → London",
       "genre": "Octave Mandolin Pub Roots",
       "videoId": "",
       "bpm": "109",
@@ -170,6 +171,7 @@
       "textEn": "The best moments of matchday start two hours before kickoff in the neighborhood pubs near the ground. London Pride and Strongbow make the rounds as anticipation builds at an unhurried pace.\n\nColors stay neutral — only at West Ham home games does a friend wear his familiar shirt.",
       "mobileEn": "Two hours before kickoff in a corner pub near the stadium: London Pride, Strongbow, and the unhurried matchday buildup.",
       "info": "Länsi- & Itä-Lontoo",
+      "infoEn": "West & East London",
       "genre": "Warm Pub Folk Ballad",
       "videoId": "",
       "bpm": "90",

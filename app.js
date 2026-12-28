@@ -67,6 +67,21 @@
   const I18N = {
     fi: {
       brand: 'TOMMI VÄNNINEN | MUSIIKKI × AI',
+      pageTitle: 'Tommi Vänninen | Musiikki × AI',
+      aboutClose: 'Sulje tietokupla',
+      videoSoon: 'Video tulossa YouTubeen',
+      noRadio: 'Ei saatavilla perusversiona',
+      emptyPlPel: 'Pelipäivä-soittolistan linkkiä ei ole vielä lisätty',
+      emptyPlCourier: 'Night Courier -soittolistan linkkiä ei ole vielä lisätty',
+      emptyPlLondon: 'London Nights -soittolistan linkkiä ei ole vielä lisätty',
+      navAlbums: 'Albumit',
+      navCourier: 'Night Courier -kappaleet',
+      navLondon: 'London Nights -kappaleet',
+      navPel: 'Pelipäivän versiot',
+      prevTrack: 'Edellinen kappale',
+      nextTrack: 'Seuraava kappale',
+      prevVer: 'Edellinen versio',
+      nextVer: 'Seuraava versio',
       h1: 'Tervetuloa musiikkimatkalle!',
       aboutBtn: 'Tietoa musiikkisivustosta',
       aboutP1: 'Tällä sivulla julkaisen tekoälyavusteisesti tekemiäni albumeita, tarinallisia kokonaisuuksia ja kappaleiden eri tulkintoja.',
@@ -122,6 +137,21 @@
     },
     en: {
       brand: 'TOMMI VÄNNINEN | MUSIC × AI',
+      pageTitle: 'Tommi Vänninen | Music × AI',
+      aboutClose: 'Close info popup',
+      videoSoon: 'Video coming to YouTube',
+      noRadio: 'Not available as Radio Edit',
+      emptyPlPel: 'Pelipäivä playlist link has not been added yet',
+      emptyPlCourier: 'Night Courier playlist link has not been added yet',
+      emptyPlLondon: 'London Nights playlist link has not been added yet',
+      navAlbums: 'Albums',
+      navCourier: 'Night Courier tracks',
+      navLondon: 'London Nights tracks',
+      navPel: 'Pelipäivä versions',
+      prevTrack: 'Previous track',
+      nextTrack: 'Next track',
+      prevVer: 'Previous version',
+      nextVer: 'Next version',
       h1: 'Welcome to the Musical Journey!',
       aboutBtn: 'About this Music Site',
       aboutP1: 'On this site I share AI-assisted albums, story-driven concept releases, and alternate musical interpretations of my songs.',
@@ -276,17 +306,17 @@
         document.createTextNode(settings.pvm || '')
       );
     }
-    renderPlaylistButton('pel-playlist-wrap', settings.pel_soittolista, 'Pelipäivä-soittolistan linkkiä ei ole vielä lisätty', {
+    renderPlaylistButton('pel-playlist-wrap', settings.pel_soittolista, T().emptyPlPel, {
       btnId: 'pel-playlist-embed-btn',
       getActive: () => pelPlaylistMode,
       onToggle: () => { pelPlaylistMode = !pelPlaylistMode; updatePel(); }
     });
-    renderPlaylistButton('courier-playlist-wrap', settings.courier_soittolista, 'Night Courier -soittolistan linkkiä ei ole vielä lisätty', {
+    renderPlaylistButton('courier-playlist-wrap', settings.courier_soittolista, T().emptyPlCourier, {
       btnId: 'courier-playlist-embed-btn',
       getActive: () => courierPlaylistMode,
       onToggle: () => { courierPlaylistMode = !courierPlaylistMode; updateCourier(); }
     });
-    renderPlaylistButton('london-playlist-wrap', settings.london_soittolista, 'London Nights -soittolistan linkkiä ei ole vielä lisätty', {
+    renderPlaylistButton('london-playlist-wrap', settings.london_soittolista, T().emptyPlLondon, {
       btnId: 'london-playlist-embed-btn',
       getActive: () => londonPlaylistMode,
       onToggle: () => { londonPlaylistMode = !londonPlaylistMode; updateLondon(); }
@@ -303,16 +333,18 @@
 
   function video(element, id, title) {
     const nextId = id || '';
-    if (nextId && element.dataset.videoId === nextId && element.querySelector('iframe')) return;
-    element.dataset.videoId = nextId;
+    const key = nextId ? nextId + ':' + lang : '';
+    if (key && element.dataset.videoId === key && element.querySelector('iframe')) return;
+    element.dataset.videoId = key;
     element.replaceChildren();
+    waveSetPlaying(false);
     if (!nextId) {
       const box = document.createElement('div');
       box.className = 'placeholder';
       const heading = document.createElement('strong');
       heading.textContent = title;
       const note = document.createElement('span');
-      note.textContent = 'Video tulossa YouTubeen';
+      note.textContent = T().videoSoon;
       box.append(heading, note);
       element.append(box);
       return;
@@ -322,14 +354,20 @@
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.allowFullscreen = true;
-    frame.src = isIOS
-      ? playerUrl + '?v=' + encodeURIComponent(nextId)
-      : 'https://www.youtube.com/embed/' + encodeURIComponent(nextId) + '?playsinline=1';
+    if (isIOS) {
+      frame.src = playerUrl + '?v=' + encodeURIComponent(nextId) + '&hl=' + encodeURIComponent(lang);
+    } else {
+      const originParam = (window.location.origin && window.location.origin !== 'null')
+        ? '&origin=' + encodeURIComponent(window.location.origin)
+        : '';
+      frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(nextId) + '?playsinline=1&enablejsapi=1&hl=' + encodeURIComponent(lang) + originParam;
+      frame.addEventListener('load', () => subscribeYtEvents(frame));
+    }
     element.append(frame);
   }
 
   function videoPlaylist(element, listId, title) {
-    const key = 'pl:' + (listId || '');
+    const key = 'pl:' + (listId || '') + ':' + lang;
     if (listId && element.dataset.videoId === key && element.querySelector('iframe')) return;
     element.dataset.videoId = key;
     element.replaceChildren();
@@ -339,7 +377,7 @@
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.allowFullscreen = true;
-    frame.src = playerUrl + '?list=' + encodeURIComponent(listId);
+    frame.src = playerUrl + '?list=' + encodeURIComponent(listId) + '&hl=' + encodeURIComponent(lang);
     element.append(frame);
   }
 
@@ -352,6 +390,8 @@
       const item = pel[s] && pel[s][e];
       const avail = item ? item.available !== false : false;
       btn.disabled = !avail;
+      if (!avail) btn.title = T().noRadio;
+      else btn.removeAttribute('title');
       const nameEl = btn.querySelector('.ln-name');
       if (nameEl) {
         const sLbl = (lang === 'en' ? PEL_LABELS_EN[s] : PEL_LABELS[s]) || s;
@@ -385,6 +425,8 @@
       put('pel-genre', 'Trance / Rock / Choir');
       put('pel-bpm', '139–150');
       put('pel-duration', T().plInfo.pelDur);
+      waveSetTrackBpm(142);
+      waveSetPlaying(true);
       videoPlaylist($('#pel-video'), listId, T().plInfo.pelTitle);
       return;
     }
@@ -401,6 +443,7 @@
     put('pel-genre', selected.genre || selected.name);
     put('pel-bpm', track.bpm);
     put('pel-duration', track.time);
+    waveSetTrackBpm(track.bpm);
     video($('#pel-video'), track.id, 'Pelipäivä – ' + fullHeading);
   }
 
@@ -434,6 +477,8 @@
       put('courier-genre', 'Synthwave / Synth-Pop');
       put('courier-bpm', '112–133');
       put('courier-duration', '15:37');
+      waveSetTrackBpm(122);
+      waveSetPlaying(true);
       videoPlaylist($('#courier-video'), listId, T().plInfo.ncTitle);
       return;
     }
@@ -446,6 +491,7 @@
     put('courier-genre', track.genre || 'Synthwave');
     put('courier-bpm', track.bpm);
     put('courier-duration', track.time);
+    waveSetTrackBpm(track.bpm);
     video($('#courier-video'), track.videoId || '', track.name);
   }
 
@@ -479,6 +525,8 @@
       put('london-genre', 'British Folk & Pub Rock');
       put('london-bpm', '90–112');
       put('london-duration', '48:11');
+      waveSetTrackBpm(105);
+      waveSetPlaying(true);
       videoPlaylist($('#london-video'), listId, T().plInfo.lnTitle);
       return;
     }
@@ -488,10 +536,11 @@
     const lnTxt = (lang === 'en' && track.textEn) ? track.textEn : track.text;
     const lnMob = (lang === 'en' && track.mobileEn) ? track.mobileEn : (lang === 'en' ? lnTxt : (track.mobile || track.text));
     put('london-desc', isMobileLayout() ? lnMob : lnTxt);
-    put('london-info', track.info || '');
+    put('london-info', (lang === 'en' && track.infoEn) ? track.infoEn : (track.info || ''));
     put('london-genre', track.genre || '');
     put('london-bpm', track.bpm || '');
     put('london-duration', track.time || '');
+    waveSetTrackBpm(track.bpm);
     video($('#london-video'), track.videoId || '', num + '. ' + track.name);
   }
 
@@ -505,6 +554,7 @@
     $$('[data-panel]').forEach(panel => {
       panel.hidden = panel.dataset.panel !== album;
     });
+    waveSetPlaying(false);
     if (previous === 'pelipaiva') $('#pel-video').replaceChildren();
     else if (previous === 'london') $('#london-video').replaceChildren();
     else $('#courier-video').replaceChildren();
@@ -642,6 +692,19 @@
     }
     document.documentElement.lang = lang;
     const t = T();
+    document.title = t.pageTitle;
+    if (aboutToggle) { aboutToggle.setAttribute('aria-label', t.aboutBtn); aboutToggle.title = t.aboutBtn; }
+    const abClose = $('#about-close'); if (abClose) abClose.setAttribute('aria-label', t.aboutClose);
+    const tabNav = $('.album-tabs'); if (tabNav) tabNav.setAttribute('aria-label', t.navAlbums);
+    const ncNav = $('.nc-tracks'); if (ncNav) ncNav.setAttribute('aria-label', t.navCourier);
+    const lnNav = $('.london-tracks'); if (lnNav) lnNav.setAttribute('aria-label', t.navLondon);
+    const pelNav = $('.pel-tracks'); if (pelNav) pelNav.setAttribute('aria-label', t.navPel);
+    const ncPrev = $('#nc-prev'); if (ncPrev) ncPrev.setAttribute('aria-label', t.prevTrack);
+    const ncNext = $('#nc-next'); if (ncNext) ncNext.setAttribute('aria-label', t.nextTrack);
+    const lnPrev = $('#ln-prev'); if (lnPrev) lnPrev.setAttribute('aria-label', t.prevTrack);
+    const lnNext = $('#ln-next'); if (lnNext) lnNext.setAttribute('aria-label', t.nextTrack);
+    const pelPrev = $('#pel-prev'); if (pelPrev) pelPrev.setAttribute('aria-label', t.prevVer);
+    const pelNext = $('#pel-next'); if (pelNext) pelNext.setAttribute('aria-label', t.nextVer);
     $$('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     const brand = $('#site-brand'); if (brand) brand.textContent = t.brand;
     const h1 = $('.opening h1'); if (h1) h1.textContent = t.h1;
@@ -703,4 +766,220 @@
     const mobileQuery = window.matchMedia('(max-width:500px)');
     mobileQuery.addEventListener?.('change', syncMobileDesc);
   }
+
+  /* === Yläbannerin animoitu ääniaalto (70 BPM lepotila -> kappaleen BPM toistossa) === */
+  const IDLE_BPM = 70;
+  let waveTrackBpm = 100;
+  let waveIsPlaying = false;
+  let waveEnabled = true;
+
+  function parseBpmValue(raw) {
+    if (typeof raw === 'number' && isFinite(raw) && raw >= 40 && raw <= 220) return raw;
+    const m = String(raw || '').match(/\d+(?:[.,]\d+)?/);
+    if (!m) return 100;
+    const v = parseFloat(m[0].replace(',', '.'));
+    return (isFinite(v) && v >= 40 && v <= 220) ? v : 100;
+  }
+  function waveSetTrackBpm(raw) { waveTrackBpm = parseBpmValue(raw); }
+  function waveSetPlaying(playing) { waveIsPlaying = Boolean(playing); }
+
+  function subscribeYtEvents(frame) {
+    const ping = () => {
+      try {
+        if (!frame || !frame.contentWindow) return;
+        frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), 'https://www.youtube.com');
+        frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'] }), 'https://www.youtube.com');
+      } catch (_) {}
+    };
+    ping();
+    setTimeout(ping, 450);
+  }
+
+  window.addEventListener('message', event => {
+    if (event.origin !== 'https://www.youtube.com' && event.origin !== 'https://www.youtube-nocookie.com') return;
+    let msg = event.data;
+    if (typeof msg === 'string') {
+      try { msg = JSON.parse(msg); } catch (_) { return; }
+    }
+    if (!msg || typeof msg !== 'object') return;
+    let state = null;
+    if (msg.event === 'onStateChange' && typeof msg.info === 'number') state = msg.info;
+    else if (msg.event === 'infoDelivery' && msg.info && typeof msg.info.playerState === 'number') state = msg.info.playerState;
+    if (state === 1) waveSetPlaying(true);
+    else if (state === 0 || state === 2 || state === -1) waveSetPlaying(false);
+  });
+
+  (function initHeaderWave() {
+    const canvas = $('#header-wave');
+    const gearImg = $('#header-gear-img');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    if (gearImg) {
+      gearImg.addEventListener('error', () => {
+        if (gearImg.dataset.fallbackApplied) return;
+        gearImg.dataset.fallbackApplied = '1';
+        waveEnabled = false;
+        canvas.style.display = 'none';
+        gearImg.src = 'img/header-banner.webp';
+      });
+    }
+
+    const CW = 1876, CH = 252, SCALE = 0.95;
+    const xEnd = CW - 16.0;
+    const span = 976.0 * SCALE;
+    const xStart = xEnd - span;
+    const barStep = 18.9 * SCALE;
+    const barW = 9.2 * SCALE;
+    const rad = barW * 0.5;
+    const halfHMult = 61.2 * SCALE;
+    const halfHMax = 73.8 * SCALE;
+    const cy = 130.0;
+    const posX = CW - 348 - 24;
+    const posY = CH - 214 - 12;
+
+    const PALETTE = [
+      [0.00, [34, 211, 238]],
+      [0.28, [56, 152, 245]],
+      [0.56, [129, 140, 248]],
+      [0.80, [192, 76, 232]],
+      [1.00, [230, 58, 201]]
+    ];
+    function samplePalette(t) {
+      const c = Math.max(0, Math.min(1, t));
+      for (let k = 0; k < PALETTE.length - 1; k++) {
+        const [t0, c0] = PALETTE[k], [t1, c1] = PALETTE[k + 1];
+        if (c <= t1) {
+          const f = (c - t0) / Math.max(t1 - t0, 1e-6);
+          return [
+            Math.round(c0[0] + (c1[0] - c0[0]) * f),
+            Math.round(c0[1] + (c1[1] - c0[1]) * f),
+            Math.round(c0[2] + (c1[2] - c0[2]) * f)
+          ];
+        }
+      }
+      return PALETTE[PALETTE.length - 1][1];
+    }
+
+    /* Taustan staattinen pehmeä hehku offscreen-canvakselle */
+    const glowCanvas = document.createElement('canvas');
+    glowCanvas.width = CW; glowCanvas.height = CH;
+    const gctx = glowCanvas.getContext('2d');
+    function drawEllipseGlow(cx, gy, rx, ry, rgb, peakA) {
+      gctx.save();
+      gctx.translate(cx, gy);
+      gctx.scale(1, ry / rx);
+      const grad = gctx.createRadialGradient(0, 0, 0, 0, 0, rx * 1.85);
+      grad.addColorStop(0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${peakA})`);
+      grad.addColorStop(0.5, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(peakA * 0.35).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
+      gctx.fillStyle = grad;
+      gctx.beginPath();
+      gctx.arc(0, 0, rx * 1.85, 0, Math.PI * 2);
+      gctx.fill();
+      gctx.restore();
+    }
+    const cyanX = xStart + (1100.0 - 884.0) * SCALE;
+    drawEllipseGlow(cyanX, CH * 0.52, 240 * SCALE, 80 * SCALE, [34, 211, 238], 0.17);
+    drawEllipseGlow(posX - 80 * SCALE, CH * 0.50, 235 * SCALE, 88 * SCALE, [129, 140, 248], 0.19);
+    drawEllipseGlow(posX + 348 * 0.85, posY + 214 * 0.44, 195 * SCALE, 102 * SCALE, [230, 58, 201], 0.24);
+
+    const bars = [];
+    for (let i = 0, bx = xStart; bx < xEnd; i++, bx += barStep) {
+      const u = (bx - xStart) / (xEnd - xStart);
+      const bassHump   = 0.88 * Math.exp(-Math.pow((u - 0.16) / 0.14, 2));
+      const lowMid     = 0.72 * Math.exp(-Math.pow((u - 0.42) / 0.13, 2));
+      const upperMid   = 0.58 * Math.exp(-Math.pow((u - 0.68) / 0.12, 2));
+      const treblePeak = 0.78 * Math.exp(-Math.pow((u - 0.90) / 0.12, 2));
+      const macro = 0.24 + Math.max(bassHump, lowMid, upperMid, treblePeak);
+      const detail = 0.78 + 0.18 * Math.sin(i * 1.15 + 0.4) + 0.14 * Math.cos(i * 2.05 - 0.6);
+      const leftEdge  = Math.max(0.32, Math.min(1.0, (u + 0.025) / 0.075));
+      const rightEdge = Math.max(0.42, Math.min(1.0, (1.0 - u) / 0.055));
+      const baseHh = Math.max(rad, Math.min(halfHMax, halfHMult * macro * detail * leftEdge * rightEdge));
+      const alpha = Math.min(0.95, 0.84 + 0.12 * macro) * (0.45 + 0.55 * leftEdge) * (0.60 + 0.40 * rightEdge);
+      const colC = samplePalette(u * 0.96 - 0.06);
+      const colO = samplePalette(u * 0.96 + 0.15);
+      const bassW = 0.24 * Math.exp(-Math.pow((u - 0.18) / 0.24, 2)) + 0.08;
+      const midW  = 0.18 * Math.exp(-Math.pow((u - 0.55) / 0.25, 2)) + 0.07;
+      bars.push({
+        i, bx, u, baseHh, alpha, bassW, midW,
+        cMid: `rgba(${Math.min(255, colC[0] + 24)},${Math.min(255, colC[1] + 24)},${Math.min(255, colC[2] + 24)},${alpha.toFixed(3)})`,
+        cOut: `rgba(${colO[0]},${colO[1]},${colO[2]},${alpha.toFixed(3)})`,
+        cGlow: `rgba(${colC[0]},${colC[1]},${colC[2]},${(alpha * 0.42).toFixed(3)})`
+      });
+    }
+
+    function beatEnv(f) {
+      if (f < 0.14) return Math.pow(Math.sin(0.5 * Math.PI * (f / 0.14)), 1.4);
+      return Math.exp(-3.4 * (f - 0.14) / 0.86);
+    }
+
+    let currentBpm = IDLE_BPM;
+    let energy = 0.68;
+    let beatPhase = 0;
+    let flowPhase = 0;
+    let lastTs = 0;
+
+    function drawFrame(dt) {
+      const targetBpm = waveIsPlaying ? waveTrackBpm : IDLE_BPM;
+      const targetEnergy = waveIsPlaying ? 1.05 : 0.68;
+      const k = Math.min(1, dt * 2.8);
+      currentBpm += (targetBpm - currentBpm) * k;
+      energy += (targetEnergy - energy) * k;
+
+      beatPhase = (beatPhase + (currentBpm / 60.0) * dt) % 10000;
+      flowPhase = (flowPhase + (currentBpm / 100.0) * dt * 1.85) % (Math.PI * 200);
+
+      const kick = beatEnv(beatPhase % 1.0);
+      const snare = beatEnv((beatPhase + 0.5) % 1.0);
+
+      ctx.clearRect(0, 0, CW, CH);
+      ctx.drawImage(glowCanvas, 0, 0);
+
+      for (let idx = 0; idx < bars.length; idx++) {
+        const b = bars[idx];
+        const wave1 = 0.14 * Math.sin(flowPhase * 1.65 - b.u * 8.0);
+        const wave2 = 0.10 * Math.sin(flowPhase * 2.75 + b.u * 12.5 + b.i * 0.65);
+        const pulse = b.bassW * (kick - 0.35) + b.midW * (snare - 0.35) * 0.65;
+        const mod = 0.96 + (wave1 + wave2 + pulse) * energy;
+        const hh = Math.max(rad + 1.0, Math.min(halfHMax * 1.08, b.baseHh * mod));
+
+        const x = b.bx - rad;
+        const y = cy - hh;
+        const h = hh * 2;
+        const grad = ctx.createLinearGradient(0, y, 0, y + h);
+        grad.addColorStop(0, b.cOut);
+        grad.addColorStop(0.5, b.cMid);
+        grad.addColorStop(1, b.cOut);
+
+        ctx.shadowColor = b.cGlow;
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, h, rad);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+    }
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      drawFrame(0);
+      return;
+    }
+
+    function tick(ts) {
+      if (!waveEnabled) return;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+      if (!document.hidden && !isMobileLayout()) {
+        drawFrame(dt);
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
 })();
