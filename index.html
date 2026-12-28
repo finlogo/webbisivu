@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#090d17">
+  <title>Tommi Vänninen | Musiikki × AI</title>
+  <meta name="description" content="Tommi Vänninen | Musiikki × AI — tekoälyavusteisesti toteutettuja albumeita, tarinallisia kokonaisuuksia ja kappaleiden eri tulkintoja.">
+  <link rel="canonical" href="https://music.vanninen.org/">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://music.vanninen.org/">
+  <meta property="og:title" content="Tommi Vänninen | Musiikki × AI">
+  <meta property="og:description" content="Tekoälyavusteisesti toteutettuja albumeita, tarinallisia kokonaisuuksia ja kappaleiden eri tulkintoja — London Nights, Night Courier ja Pelipäivä.">
+  <meta property="og:image" content="https://music.vanninen.org/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tommi Vänninen | Musiikki × AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tommi Vänninen | Musiikki × AI">
+  <meta name="twitter:description" content="Tekoälyavusteisesti toteutettuja albumeita, tarinallisia kokonaisuuksia ja kappaleiden eri tulkintoja — London Nights, Night Courier ja Pelipäivä.">
+  <meta name="twitter:image" content="https://music.vanninen.org/img/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=0.95.15">
+</head>
+<body>
+<div id="tommi-music">
+<div class="wrap">
+    <header>
+      <div class="brand" id="site-brand">TOMMI VÄNNINEN | MUSIIKKI × AI</div>
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Kieli / Language">
+          <button type="button" class="lang-btn" data-lang="fi" aria-pressed="true" title="Suomi"><svg class="flag-ico" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#fff"/><rect x="5" width="3" height="12" fill="#003580"/><rect y="4.5" width="18" height="3" fill="#003580"/></svg><span>FI</span></button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English"><svg class="flag-ico" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#012169"/><path d="M0 0L18 12M18 0L0 12" stroke="#fff" stroke-width="2.4"/><path d="M0 0L18 12M18 0L0 12" stroke="#C8102E" stroke-width="1.2"/><path d="M9 0V12M0 6H18" stroke="#fff" stroke-width="4"/><path d="M9 0V12M0 6H18" stroke="#C8102E" stroke-width="2.4"/></svg><span>EN</span></button>
+        </div>
+        <div class="about-wrap">
+          <button type="button" id="about-toggle" class="about-toggle" aria-expanded="false" aria-controls="about-popover" aria-label="Tietoa musiikkisivustosta" title="Tietoa musiikkisivustosta">
+            <span class="about-icon" aria-hidden="true">ⓘ</span>
+            <span class="about-label">Tietoa musiikkisivustosta</span>
+          </button>
+          <div id="about-popover" class="about-popover" hidden>
+            <div class="about-head">
+              <strong>Tietoa musiikkisivustosta</strong>
+              <button type="button" id="about-close" class="about-close" aria-label="Sulje tietokupla">×</button>
+            </div>
+            <p>Tällä sivulla julkaisen tekoälyavusteisesti tekemiäni albumeita, tarinallisia kokonaisuuksia ja kappaleiden eri tulkintoja.</p>
+            <p>Uudet työkalut antavat mahdollisuuden viedä musiikilliset ideat, muistot ja vaikutteet pidemmälle kuin koskaan aiemmin — yksittäisestä kappaleesta aina valmiiksi levyksi. Tervetuloa kuuntelemaan!</p>
+            <p style="margin-top:8px;">Email: <a href="mailto:info@vanninen.org" style="color:var(--cyan);text-decoration:none;">info@vanninen.org</a></p>
+          </div>
+        </div>
+        <div class="version" id="site-version"></div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <div class="hero-stage">
+        <img class="header-banner" src="img/header-banner.webp" alt="" aria-hidden="true">
+        <div class="opening">
+          <h1>Tervetuloa musiikkimatkalle!</h1>
+        </div>
+        <nav class="album-tabs" role="tablist" aria-label="Albumit">
+          <button type="button" class="album-tab" data-album="london" role="tab" aria-selected="true">London Nights</button>
+          <button type="button" class="album-tab" data-album="courier" role="tab" aria-selected="false">Night Courier</button>
+          <button type="button" class="album-tab" data-album="pelipaiva" role="tab" aria-selected="false">Jokerit</button>
+          <button type="button" class="album-tab" disabled>Tulossa</button>
+        </nav>
+      </div>
+
+      <section class="album-panel" data-panel="courier" role="tabpanel" hidden>
+        <div class="album-head courier">
+          <div class="album-heading">
+            <div class="album-title-group">
+              <div class="kicker">Instrumental Saga</div>
+              <h2>Night Courier</h2>
+            </div>
+            <button type="button" class="album-copy-toggle" aria-expanded="false"><span class="toggle-txt">Tyyli &amp; tarina</span> <span class="chev" aria-hidden="true">▾</span></button>
+          </div>
+          <div class="album-copy">
+            <div class="head-box">
+              <div class="head-box-label">Musiikillinen tyyli</div>
+              <p>Neljä instrumentaalista kappaletta, joita yhdistää sama tunnistettava pääsävelmä. Kokonaisuus yhdistelee 80-luvun syntikkapohjaista poppia, tummia ja jännitteisiä elektronisia sävyjä sekä sinfonista finaalia — jokainen osa tuo yön tunnelmaan oman tyylinsä.</p>
+            </div>
+            <div class="head-box">
+              <div class="head-box-label">Tarina &amp; tunnelma</div>
+              <p>Elokuvallinen tarina kulkee auringonlaskusta sateisten katujen kiihkeään sykkeeseen ja yön pimeiden tuntien sekä aamunkoiton jännityksen kautta auringonnousun maaliin. Neljä kappaletta. Yksi yö. Yksi matka.</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="nc-tracks" aria-label="Night Courier -kappaleet">
+          <div class="ln-side">
+            <div class="ln-side-label">Night Courier Saga osat I-IV</div>
+            <button type="button" class="ln-track-btn" data-episode="0" aria-pressed="true"><span class="ln-num">01</span><span class="ln-name">Midnight Run (Part I)</span><span class="ln-dur">3:59</span></button>
+            <button type="button" class="ln-track-btn" data-episode="1" aria-pressed="false"><span class="ln-num">02</span><span class="ln-name">Neon Blackout (Part II)</span><span class="ln-dur">3:40</span></button>
+            <button type="button" class="ln-track-btn" data-episode="2" aria-pressed="false"><span class="ln-num">03</span><span class="ln-name">Dawn Signal (Part III)</span><span class="ln-dur">3:58</span></button>
+            <button type="button" class="ln-track-btn" data-episode="3" aria-pressed="false"><span class="ln-num">04</span><span class="ln-name">Sunrise Horizon (Part IV)</span><span class="ln-dur">4:00</span></button>
+          </div>
+          <div class="ln-side nc-empty-col" aria-hidden="true">
+            <div class="ln-side-label" aria-hidden="true">&nbsp;</div>
+            <div class="nc-empty-slot"><span class="ln-num">—</span><span>&nbsp;</span><span>&nbsp;</span></div>
+            <div class="nc-empty-slot"><span class="ln-num">—</span><span>&nbsp;</span><span>&nbsp;</span></div>
+            <div class="nc-empty-slot"><span class="ln-num">—</span><span>&nbsp;</span><span>&nbsp;</span></div>
+            <div class="nc-empty-slot"><span class="ln-num">—</span><span>&nbsp;</span><span>&nbsp;</span></div>
+          </div>
+        </nav>
+
+        <div class="card">
+          <div class="player-grid">
+            <div class="video-side">
+              <div class="ln-mobile-bar">
+                <button type="button" class="ln-nav-btn" id="nc-prev" aria-label="Edellinen kappale">←</button>
+                <div class="ln-mobile-title" id="courier-mobile-heading" aria-live="polite"></div>
+                <button type="button" class="ln-nav-btn" id="nc-next" aria-label="Seuraava kappale">→</button>
+              </div>
+              <div class="video" id="courier-video"></div>
+              <div id="courier-playlist-wrap">
+                <a class="playlist" href="https://www.youtube.com/playlist?list=PLApRUPya0x1Q" target="_blank" rel="noopener noreferrer">Avaa YouTubessa ↗</a>
+              </div>
+            </div>
+            <div class="info-side">
+              <div class="ln-track-heading" id="courier-title"></div>
+              <div class="description" id="courier-desc"></div>
+              <div class="stats">
+                <div class="stat"><small>Info</small><span id="courier-info"></span></div>
+                <div class="stat"><small>Genre</small><span id="courier-genre"></span></div>
+                <div class="stat"><small>Tempo (BPM)</small><span id="courier-bpm"></span></div>
+                <div class="stat"><small>Kesto</small><span id="courier-duration"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="story">
+          <strong>Night Courier: The Story</strong>
+          <p id="courier-story-text">Tulossa myöhemmin.</p>
+        </div>
+      </section>
+
+      <section class="album-panel" data-panel="london" role="tabpanel">
+        <div class="album-head london">
+          <div class="album-heading">
+            <div class="album-title-group">
+              <div class="kicker">British Folk &amp; Pub Rock</div>
+              <h2>London Nights</h2>
+            </div>
+            <button type="button" class="album-copy-toggle" aria-expanded="false"><span class="toggle-txt">Tyyli &amp; tarina</span> <span class="chev" aria-hidden="true">▾</span></button>
+          </div>
+          <div class="album-copy">
+            <div class="head-box">
+              <div class="head-box-label">Musiikillinen tyyli</div>
+              <p>Levy on tehty hyödyntäen erilaisia brittiläisen pubimusiikin, folkin ja akustisen countryn tyylejä. Vauhdikkaat pubikappaleet ja kiireettömät balladit vuorottelevat, ja yhteinen akustinen soundi sekä lämmin lauluääni kuljettavat iltaa eteenpäin.</p>
+            </div>
+            <div class="head-box">
+              <div class="head-box-label">Tarina &amp; tunnelma</div>
+              <p>Kymmenen tarinaa perinteisistä pitkän viikonlopun jalkapallomatkoista Lontooseen. Kappaleet vievät pelipäivien futiskohtaamisista ja viikonlopun tapahtumista kaupungin sykkeeseen sekä pubitunnelman aistimiseen ennen kotiinlähtöä.</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="london-tracks" aria-label="London Nights -kappaleet">
+          <div class="ln-side">
+            <div class="ln-side-label"><span class="ln-label-pc">Kappaleet 01–05</span><span class="ln-label-mob">Kappaleet 01–10</span></div>
+            <button type="button" class="ln-track-btn" data-london="0" aria-pressed="true"><span class="ln-num">01</span><span class="ln-name">London Nights – Year After Year</span><span class="ln-dur">4:27</span></button>
+            <button type="button" class="ln-track-btn" data-london="1" aria-pressed="false"><span class="ln-num">02</span><span class="ln-name">Tap the Oyster</span><span class="ln-dur">4:17</span></button>
+            <button type="button" class="ln-track-btn" data-london="2" aria-pressed="false"><span class="ln-num">03</span><span class="ln-name">Two Hours Before Kickoff</span><span class="ln-dur">5:05</span></button>
+            <button type="button" class="ln-track-btn" data-london="3" aria-pressed="false"><span class="ln-num">04</span><span class="ln-name">Friends in the Away End</span><span class="ln-dur">4:25</span></button>
+            <button type="button" class="ln-track-btn" data-london="4" aria-pressed="false"><span class="ln-num">05</span><span class="ln-name">Waiting at the Argyll Arms</span><span class="ln-dur">4:18</span></button>
+          </div>
+          <div class="ln-side">
+            <div class="ln-side-label">Kappaleet 06–10</div>
+            <button type="button" class="ln-track-btn" data-london="5" aria-pressed="false"><span class="ln-num">06</span><span class="ln-name">Spitfires, Steel & Stone</span><span class="ln-dur">5:37</span></button>
+            <button type="button" class="ln-track-btn" data-london="6" aria-pressed="false"><span class="ln-num">07</span><span class="ln-name">West End to Stratford Lights</span><span class="ln-dur">4:49</span></button>
+            <button type="button" class="ln-track-btn" data-london="7" aria-pressed="false"><span class="ln-num">08</span><span class="ln-name">Wrong-Shaped Ball (Trains & Detours)</span><span class="ln-dur">5:12</span></button>
+            <button type="button" class="ln-track-btn" data-london="8" aria-pressed="false"><span class="ln-num">09</span><span class="ln-name">Ghosts of the Old Grounds</span><span class="ln-dur">4:56</span></button>
+            <button type="button" class="ln-track-btn" data-london="9" aria-pressed="false"><span class="ln-num">10</span><span class="ln-name">Three Nights, One More Round</span><span class="ln-dur">5:05</span></button>
+          </div>
+        </nav>
+
+        <div class="card">
+          <div class="player-grid">
+            <div class="video-side">
+              <div class="ln-mobile-bar">
+                <button type="button" class="ln-nav-btn" id="ln-prev" aria-label="Edellinen kappale">←</button>
+                <div class="ln-mobile-title" id="london-mobile-heading" aria-live="polite"></div>
+                <button type="button" class="ln-nav-btn" id="ln-next" aria-label="Seuraava kappale">→</button>
+              </div>
+              <div class="video" id="london-video"></div>
+              <div id="london-playlist-wrap"></div>
+            </div>
+            <div class="info-side">
+              <div class="ln-track-heading" id="london-title"></div>
+              <div class="description" id="london-desc"></div>
+              <div class="stats">
+                <div class="stat"><small>Info</small><span id="london-info"></span></div>
+                <div class="stat"><small>Genre</small><span id="london-genre"></span></div>
+                <div class="stat"><small>Tempo (BPM)</small><span id="london-bpm"></span></div>
+                <div class="stat"><small>Kesto</small><span id="london-duration"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="story">
+          <strong>London Nights: The Story</strong>
+          <p id="london-story-text">Lähes kaksi vuosikymmentä Lontoon jalkapallomatkoja, kymmeniä otteluita, yli 20 brittiseuraa ja toistakymmentä stadionia, tutut kulmapubit sekä kolmen ystävän vuosittainen pitkän viikonlopun perinne koottuna yhdeksi 10 kappaleen albumiksi (kokonaiskesto 48:11).</p>
+        </div>
+      </section>
+
+      <section class="album-panel" data-panel="pelipaiva" role="tabpanel" hidden>
+        <div class="album-head pelipaiva">
+          <div class="album-heading">
+            <div class="album-title-group">
+              <div class="kicker">Jokerit Edition</div>
+              <h2>Pelipäivä</h2>
+            </div>
+            <button type="button" class="album-copy-toggle" aria-expanded="false"><span class="toggle-txt">Tyyli &amp; tarina</span> <span class="chev" aria-hidden="true">▾</span></button>
+          </div>
+          <div class="album-copy">
+            <div class="head-box">
+              <div class="head-box-label">Musiikillinen tyyli</div>
+              <p>Sama Jokerit-henkinen kappale herää eloon neljänä erilaisena musiikillisena tulkintana — energisestä rave-trancesta ja areenarockista aina melodiseen tranceen ja juhlalliseen kuoroversioon. Tarjolla on sekä napakoita perus- että pitkäversioita.</p>
+            </div>
+            <div class="head-box">
+              <div class="head-box-label">Tarina &amp; tunnelma</div>
+              <p>Pelipäivän odotusta, punakeltaista fiilistä ja oikean tunnelman hakemista ennen kiekon pudotusta. Tehty jokerikannattajalle kuunneltavaksi silloin, kun pelipäivä kutsuu — valitse alta juuri sen illan tunnelmaan sopiva versio.</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="pel-tracks" aria-label="Pelipäivän versiot">
+          <div class="ln-side">
+            <div class="ln-side-label">Perusversiot</div>
+            <button type="button" class="pel-track-btn" data-pel-style="energinen" data-pel-edit="radio" aria-pressed="false"><span class="ln-num">01</span><span class="ln-name">Energinen - perusversio</span><span class="ln-dur">3:49</span></button>
+            <button type="button" class="pel-track-btn" data-pel-style="rokkaava" data-pel-edit="radio" aria-pressed="false" disabled title="Ei saatavilla perusversiona"><span class="ln-num">02</span><span class="ln-name">Rokkaava - perusversio</span><span class="ln-dur">—</span></button>
+            <button type="button" class="pel-track-btn" data-pel-style="melodinen" data-pel-edit="radio" aria-pressed="false"><span class="ln-num">03</span><span class="ln-name">Melodinen - perusversio</span><span class="ln-dur">3:52</span></button>
+            <button type="button" class="pel-track-btn" data-pel-style="lumoava" data-pel-edit="radio" aria-pressed="false"><span class="ln-num">04</span><span class="ln-name">Lumoava - perusversio</span><span class="ln-dur">3:55</span></button>
+          </div>
+          <div class="ln-side">
+            <div class="ln-side-label">Pitkäversiot</div>
+            <button type="button" class="pel-track-btn" data-pel-style="energinen" data-pel-edit="extended" aria-pressed="true"><span class="ln-num">01</span><span class="ln-name">Energinen - pitkäversio</span><span class="ln-dur">5:23</span></button>
+            <button type="button" class="pel-track-btn" data-pel-style="rokkaava" data-pel-edit="extended" aria-pressed="false"><span class="ln-num">02</span><span class="ln-name">Rokkaava - pitkäversio</span><span class="ln-dur">5:35</span></button>
+            <button type="button" class="pel-track-btn" data-pel-style="melodinen" data-pel-edit="extended" aria-pressed="false"><span class="ln-num">03</span><span class="ln-name">Melodinen - pitkäversio</span><span class="ln-dur">6:00</span></button>
+            <button type="button" class="pel-track-btn" data-pel-style="lumoava" data-pel-edit="extended" aria-pressed="false"><span class="ln-num">04</span><span class="ln-name">Lumoava - pitkäversio</span><span class="ln-dur">5:24</span></button>
+          </div>
+        </nav>
+
+        <div class="card">
+          <div class="player-grid">
+            <div class="video-side">
+              <div class="ln-mobile-bar">
+                <button type="button" class="ln-nav-btn" id="pel-prev" aria-label="Edellinen versio">←</button>
+                <div class="ln-mobile-title" id="pel-mobile-heading" aria-live="polite"></div>
+                <button type="button" class="ln-nav-btn" id="pel-next" aria-label="Seuraava versio">→</button>
+              </div>
+              <div class="video" id="pel-video"></div>
+              <div id="pel-playlist-wrap"><a class="playlist" id="pel-playlist" href="https://www.youtube.com/playlist?list=PLZZB9dkx7LwY" target="_blank" rel="noopener noreferrer">Avaa YouTubessa ↗</a></div>
+            </div>
+            <div class="info-side">
+              <div class="ln-track-heading" id="pel-title"></div>
+              <div class="description" id="pel-desc"></div>
+              <div class="stats">
+                <div class="stat"><small>Info</small><span id="pel-info"></span></div>
+                <div class="stat"><small>Genre</small><span id="pel-genre"></span></div>
+                <div class="stat"><small>Tempo (BPM)</small><span id="pel-bpm"></span></div>
+                <div class="stat"><small>Kesto</small><span id="pel-duration"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>© 2027 Tommi Vänninen | Musiikki</footer>
+    <div class="bottom-space" aria-hidden="true"></div>
+  </div>
+</div>
+  <script src="app.js?v=0.95.15" defer></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+{
+  "settings": {
+    "versio": "v0.95.15-testi",
+    "pvm": "28.12.2026",
+    "pel_soittolista": "https://www.youtube.com/playlist?list=PLZZB9dkx7LwY",
+    "courier_soittolista": "https://www.youtube.com/playlist?list=PLApRUPya0x1Q",
+    "courier_tarina": "Tulossa myöhemmin.",
+    "courier_tarina_en": "Coming later.",
+    "london_soittolista": "",
+    "london_tarina": "Lähes kaksi vuosikymmentä Lontoon jalkapallomatkoja, kymmeniä otteluita, yli 20 brittiseuraa ja toistakymmentä stadionia, tutut kulmapubit sekä kolmen ystävän vuosittainen pitkän viikonlopun perinne koottuna yhdeksi 10 kappaleen albumiksi (kokonaiskesto 48:11).",
+    "london_tarina_en": "Nearly two decades of London football trips — dozens of matches, over 20 British clubs, more than a dozen stadiums, familiar corner pubs, and three friends' annual long-weekend tradition gathered into a 10-track album (total runtime 48:11)."
+  },
+  "pelipaiva": {
+    "energinen": {
+      "name": "Melodic Rave Trance",
+      "text": "Energinen tanssiversio, jossa 90-luvun elektroninen syke yhdistyy tarttuviin melodioihin.\n\nKevyt ja ilmava sovitus tuo pelipäivään vauhtia ja iloa ilman raskasta tai jyräävää soundia. Napakka tanssibiitti, sykkivä basso ja acid-syntetisaattorien terävät melodiakuviot rakentavat vauhdikkaan kokonaisuuden, jossa elektroninen energia ja melodisuus kulkevat rinnakkain.",
+      "mobile": "90-luvun elektronista sykettä, tarttuvia melodioita ja napakkaa tanssibiittiä. Acid-syntetisaattorien koukut, sykkivä basso ja voimakas rumpurytmi tuovat pelipäivään vauhtia ja energiaa.",
+      "textEn": "An energetic dance version blending 90s electronic pulse with catchy melodies.\n\nA bright, airy arrangement brings speed and joy to game day without a heavy or overpowering sound. A punchy dance beat, pulsing bass, and sharp acid-synth hooks build an upbeat track where electronic energy and melody move hand in hand.",
+      "mobileEn": "90s electronic pulse, catchy melodies, and a punchy dance beat. Acid-synth hooks, pulsing bass, and driving drums bring speed and energy to game day.",
+      "info": "Jokerit -kannattajaversio",
+      "genre": "Melodic Rave Trance",
+      "radio": {
+        "id": "wHiKW-2JF_U",
+        "bpm": "139",
+        "time": "3:49",
+        "available": true
+      },
+      "extended": {
+        "id": "JntqGHm_lmQ",
+        "bpm": "139",
+        "time": "5:23",
+        "available": true
+      }
+    },
+    "rokkaava": {
+      "name": "Melodic Rock",
+      "text": "Melodinen ja energinen areenarock-kappale, jossa tunnistettavat sähkökitarariffit, melodinen kitarasoolo ja napakat live-rummut rakentavat vahvaa pelipäivän tunnelmaa.\n\nLämmin ja voimakas mieslaulu, rytmiset fraasit sekä yhteiset Jokerit-huudot kuljettavat kappaletta kohti näyttävää koko yhtyeen loppuhuipennusta. Selkeä ja tasapainoinen tuotanto antaa tilaa kitaroille, bassolle ja laululle ilman liiallista säröä.",
+      "mobile": "Melodinen areenarock-kappale, jossa sähkökitarariffit, napakat rummut ja lämmin mieslaulu rakentavat voimakasta tunnelmaa. Tarttuvat kitarakoukut ja yhteiset Jokerit-huudot nostavat kappaleen näyttävään loppuhuipennukseen.",
+      "textEn": "A melodic, high-energy arena rock track where recognizable electric guitar riffs, a soaring guitar solo, and tight live drums build strong game-day atmosphere.\n\nWarm, powerful male vocals, rhythmic phrasing, and collective Jokerit chants drive the song toward a full-band finale with clean, balanced production.",
+      "mobileEn": "Melodic arena rock with electric guitar riffs, tight drums, and warm male vocals. Catchy guitar hooks and Jokerit chants lift the song to a big finale.",
+      "info": "Jokerit -kannattajaversio",
+      "genre": "Melodic Rock",
+      "radio": {
+        "id": "",
+        "bpm": "",
+        "time": "",
+        "available": false
+      },
+      "extended": {
+        "id": "CBn7R_N9AAw",
+        "bpm": "133",
+        "time": "5:35",
+        "available": true
+      }
+    },
+    "melodinen": {
+      "name": "Melodic Trance",
+      "text": "Rauhallisesta alusta kohti suurta, lämmintä ja innostavaa huippukohtaa etenevä elektroninen tulkinta.\n\nSelkeä suomenkielinen laulu, avara äänimaailma ja kohoavat melodiat luovat energisen mutta tunteikkaan kokonaisuuden ilman raskasta jyskettä. Orkesterimaiset jousisovitukset, leveät supersaw-syntetisaattorit ja kohoavat arpeggiot kasvattavat tunnelmaa kohti suuria, areenahenkisiä huippuhetkiä.",
+      "mobile": "Tunteikas elektroninen tulkinta, jossa kohoavat melodiat, orkesterijouset ja leveät supersaw-syntetisaattorit rakentavat suurta, areenahenkistä tunnelmaa.",
+      "textEn": "An electronic interpretation that rises from a calm opening to a grand, warm, and uplifting climax.\n\nClear Finnish vocals, a wide soundscape, and soaring melodies create an energetic yet emotional feel without heavy pounding. Orchestral strings, wide supersaw synths, and rising arpeggios build an arena-sized atmosphere.",
+      "mobileEn": "An emotional electronic version where soaring melodies, orchestral strings, and wide supersaw synths build a grand, arena-sized atmosphere.",
+      "info": "Jokerit -kannattajaversio",
+      "genre": "Melodic Trance",
+      "radio": {
+        "id": "KHiqJmvcA6c",
+        "bpm": "141",
+        "time": "3:52",
+        "available": true
+      },
+      "extended": {
+        "id": "qAa6uvLOUIk",
+        "bpm": "140",
+        "time": "6:00",
+        "available": true
+      }
+    },
+    "lumoava": {
+      "name": "Melodic Choir Trance",
+      "text": "Herkkä ja avara kuorotulkinta, joka rakentuu hiljaisesta, lähes kuiskatusta alusta kohti moniäänisiä harmonioita.\n\nPehmeät äänet ja pitkät tilakaiut luovat juhlallisen ja koskettavan tunnelman. Moniääninen naislaulu, kerrokselliset kuoroharmoniat ja avarat syntetisaattorisoinnut muodostavat vaikuttavan kokonaisuuden, jossa herkkyys kasvaa vähitellen suureksi ja voimakkaaksi musiikkielämykseksi.",
+      "mobile": "Herkkä ja avara kuorotulkinta, jossa moniääninen naislaulu, kerrokselliset harmoniat ja pitkät tilakaiut luovat koskettavan, vähitellen voimistuvan tunnelman.",
+      "textEn": "A delicate, spacious choir rendition that grows from a quiet, almost whispered opening into rich multi-part harmonies.\n\nSoft voices and long spatial reverbs create a solemn, moving mood. Layered female choir harmonies and wide synth chords build gradually into a powerful, heartfelt musical experience.",
+      "mobileEn": "A delicate, spacious choir rendition with layered female harmonies and long reverbs that grows gradually into a moving, powerful mood.",
+      "info": "Jokerit -kannattajaversio",
+      "genre": "Melodic Choir Trance",
+      "radio": {
+        "id": "48SWH2cMaMA",
+        "bpm": "150",
+        "time": "3:55",
+        "available": true
+      },
+      "extended": {
+        "id": "UQ4353GUxSc",
+        "bpm": "146",
+        "time": "5:24",
+        "available": true
+      }
+    }
+  },
+  "courier": [
+    {
+      "name": "Midnight Run",
+      "description": "Kuriirin matka alkaa vauhdikkaasti sateisilla yöteillä ja valojen täyttämässä kaupungissa. Takaa-ajot, tunnelit ja tiesulut pitävät sykkeen liikkeessä.\n\nLaajakuvainen 80-luvun syntikkapohjainen pop yhdistää sykkivän sekvensserin, oktaavibasson, ilmavan huilusynan, lämpimän Moogin ja keskivaiheen kellopysäytyksen.",
+      "descriptionEn": "The courier's journey kicks off at full speed along rain-slicked night highways and neon-lit city streets. Chases, tunnels, and roadblocks keep the pulse racing.\n\nWidescreen 80s synth-driven pop combines a pulsing sequencer, octave bass, airy flute synth, warm Moog leads, and a mid-track bell breakdown.",
+      "info": "Part I",
+      "genre": "Driving 80s Synth-Pop",
+      "videoId": "B2mGVHql19k",
+      "bpm": "127",
+      "time": "3:59"
+    },
+    {
+      "name": "Neon Blackout",
+      "description": "Matka painuu maanalaisiin tunneleihin ja sataman sähkökatkon keskelle. Pimeys ja epävarmuus tihentävät tunnelmaa ennen seuraavaa käännettä.\n\nTumma, rauhallisemman sykkeen elektroninen sovitus rakentuu murisevasta bassosta, pyöreästä Moogista ja vaskipadeista — rauhallisen suvannon jälkeen pehmeä kelloääni nostaa finaalin.",
+      "descriptionEn": "The route drops into underground tunnels and a harbor-wide blackout. Darkness and uncertainty thicken the tension before the next turn.\n\nA darker, slower-pulsing electronic arrangement built on growling bass, round Moog tones, and brass pads — after a quiet lull, a soft bell chime lifts the finale.",
+      "info": "Part II",
+      "genre": "Dark Half-Time Synthwave",
+      "videoId": "17vSB_z_4xI",
+      "bpm": "112",
+      "time": "3:40"
+    },
+    {
+      "name": "Dawn Signal",
+      "description": "Aamun sarastus häämöttää, mutta matkan ratkaiseva hetki on vielä veitsenterällä. Pimeys väistyy vähitellen, kun jännitys kasvaa kohti lopullista läpimurtoa.\n\nElokuvallinen, jännitteinen elektroninen sovitus, jossa tikittävä pulssi, pyöreät analogiäänet, kaikuva kellosyna ja matalat jousikerrokset kuljettavat tuttua pääteemaa kohti päivänvaloa.",
+      "descriptionEn": "First light is approaching, yet the decisive moment of the run still hangs on a knife-edge. Darkness gradually fades as tension builds toward the final breakthrough.\n\nA cinematic, suspenseful electronic arrangement where a ticking pulse, analog tones, echoing bell synth, and low strings carry the familiar main theme toward daylight.",
+      "info": "Part III",
+      "genre": "Cinematic Suspense Synthwave",
+      "videoId": "SeOsbah49as",
+      "bpm": "118",
+      "time": "3:58"
+    },
+    {
+      "name": "Sunrise Horizon",
+      "description": "Yöllinen matka saapuu maaliinsa auringonnousun valaistessa kaupungin horisontin. Neljäs ja viimeinen osa kokoaa yön tunnelmat suureksi, voitokkaaksi huipennukseksi.\n\nElokuvallinen, sinfoninen ja syntikkapohjainen 80-luvun pop-finaali, jossa sykkivät spiccato-jouset, käyrätorvet, patarummut ja lämmin analogisyna yhdistyvät vauhdikkaaseen pop-rytmiin ja näyttäviin dynamiikan vaihteluihin.",
+      "descriptionEn": "The nocturnal journey reaches its finish line as sunrise lights up the city skyline. The fourth and final chapter gathers the night's moods into a grand, triumphant climax.\n\nA cinematic, symphonic 80s synth-pop finale where pulsing spiccato strings, French horns, timpani, and warm analog synths merge with an upbeat pop rhythm.",
+      "info": "Part IV",
+      "genre": "Symphonic Synth-Pop",
+      "videoId": "Rijsoeipjm8",
+      "bpm": "133",
+      "time": "4:00"
+    }
+  ],
+  "london": [
+    {
+      "name": "London Nights – Year After Year",
+      "text": "Avausraita käynnistää perjantai-aamun lennon Helsingistä Lontooseen — lähes kaksi vuosikymmentä jalkapalloa, pubeja ja brittikulttuuria kolmen ystävän vuosittaisena perinteenä.\n\nLämmin oktaavimandoliini, puhdas brittisähkökitara ja ajava akustinen komppi avaavat albumin svengaavasti.",
+      "mobile": "Perjantain lento Helsingistä Lontooseen ja lähes kahden vuosikymmenen perinne: jalkapalloa, pubeja ja brittikulttuuria oktaavimandoliinin ja kitaroiden tahdittamana.",
+      "textEn": "The opening track kicks off the Friday morning flight from Helsinki to London — nearly two decades of football, pubs, and British culture as three friends' annual tradition.\n\nA warm octave mandolin, clean British electric guitar, and driving acoustic rhythm launch the album with a lively swing.",
+      "mobileEn": "The Friday flight from Helsinki to London and nearly two decades of football, pubs, and British culture driven by octave mandolin and guitars.",
+      "info": "Helsinki → Lontoo",
+      "genre": "Octave Mandolin Pub Roots",
+      "videoId": "",
+      "bpm": "109",
+      "time": "4:27"
+    },
+    {
+      "name": "Tap the Oyster",
+      "text": "Perjantaiaamu alkaa lounaalla Montagu Pykessa, minkä jälkeen Oyster-kortti ja metro vievät Paddingtonista ja Earl's Courtista kohti West Endiä ja Sohoa. Elizabeth line teki matkasta itään entistä sujuvamman.\n\nAlkuillasta piipahdetaan Holbornin kätketyssä helmessä, Ye Olde Mitressä, ennen illan ottelua tai tapahtumaa.",
+      "mobile": "Perjantailounas Montagu Pykessa, Oyster-kortti, Lontoon metro, Elizabeth line ja alkuillan tuoppi Ye Olde Mitressä.",
+      "textEn": "Friday begins with lunch at The Montagu Pyke before tapping the Oyster card through Paddington and Earl's Court toward the West End and Soho — with the Elizabeth line making the trip east smoother than ever.\n\nEarly evening brings a pint at Holborn's hidden gem, Ye Olde Mitre, before the night's match or show.",
+      "mobileEn": "Friday lunch at The Montagu Pyke, tapping the Oyster card on the Tube and Elizabeth line, and an early pint at Ye Olde Mitre.",
+      "info": "Paddington & Holborn",
+      "genre": "London Skiffle",
+      "videoId": "",
+      "bpm": "107",
+      "time": "4:17"
+    },
+    {
+      "name": "Two Hours Before Kickoff",
+      "text": "Pelipäivän parhaat hetket alkavat jo kaksi tuntia ennen aloituspotkua stadionin lähikulmapubeissa. Pöydässä kiertävät London Pride ja Strongbow, ja tunnelma tiivistyy rauhassa.\n\nVaatetus pidetään neutraalina — vain West Hamin kotipeleissä ystävän yllä näkyy tuttu pelipaita.",
+      "mobile": "Kaksi tuntia ennen aloituspotkua stadionin kulmapubissa: London Pride, Strongbow ja pelipäivän kiireetön odotus.",
+      "textEn": "The best moments of matchday start two hours before kickoff in the neighborhood pubs near the ground. London Pride and Strongbow make the rounds as anticipation builds at an unhurried pace.\n\nColors stay neutral — only at West Ham home games does a friend wear his familiar shirt.",
+      "mobileEn": "Two hours before kickoff in a corner pub near the stadium: London Pride, Strongbow, and the unhurried matchday buildup.",
+      "info": "Länsi- & Itä-Lontoo",
+      "genre": "Warm Pub Folk Ballad",
+      "videoId": "",
+      "bpm": "90",
+      "time": "5:05"
+    },
+    {
+      "name": "Friends in the Away End",
+      "text": "Lämmin brittiläinen vieraanvaraisuus nousee pääosaan Craven Cottagen vieraskatsomossa Watfordin fanien keskellä, Stamford Bridgen päädyssä ja Emiratesilla Arsenal Finlandin porukassa.\n\nLoftus Roadilla koetaan myös suomalainen tähtihetki, kun Teemu Pukki iskee voittomaalin Norwichin paidassa.",
+      "mobile": "Lämmin vastaanotto Craven Cottagella, Stamford Bridgellä ja Emiratesilla — sekä Teemu Pukin voittomaali Loftus Roadilla.",
+      "textEn": "Warm British hospitality takes center stage in the Craven Cottage away end among Watford fans, behind the goal at Stamford Bridge, and at the Emirates with the Arsenal Finland crew.\n\nLoftus Road even delivers a proud Finnish highlight as Teemu Pukki nets the winner for Norwich.",
+      "mobileEn": "Warm hospitality at Craven Cottage, Stamford Bridge, and the Emirates — plus Teemu Pukki's match-winner at Loftus Road.",
+      "info": "Craven Cottage & Emirates",
+      "genre": "British Indie Folk-Rock",
+      "videoId": "",
+      "bpm": "112",
+      "time": "4:25"
+    },
+    {
+      "name": "Waiting at the Argyll Arms",
+      "text": "West Hamin ottelun jälkeisten metrojonojen laannuttua ilta jatkuu Sohon Argyll Armsissa, jonka ulkopuolella katusoittajat luovat tunnelmaa.\n\nTuoppien äärellä odotetaan maakuntareissulta vihreässä paidassaan palaavaa Plymouth Argyle -ystävää vaihtamaan pelipäivän tarinat.",
+      "mobile": "Jälkipelit Sohon Argyll Armsissa odottaen maakuntareissulta vihreässä paidassa palaavaa Plymouth-ystävää.",
+      "textEn": "Once the post-match Tube queues from West Ham ease up, the evening continues at Soho's Argyll Arms with street buskers setting the mood outside.\n\nOver pints, the crew waits for their Plymouth Argyle friend returning from his away trip in his green shirt to swap matchday stories.",
+      "mobileEn": "Post-match pints at Soho's Argyll Arms, waiting for a Plymouth Argyle friend returning from his away trip in green.",
+      "info": "Oxford Circus / Soho",
+      "genre": "Irish / Celtic Pub Folk",
+      "videoId": "",
+      "bpm": "108",
+      "time": "4:18"
+    },
+    {
+      "name": "Spitfires, Steel & Stone",
+      "text": "Välipäivänä Lontoo avautuu historian ja nähtävyyksien kautta: Royal Air Force Museum, HMS Belfast Thamesilla, Churchill War Rooms, Greenwichin nollameridiaani sekä Big Ben ja Tower Bridge.\n\nPäivään mahtuvat myös hiljaiset stadionkierrokset Wembleyllä, Stamford Bridgellä, Emiratesilla ja Stratfordissa.",
+      "mobile": "Välipäivän historiaa ja nähtävyyksiä: RAF Museum, HMS Belfast, Churchill War Rooms, Greenwich ja stadionkierrokset.",
+      "textEn": "On the rest day, London opens up through history and landmarks: the Royal Air Force Museum, HMS Belfast on the Thames, Churchill War Rooms, the Greenwich Meridian, Big Ben, and Tower Bridge.\n\nThe day also fits quiet stadium tours at Wembley, Stamford Bridge, the Emirates, and Stratford.",
+      "mobileEn": "Rest-day history and landmarks: RAF Museum, HMS Belfast, Churchill War Rooms, Greenwich, and quiet stadium tours.",
+      "info": "Westminster & Greenwich",
+      "genre": "Heartland Country & Banjo",
+      "videoId": "",
+      "bpm": "97",
+      "time": "5:37"
+    },
+    {
+      "name": "West End to Stratford Lights",
+      "text": "Lontoon illat yhdistävät kulttuurin ja jalkapallon. Leicester Squaren West End -musikaaleista siirrytään Elizabeth linella Itä-Lontoon Stratfordin valoihin.\n\nOlympiapuistossa sykkivät sekä West Hamin kotiottelut London Stadiumilla että unohtumaton ABBA Voyage -elämys.",
+      "mobile": "West Endin musikaaleista Elizabeth linella Stratfordin valoihin: West Ham London Stadiumilla ja ABBA Voyage.",
+      "textEn": "London evenings weave together culture and football. From Leicester Square's West End musicals, the Elizabeth line carries the night east to the lights of Stratford.\n\nAt the Olympic Park, West Ham home matches at London Stadium share the stage with the unforgettable ABBA Voyage experience.",
+      "mobileEn": "From West End musicals via the Elizabeth line to Stratford's lights: West Ham at London Stadium and ABBA Voyage.",
+      "info": "Leicester Sq & Stratford",
+      "genre": "Urban Americana / Folk-Rock",
+      "videoId": "",
+      "bpm": "100",
+      "time": "4:49"
+    },
+    {
+      "name": "Wrong-Shaped Ball (Trains & Detours)",
+      "text": "Matkoille osuu yllättäviä käänteitä: junareissut Watfordiin, Birminghamin kautta The Hawthornsille ja Brightonin rantaan, Notting Hill Carnivalin syke liepeiltä aistittuna sekä Ronaldon poissaolo Craven Cottagelta.\n\nKerran tie vei Wembleylle rugbyn MM-kisojen ennätysyleisöön — vääränmuotoisen pallon pariin.",
+      "mobile": "Junareissut The Hawthornsille ja Brightoniin, Notting Hill Carnivalin liepeet, Ronaldon poissaolo ja rugbyn MM-kisat Wembleyllä.",
+      "textEn": "Every trip has its surprises: train rides to Watford, through Birmingham to The Hawthorns, and down to Brighton beach; catching the edge of Notting Hill Carnival; and Ronaldo missing out at Craven Cottage.\n\nOnce, the road even led to Wembley for a record Rugby World Cup crowd — and a wrong-shaped ball.",
+      "mobileEn": "Trains to The Hawthorns and Brighton, the edge of Notting Hill Carnival, Ronaldo's absence, and the Rugby World Cup at Wembley.",
+      "info": "Brighton, WBA & Notting Hill",
+      "genre": "Train-Beat Americana",
+      "videoId": "",
+      "bpm": "104",
+      "time": "5:12"
+    },
+    {
+      "name": "Ghosts of the Old Grounds",
+      "text": "Kunnianosoitus jo puretuille legendoille: ensimmäinen brittipeli Upton Parkilla ratsupoliisien keskellä sekä vanhan White Hart Lanen kaikuva tunnelma ja jälkipelit No. 8 Tottenhamin pihalla.\n\nHiljaiset pandemiavuodet muistuttivat, kuinka arvokkaita nämä yhteiset illat ovat.",
+      "mobile": "Muistoja puretuilta stadioneilta: Upton Park, vanha White Hart Lane, No. 8 Tottenham ja hiljaiset pandemiavuodet.",
+      "textEn": "A tribute to legendary grounds now gone: a first British match at Upton Park amidst mounted police, and the echoing atmosphere of old White Hart Lane followed by post-match drinks in the yard of No. 8 Tottenham.\n\nQuiet pandemic years were a reminder of just how precious these shared nights are.",
+      "mobileEn": "Memories of lost stadiums: Upton Park, old White Hart Lane, No. 8 Tottenham, and the quiet pandemic years.",
+      "info": "Upton Park & White Hart Lane",
+      "genre": "Gritty Folk Bluegrass",
+      "videoId": "",
+      "bpm": "108",
+      "time": "4:56"
+    },
+    {
+      "name": "Three Nights, One More Round",
+      "text": "Finaali palaa Paddingtonin tuttuihin pubeihin: The Victoriaan suomalaisten Fulham-fanien ja Litmas-paidan äärelle sekä The Sussex Armsiin ja The Sawyers Armsiin muistelemaan The Valleyn ja The Denin iltoja.\n\nAamulla vielä viimeinen Oyster-napautus ja Gatwick Express kohti kotilentoa — kunnes ensi vuonna palataan taas.",
+      "mobile": "Viimeinen kierros Paddingtonin pubeissa, muistot The Valleylta ja The Deniltä sekä maanantaiaamun Gatwick Express kohti kotia.",
+      "textEn": "The finale returns to Paddington's familiar pubs: The Victoria with Finnish Fulham fans and a Litmanen shirt, plus The Sussex Arms and The Sawyers Arms recalling nights at The Valley and The Den.\n\nIn the morning, one last Oyster tap and the Gatwick Express home — until next year's return.",
+      "mobileEn": "One last round in Paddington's pubs, memories of The Valley and The Den, and the morning Gatwick Express home.",
+      "info": "Paddington → Gatwick",
+      "genre": "Folk-Country Finale",
+      "videoId": "",
+      "bpm": "111",
+      "time": "5:05"
+    }
+  ]
+}

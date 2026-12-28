@@ -1,0 +1,1494 @@
+/* Standalone GitHub Pages -perustyylit */
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #090d17;
+  color: #ffffff;
+}
+
+/* Sivuston perusilme */
+    #tommi-music {
+      --cyan: #22d3ee;
+      --pink: #e63ac9;
+      --line: #36486e;
+      --muted: #aebbd4;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 14px;
+      border-radius: 16px;
+      background: radial-gradient(ellipse at 85% 0, #1b2860, transparent 55%), #090d17;
+      color: white;
+      font: 14px Outfit, Arial, sans-serif;
+      container-type: inline-size;
+      overflow-wrap: anywhere;
+    }
+    #tommi-music * { box-sizing: border-box; }
+    #tommi-music button { font: inherit; color: inherit; cursor: pointer; }
+    #tommi-music button:focus-visible,
+    #tommi-music a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    #tommi-music .wrap { max-width: 980px; margin: auto; min-width: 0; }
+    #tommi-music header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    #tommi-music .brand { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+    #tommi-music .version { color: var(--muted); font-size: 11px; text-align: right; flex: none; }
+    #tommi-music .shell { max-width: 938px; margin: auto; min-width: 0; }
+
+    /* Otsikko ja avattava tietokupla */
+    #tommi-music .opening {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      max-width: 938px;
+      margin: 0 auto 14px;
+    }
+    #tommi-music h1 { margin: 10px 0 7px; font-size: 20px; color: var(--cyan); }
+    #tommi-music .about-wrap { position: relative; flex: none; }
+    #tommi-music .about-toggle,
+    #tommi-music .about-close {
+      border: 1px solid #354568;
+      background: #111729;
+      border-radius: 7px;
+      padding: 6px 9px;
+    }
+    #tommi-music .about-toggle { display: flex; align-items: center; gap: 6px; }
+    #tommi-music .about-icon { color: var(--cyan); font-size: 17px; }
+    #tommi-music .about-label { display: none; font-size: 12px; }
+    #tommi-music .about-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      z-index: 20;
+      width: min(360px, calc(100cqw - 20px));
+      max-width: calc(100cqw - 20px);
+      padding: 14px;
+      border: 1px solid #52678e;
+      border-radius: 10px;
+      background: #111729;
+      box-shadow: 0 15px 35px #0009;
+      color: #d5dcec;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    #tommi-music [hidden] { display: none !important; }
+    #tommi-music .about-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--cyan); }
+    #tommi-music .about-popover p { margin: 10px 0 0; }
+
+    /* Albumivalinta ja esittely */
+    #tommi-music .album-tabs {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(112px, 1fr);
+      gap: 4px;
+      padding-left: 8px;
+      max-width: 100%;
+    }
+    #tommi-music .album-tab {
+      padding: 7px 13px;
+      min-height: 32px;
+      border: 1px solid #354568;
+      border-bottom: 0;
+      border-radius: 8px 8px 0 0;
+      background: #111729;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #tommi-music .album-tab[aria-selected="true"] {
+      background: #172a3d;
+      box-shadow: inset 0 -3px var(--cyan);
+    }
+    #tommi-music .album-tab:disabled { opacity: .5; cursor: not-allowed; }
+    #tommi-music .album-panel { border: 1px solid #354568; border-radius: 11px; padding: 16px; }
+    #tommi-music .album-head {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      min-height: 88px;
+      padding: 10px 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--pink);
+      border-radius: 10px;
+      background: linear-gradient(100deg, #1d2a5c, #24163d);
+    }
+    #tommi-music .album-head.courier { border-left-color: var(--cyan); }
+    #tommi-music .album-heading { min-width: 0; border-right: 1px solid #ffffff44; padding-right: 14px; }
+    #tommi-music .kicker { color: var(--cyan); font-size: 11px; font-weight: 700; }
+    #tommi-music h2 { font-size: 23px; line-height: 1.12; margin: 2px 0 0; }
+    #tommi-music .album-copy { color: #d5dcec; font-size: 12px; line-height: 1.5; }
+    #tommi-music .album-copy p { margin: 0 0 5px; }
+    #tommi-music .album-copy p:last-child { margin: 0; color: #b8c5da; }
+
+    /* Neljä saman korkuista tyylipainiketta */
+    #tommi-music .styles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    #tommi-music .style-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-width: 0;
+      min-height: 54px;
+      padding: 7px 9px;
+      text-align: left;
+      border: 1px solid #354568;
+      border-radius: 9px;
+      background: #111729;
+    }
+    #tommi-music .style-btn strong {
+      display: grid;
+      grid-template-columns: 19px minmax(0, 1fr);
+      align-items: center;
+      gap: 7px;
+      min-height: 19px;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    #tommi-music .style-btn .subtitle { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.3; }
+    #tommi-music .style-icon { width: 19px; height: 19px; color: var(--cyan); }
+    #tommi-music .style-btn[aria-pressed="true"] {
+      border-color: transparent;
+      background: linear-gradient(#1d2744, #1d2744) padding-box,
+                  linear-gradient(120deg, var(--cyan), var(--pink)) border-box;
+    }
+
+    /* Soitin ja kappaleen tiedot */
+    #tommi-music .card { padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: #121829; }
+    #tommi-music .player-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+    #tommi-music .video-side,
+    #tommi-music .info-side { min-width: 0; }
+    #tommi-music .edit-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; margin-bottom: 8px; background: #090d17; border-radius: 9px; }
+    #tommi-music .edit-btn { min-height: 32px; padding: 6px 4px; border: 0; border-radius: 7px; background: transparent; font-size: 12px; font-weight: 600; }
+    #tommi-music .edit-btn[aria-pressed="true"] { background: linear-gradient(100deg, #167f98, #91309d); }
+    #tommi-music .edit-btn:disabled { opacity: .55; cursor: not-allowed; }
+    #tommi-music .video { display: flex; justify-content: center; align-items: center; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border: 1px solid #354568; border-radius: 9px; background: #05070d; }
+    #tommi-music .video iframe { width: 100%; height: 100%; border: 0; }
+    #tommi-music .placeholder { padding: 14px; text-align: center; }
+    #tommi-music .placeholder strong { display: block; font-size: 17px; margin-bottom: 7px; }
+    #tommi-music .placeholder span { color: var(--muted); }
+    #tommi-music .playlist { display: inline-block; margin-top: 9px; padding: 7px 11px; border: 1px solid #354568; border-radius: 7px; color: #cbd5e1; text-decoration: none; font-size: 12px; }
+    #tommi-music .info-side { display: flex; flex-direction: column; }
+    #tommi-music .info-side h3 { display: flex; align-items: center; min-height: 40px; margin: 0 0 9px; color: var(--cyan); font-size: 14px; }
+    #tommi-music .track-title { font-weight: 700; margin-bottom: 7px; }
+    #tommi-music .description { white-space: pre-line; color: #d5dcec; font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+    #tommi-music .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; }
+    #tommi-music .stat { min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: #0d1224; }
+    #tommi-music .stat small { display: block; color: var(--cyan); font-size: 10px; }
+    #tommi-music .stat span { font-size: 12px; overflow-wrap: anywhere; }
+    #tommi-music .story { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); font-size: 12px; }
+    #tommi-music footer { text-align: center; color: var(--muted); font-size: 11px; padding: 18px 0 4px; }
+    #tommi-music .bottom-space { height: 64px; }
+
+    /* Mobiilinäkymä */
+    @container (max-width: 760px) {
+      #tommi-music .player-grid { grid-template-columns: 1fr; }
+      #tommi-music .info-side h3 { min-height: 0; }
+    }
+    @container (max-width: 500px) {
+      #tommi-music { padding: 10px; }
+      #tommi-music .brand { font-size: 12px; }
+      #tommi-music h1 { font-size: 19px; }
+      #tommi-music .about-label { display: inline; }
+      #tommi-music .album-panel { padding: 10px; }
+      #tommi-music .album-tabs { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: auto; max-width: 100%; padding: 0 0 0 8px; }
+      #tommi-music .album-tab { padding: 6px 9px; font-size: 11px; min-width: 0; }
+      #tommi-music .album-head { display: block; min-height: 0; padding: 11px 12px; }
+      #tommi-music .album-heading { border-right: 0; border-bottom: 1px solid #ffffff44; padding: 0 0 7px; margin-bottom: 7px; }
+      #tommi-music h2 { font-size: 20px; }
+      #tommi-music .styles { gap: 4px; }
+      #tommi-music .style-btn { min-height: 44px; padding: 8px 2px; text-align: center; }
+      #tommi-music .style-btn strong { grid-template-columns: 15px minmax(0, auto); justify-content: center; gap: 3px; font-size: clamp(9px, 2.7cqi, 12px); }
+      #tommi-music .style-icon { width: 15px; height: 15px; }
+      #tommi-music .style-btn .subtitle { display: none; }
+      #tommi-music .edit-btn { font-size: 11px; }
+      #tommi-music .bottom-space { height: 84px; }
+    }
+    @container (max-width: 380px) {
+      #tommi-music .about-label { display: none; }
+      #tommi-music .style-btn strong { font-size: 9px; }
+    }
+
+    /* Night Courier: vakaa tietokortti ja mobiilipainikkeet */
+    #tommi-music [data-panel="courier"] .description {
+      height: 220px;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+    #tommi-music [data-panel="courier"] .info-side {
+      min-height: 355px;
+    }
+    #tommi-music [data-panel="courier"] .style-btn {
+      position: relative;
+      padding-left: 28px;
+    }
+    #tommi-music [data-panel="courier"] .style-btn strong {
+      display: block;
+      min-height: 19px;
+    }
+    #tommi-music [data-panel="courier"] .style-btn .name-line {
+      display: inline;
+    }
+    #tommi-music [data-panel="courier"] .style-btn .name-line:not(:last-child)::after {
+      content: " ";
+      white-space: pre;
+    }
+    #tommi-music [data-panel="courier"] .style-icon {
+      position: absolute;
+      left: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    #tommi-music .courier-playlist {
+      display: inline-block;
+      margin-top: 9px;
+      padding: 7px 11px;
+      border: 1px solid #354568;
+      border-radius: 7px;
+      color: #8995ad;
+      background: transparent;
+      font-size: 12px;
+      cursor: not-allowed;
+    }
+    @container (max-width: 500px) {
+      #tommi-music [data-panel="courier"] .style-btn {
+        min-height: 72px;
+        padding: 8px 3px 8px 18px;
+        text-align: center;
+      }
+      #tommi-music [data-panel="courier"] .style-btn strong {
+        font-size: clamp(9px, 2.5cqi, 12px);
+        line-height: 1.25;
+      }
+      #tommi-music [data-panel="courier"] .style-btn .name-line {
+        display: block;
+      }
+      #tommi-music [data-panel="courier"] .style-btn .name-line::after {
+        content: none;
+      }
+      #tommi-music [data-panel="courier"] .style-icon {
+        width: 13px;
+        height: 13px;
+        left: 3px;
+      }
+      #tommi-music [data-panel="courier"] .description {
+        height: 235px;
+      }
+    }
+
+    /* PC-näkymä: tietokorttien alarivin yläreuna linjaan videon alareunan kanssa (Pelipäivä + Night Courier) */
+    @container (min-width: 761px) {
+      #tommi-music .video-side {
+        padding-bottom: 3px;
+      }
+      #tommi-music [data-panel="courier"] .info-side {
+        min-height: 0;
+      }
+      #tommi-music [data-panel="courier"] .description {
+        height: auto;
+        overflow-y: visible;
+        scrollbar-gutter: auto;
+      }
+      #tommi-music [data-panel="courier"] .stats {
+        margin-top: auto;
+      }
+    }
+
+    /* PC: Night Courierin ikonit samaan kohtaan kuin Pelipäivässä */
+    @container (min-width: 501px) {
+      #tommi-music [data-panel="courier"] .style-btn {
+        padding: 7px 9px;
+      }
+      #tommi-music [data-panel="courier"] .style-btn strong {
+        display: grid;
+        grid-template-columns: 19px minmax(0, 1fr);
+        align-items: center;
+        column-gap: 7px;
+      }
+      #tommi-music [data-panel="courier"] .style-icon {
+        position: static;
+        transform: none;
+        width: 19px;
+        height: 19px;
+        grid-column: 1;
+        grid-row: 1;
+      }
+      #tommi-music [data-panel="courier"] .courier-name {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      #tommi-music [data-panel="courier"] .part-tag {
+        white-space: nowrap;
+      }
+    }
+
+    /* Night Courier: muutokset vain mobiiliin */
+    #tommi-music .mobile-episode,
+    #tommi-music .mobile-track-heading { display: none; }
+
+    @container (max-width: 500px) {
+      #tommi-music [data-panel="courier"] .style-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 2px;
+        text-align: center;
+      }
+      #tommi-music [data-panel="courier"] .style-btn strong,
+      #tommi-music [data-panel="courier"] .style-btn .subtitle {
+        display: none;
+      }
+      #tommi-music [data-panel="courier"] .mobile-episode {
+        display: block;
+        color: #fff;
+        font-size: clamp(10px, 2.8cqi, 12px);
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      #tommi-music [data-panel="courier"] .mobile-track-heading {
+        display: block;
+        margin-bottom: 8px;
+        padding: 8px 10px;
+        border: 1px solid #354568;
+        border-radius: 7px;
+        background: #111729;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+      }
+    }
+
+    /* Mobiilin Night Courier -otsikko: sama liukuväri kuin Pelipäivässä */
+    @container (max-width: 500px) {
+      #tommi-music [data-panel="courier"] .mobile-track-heading {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border: 0;
+        border-radius: 7px;
+        background: linear-gradient(100deg, #167f98, #91309d);
+        color: #fff;
+      }
+    }
+
+    /* Night Courier: versiorivi PC:llä, mobiilissa tiivis tieto-osio */
+    #tommi-music .courier-version-tabs { display: grid; }
+    @container (max-width: 500px) {
+      #tommi-music .courier-version-tabs { display: none; }
+      #tommi-music [data-panel="courier"] .info-side { min-height: 0; }
+      #tommi-music [data-panel="courier"] .description {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        margin-bottom: 12px;
+      }
+      #tommi-music [data-panel="courier"] .stats { margin-top: 0; }
+    }
+
+    /* Night Courier -mobiilipainikkeiden signaali-ikonit */
+    @container (max-width: 500px) {
+      #tommi-music [data-panel="courier"] .mobile-episode {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      #tommi-music [data-panel="courier"] .mobile-signal {
+        display: block;
+        flex: none;
+        width: 14px;
+        height: 14px;
+        color: var(--cyan);
+      }
+    }
+
+    /* Pelipäivän mobiilipainikkeet samaan kohdistukseen kuin Night Courier */
+    @container (max-width: 500px) {
+      #tommi-music [data-panel="pelipaiva"] .style-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 6px 2px;
+        text-align: center;
+      }
+      #tommi-music [data-panel="pelipaiva"] .style-btn strong {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: 0;
+        font-size: clamp(10px, 2.8cqi, 12px);
+        line-height: 1.25;
+      }
+      #tommi-music [data-panel="pelipaiva"] .style-icon {
+        width: 14px;
+        height: 14px;
+        flex: none;
+      }
+    }
+
+    /* === v0.79 YHTENÄINEN 2-PALSTAINEN ALBUMIASETTELU & LIUKUVÄRIKOROSTUKSET === */
+    #tommi-music {
+      --uk-blue: #3b6fd4;
+      --uk-mist: #d8e2f3;
+      --uk-crimson: #c24b5f;
+      --uk-accent: #a5b8db;
+      --uk-highlight: #78b0ff;
+      --uk-grad: linear-gradient(120deg, #3b6fd4 0%, #c8d5ec 50%, #c24b5f 100%);
+      --jok-red: #cf212c;
+      --jok-yellow: #f1d53d;
+      --jok-grad: linear-gradient(120deg, #cf212c 0%, #f1d53d 100%);
+      --nc-grad: linear-gradient(120deg, #22d3ee 0%, #818cf8 52%, #d946ef 100%);
+    }
+
+    /* Yhtenäinen tumma tausta kaikilla välilehdillä */
+    #tommi-music .album-tab[aria-selected="true"] {
+      position: relative;
+      background: #17233b;
+      box-shadow: none;
+      color: #f1f5f9;
+    }
+    #tommi-music .album-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+    }
+    #tommi-music .album-tab[data-album="courier"][aria-selected="true"]::after { background: var(--nc-grad); }
+    #tommi-music .album-tab[data-album="london"][aria-selected="true"]::after { background: var(--uk-grad); }
+    #tommi-music .album-tab[data-album="pelipaiva"][aria-selected="true"]::after { background: var(--jok-grad); }
+
+    #tommi-music .album-head {
+      position: relative;
+      border-left: 0;
+      padding-left: 20px;
+      background: linear-gradient(100deg, #182247, #1c1936);
+      overflow: hidden;
+    }
+    #tommi-music .album-head::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+    }
+    #tommi-music .album-head.courier::before { background: linear-gradient(180deg, #22d3ee 0%, #818cf8 55%, #d946ef 100%); }
+    #tommi-music .album-head.london::before { background: linear-gradient(180deg, #3b6fd4 0%, #d8e2f3 50%, #c24b5f 100%); }
+    #tommi-music .album-head.pelipaiva::before { background: linear-gradient(180deg, #cf212c 0%, #f1d53d 100%); }
+    #tommi-music .album-head.london .kicker { color: var(--uk-highlight); }
+    #tommi-music .album-head.pelipaiva .kicker { color: var(--jok-yellow); }
+
+    /* Yhteiset 2-palstaiset kappalelistat (PC) */
+    #tommi-music .london-tracks,
+    #tommi-music .nc-tracks,
+    #tommi-music .pel-tracks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    #tommi-music .ln-side {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    #tommi-music .ln-side-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: var(--uk-highlight);
+      padding: 0 4px 2px;
+    }
+    #tommi-music [data-panel="courier"] .ln-side-label { color: var(--cyan); }
+    #tommi-music [data-panel="courier"] .nc-empty-col .ln-side-label { color: transparent; user-select: none; }
+    #tommi-music [data-panel="pelipaiva"] .ln-side-label { color: var(--jok-yellow); }
+
+    #tommi-music .ln-track-btn,
+    #tommi-music .pel-track-btn {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid #283557;
+      border-radius: 9px;
+      background: #101628;
+      text-align: left;
+      transition: border-color .15s, background .15s;
+    }
+    #tommi-music .ln-track-btn:hover,
+    #tommi-music .pel-track-btn:hover:not(:disabled) {
+      border-color: #465885;
+      background: #151e36;
+    }
+    #tommi-music .pel-track-btn:disabled {
+      opacity: .42;
+      cursor: not-allowed;
+    }
+    #tommi-music .ln-track-btn .ln-num,
+    #tommi-music .pel-track-btn .ln-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    #tommi-music .ln-track-btn .ln-name,
+    #tommi-music .pel-track-btn .ln-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #tommi-music .ln-track-btn .ln-dur,
+    #tommi-music .pel-track-btn .ln-dur {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Aktiivisen raidan liukuvärireunus albumikohtaisesti */
+    #tommi-music [data-panel="courier"] .ln-track-btn[aria-pressed="true"] {
+      border: 1.5px solid transparent;
+      background: linear-gradient(#151c33, #151c33) padding-box, var(--nc-grad) border-box;
+    }
+    #tommi-music [data-panel="courier"] .ln-track-btn[aria-pressed="true"] .ln-num { color: var(--cyan); }
+
+    #tommi-music [data-panel="london"] .ln-track-btn[aria-pressed="true"] {
+      border: 1.5px solid transparent;
+      background: linear-gradient(#151c33, #151c33) padding-box, var(--uk-grad) border-box;
+    }
+    #tommi-music [data-panel="london"] .ln-track-btn[aria-pressed="true"] .ln-num { color: var(--uk-highlight); }
+
+    #tommi-music [data-panel="pelipaiva"] .pel-track-btn[aria-pressed="true"] {
+      border: 1.5px solid transparent;
+      background: linear-gradient(#151c33, #151c33) padding-box, var(--jok-grad) border-box;
+    }
+    #tommi-music [data-panel="pelipaiva"] .pel-track-btn[aria-pressed="true"] .ln-num { color: var(--jok-yellow); }
+
+    #tommi-music .ln-track-btn[aria-pressed="true"] .ln-name,
+    #tommi-music .pel-track-btn[aria-pressed="true"] .ln-name { color: #ffffff; }
+
+    /* Night Courierin tyhjät oikean palstan solut PC:llä */
+    #tommi-music .nc-empty-slot {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px dashed #253152;
+      border-radius: 9px;
+      background: rgba(16, 22, 40, 0.32);
+      color: #475569;
+      font-size: 12px;
+      user-select: none;
+    }
+    #tommi-music .nc-empty-slot .ln-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #3b4766;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Info-laatikon yhtenäinen otsikko + pieni 24x24px ikoni (kaikki 3 välilehteä) */
+    #tommi-music .ln-track-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.25;
+    }
+    #tommi-music .ln-title-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      flex: none;
+    }
+    #tommi-music .ln-title-icon { width: 14px; height: 14px; }
+    #tommi-music [data-panel="courier"] .ln-title-icon-wrap {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(217, 70, 239, 0.2));
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: var(--cyan);
+    }
+    #tommi-music [data-panel="london"] .ln-title-icon-wrap {
+      background: linear-gradient(135deg, rgba(59, 111, 212, 0.22), rgba(216, 226, 243, 0.08) 50%, rgba(194, 75, 95, 0.22));
+      border: 1px solid rgba(120, 176, 255, 0.34);
+      color: var(--uk-highlight);
+    }
+    #tommi-music [data-panel="pelipaiva"] .ln-title-icon-wrap {
+      background: linear-gradient(135deg, rgba(207, 33, 44, 0.24), rgba(241, 213, 61, 0.2));
+      border: 1px solid rgba(241, 213, 61, 0.3);
+      color: var(--jok-yellow);
+    }
+    #tommi-music [data-panel="london"] .stat small { color: var(--uk-highlight); }
+    #tommi-music [data-panel="pelipaiva"] .stat small { color: var(--jok-yellow); }
+
+    #tommi-music .ln-mobile-bar { display: none; }
+
+    /* MOBIILI (<= 500px) — erilliset mobiilisäännöt */
+    @container (max-width: 500px) {
+      #tommi-music .album-tabs {
+        grid-auto-columns: auto;
+        padding-left: 2px;
+        gap: 3px;
+      }
+      #tommi-music .album-tab {
+        padding: 6px 6px;
+        font-size: 10px;
+      }
+      /* Night Courier mobiili: 4 nimeä alekkain, ei tyhjiä rivejä */
+      #tommi-music .nc-tracks {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+      #tommi-music [data-panel="courier"] .ln-side {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      #tommi-music [data-panel="courier"] .nc-empty-col { display: none !important; }
+      #tommi-music [data-panel="courier"] .ln-track-btn {
+        padding: 7px 10px;
+        min-height: 36px;
+      }
+      #tommi-music [data-panel="courier"] .ln-side-label {
+        font-size: 9.5px;
+        padding: 2px 3px 1px;
+      }
+      #tommi-music [data-panel="courier"] .ln-track-btn .ln-name { font-size: 12px; }
+
+      /* London Nights mobiili: 10 nimeä alekkain */
+      #tommi-music .london-tracks {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      #tommi-music [data-panel="london"] .ln-side {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      #tommi-music [data-panel="london"] .ln-side-label {
+        font-size: 9.5px;
+        padding: 2px 3px 1px;
+      }
+      #tommi-music [data-panel="london"] .ln-track-btn {
+        grid-template-columns: 22px minmax(0, 1fr) auto;
+        padding: 6px 9px;
+        min-height: 34px;
+      }
+      #tommi-music [data-panel="london"] .ln-track-btn .ln-name { font-size: 12px; }
+      #tommi-music [data-panel="london"] .ln-track-btn .ln-dur { font-size: 10.5px; }
+
+      /* Jokerit mobiili: 2 palstaa x 4 riviä (Perusversiot | Pitkäversiot) */
+      #tommi-music .pel-tracks {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      #tommi-music [data-panel="pelipaiva"] .ln-side { gap: 5px; }
+      #tommi-music [data-panel="pelipaiva"] .ln-side-label { font-size: 9.5px; padding: 0 2px 1px; }
+      #tommi-music .pel-track-btn {
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 5px;
+        padding: 7px 7px;
+      }
+      #tommi-music .pel-track-btn .ln-num { font-size: 10.5px; }
+      #tommi-music .pel-track-btn .ln-name { font-size: 10px; }
+      #tommi-music .pel-track-btn .ln-dur { display: none; }
+
+      /* Mobiilin Edellinen/Seuraava -navigointi soittimen päällä */
+      #tommi-music .ln-mobile-bar {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        padding: 6px 8px;
+        border: 1px solid #283557;
+        border-radius: 8px;
+        background: #0d1426;
+      }
+      #tommi-music .ln-nav-btn {
+        padding: 5px 9px;
+        border: 1px solid #394b78;
+        border-radius: 6px;
+        background: #141d36;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--uk-highlight);
+      }
+      #tommi-music [data-panel="courier"] .ln-nav-btn { color: var(--cyan); }
+      #tommi-music [data-panel="pelipaiva"] .ln-nav-btn { color: var(--jok-yellow); }
+      #tommi-music .ln-mobile-title {
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+
+    /* === v0.80 3-PALSTAINEN YLEISKUVAUS (PC & MOBIILI ERIKSEEN) === */
+    #tommi-music .album-head {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      padding: 12px 14px 12px 18px;
+    }
+    #tommi-music .album-heading {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      padding-right: 14px;
+    }
+    #tommi-music .album-copy {
+      display: contents;
+    }
+    #tommi-music .head-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 2px 14px 2px 2px;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12.2px;
+      line-height: 1.52;
+      color: #d9e2f2;
+    }
+    #tommi-music .head-box:last-child {
+      border-right: 0;
+      padding-right: 2px;
+    }
+    #tommi-music .head-box p {
+      margin: 0;
+      color: #d5dcec;
+    }
+    #tommi-music .head-box-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      opacity: 0.92;
+    }
+    #tommi-music .album-head.courier .head-box-label { color: var(--cyan); }
+    #tommi-music .album-head.london .head-box-label { color: var(--uk-highlight); }
+    #tommi-music .album-head.pelipaiva .head-box-label { color: var(--jok-yellow); }
+
+    @container (max-width: 720px) {
+      #tommi-music .album-head {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      #tommi-music .album-heading {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 0 0 7px;
+      }
+      #tommi-music .head-box {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 0 0 8px;
+      }
+      #tommi-music .head-box:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+    }
+    @container (max-width: 500px) {
+      #tommi-music .album-head {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 11px 12px 11px 15px;
+      }
+      #tommi-music .album-heading {
+        margin-bottom: 0;
+      }
+      #tommi-music .head-box {
+        padding: 0 0 8px;
+        font-size: 11.8px;
+        line-height: 1.48;
+      }
+      #tommi-music .head-box:last-child {
+        padding-bottom: 0;
+      }
+    }
+
+    /* Reunusten selkeä ulkoa-sisälle -hierarkia (v0.90) */
+    #tommi-music {
+      border: 1px solid #32436b;
+    }
+    #tommi-music .album-tab,
+    #tommi-music .album-panel {
+      border-color: #455a86;
+    }
+    #tommi-music .album-head,
+    #tommi-music .card {
+      border-color: #3b4f78;
+    }
+    #tommi-music .ln-track-btn,
+    #tommi-music .pel-track-btn {
+      border-color: #33446b;
+    }
+    #tommi-music .ln-track-btn:hover,
+    #tommi-music .pel-track-btn:hover:not(:disabled) {
+      border-color: #4f6596;
+    }
+    #tommi-music .ln-mobile-bar {
+      border-color: #36486e;
+    }
+    @container (max-width: 500px) {
+      #tommi-music {
+        border: 0;
+      }
+      #tommi-music .ln-mobile-bar {
+        border-color: #36486e;
+      }
+    }
+
+    /* Mobiilin välilehdet yhtä leveiksi (v0.91) */
+    @container (max-width: 500px) {
+      #tommi-music .album-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+        padding: 0 4px;
+        gap: 3px;
+      }
+      #tommi-music .album-tab {
+        width: 100%;
+        padding: 6px 3px;
+        font-size: clamp(9.5px, 2.75cqi, 11px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    /* Mobiilin avattava, kompakti albumin pääkuvaus (Teema & Tarina) (v0.93) */
+    #tommi-music .album-copy-toggle {
+      display: none;
+    }
+    @container (max-width: 500px) {
+      #tommi-music .album-head {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        min-height: 0;
+        padding: 7px 10px 7px 13px;
+        margin-bottom: 8px;
+      }
+      #tommi-music .album-head .album-heading {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        border-right: 0;
+        border-bottom: 0;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+      #tommi-music .album-head .album-title-group {
+        min-width: 0;
+      }
+      #tommi-music .album-head .kicker {
+        font-size: 9px;
+        line-height: 1.1;
+        margin: 0 0 1px;
+      }
+      #tommi-music .album-head h2 {
+        font-size: 16.5px;
+        line-height: 1.15;
+        margin: 0;
+      }
+      #tommi-music .album-copy-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex: none;
+        padding: 4px 8px;
+        border: 1px solid #3f537e;
+        border-radius: 6px;
+        background: rgba(15, 22, 42, 0.78);
+        color: #dce6fa;
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      #tommi-music .album-copy-toggle .chev {
+        display: inline-block;
+        transition: transform .18s ease;
+      }
+      #tommi-music .album-copy-toggle[aria-expanded="true"] .chev {
+        transform: rotate(180deg);
+      }
+      #tommi-music .album-head .album-copy {
+        display: none;
+      }
+      #tommi-music .album-head.is-open .album-heading {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+        padding-bottom: 7px;
+      }
+      #tommi-music .album-head.is-open .album-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 8px;
+      }
+    }
+
+    /* Mobiilin yhtenäinen London Nights 01–10 -lista & Jokerit-vastaava fonttikoko (v0.94) */
+    #tommi-music .ln-label-mob { display: none; }
+    @container (max-width: 500px) {
+      #tommi-music [data-panel="london"] .ln-label-pc { display: none; }
+      #tommi-music [data-panel="london"] .ln-label-mob { display: inline; }
+      #tommi-music [data-panel="london"] .ln-side:nth-of-type(2) .ln-side-label { display: none; }
+      #tommi-music .london-tracks {
+        gap: 4px;
+      }
+      #tommi-music [data-panel="london"] .ln-side {
+        gap: 4px;
+      }
+      #tommi-music [data-panel="london"] .ln-track-btn {
+        grid-template-columns: 18px minmax(0, 1fr) auto;
+        gap: 6px;
+        padding: 5px 8px;
+        min-height: 29px;
+      }
+      #tommi-music [data-panel="london"] .ln-track-btn .ln-num,
+      #tommi-music [data-panel="courier"] .ln-track-btn .ln-num {
+        font-size: 10.5px;
+      }
+      #tommi-music [data-panel="london"] .ln-track-btn .ln-name,
+      #tommi-music [data-panel="courier"] .ln-track-btn .ln-name {
+        font-size: 10px;
+      }
+      #tommi-music [data-panel="london"] .ln-track-btn .ln-dur,
+      #tommi-music [data-panel="courier"] .ln-track-btn .ln-dur {
+        font-size: 10px;
+      }
+      #tommi-music [data-panel="courier"] .ln-track-btn {
+        grid-template-columns: 18px minmax(0, 1fr) auto;
+        gap: 6px;
+        padding: 6px 8px;
+        min-height: 30px;
+      }
+    }
+
+    /* Night Courier soittolistaupotus (PC + mobiili) */
+    #tommi-music .playlist-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 9px;
+    }
+    #tommi-music .playlist-actions .playlist,
+    #tommi-music .playlist-actions .playlist-embed-btn {
+      margin-top: 0;
+    }
+    #tommi-music .playlist-embed-btn {
+      display: inline-block;
+      padding: 7px 11px;
+      border: 1px solid #354568;
+      border-radius: 7px;
+      background: transparent;
+      color: #cbd5e1;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    #tommi-music .playlist-embed-btn:hover {
+      border-color: var(--cyan, #38bdf8);
+      color: #f8fafc;
+    }
+    #tommi-music .playlist-embed-btn[aria-pressed="true"] {
+      border-color: var(--cyan, #38bdf8);
+      background: rgba(56, 189, 248, 0.14);
+      color: #f8fafc;
+    }
+    @container (max-width: 500px) {
+      #tommi-music .playlist-actions {
+        gap: 6px;
+      }
+      #tommi-music .playlist-actions .playlist,
+      #tommi-music .playlist-actions .playlist-embed-btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+    }
+
+    #tommi-music [data-panel="london"] .playlist-embed-btn:hover,
+    #tommi-music [data-panel="london"] .playlist-embed-btn[aria-pressed="true"] {
+      border-color: var(--uk-highlight, #78b0ff);
+    }
+    #tommi-music [data-panel="london"] .playlist-embed-btn[aria-pressed="true"] {
+      background: rgba(120, 176, 255, 0.14);
+    }
+    #tommi-music [data-panel="pelipaiva"] .playlist-embed-btn:hover,
+    #tommi-music [data-panel="pelipaiva"] .playlist-embed-btn[aria-pressed="true"] {
+      border-color: var(--jok-yellow, #f1d53d);
+    }
+    #tommi-music [data-panel="pelipaiva"] .playlist-embed-btn[aria-pressed="true"] {
+      background: rgba(241, 213, 61, 0.14);
+    }
+
+    /* Kielivalitsin (FI / EN) */
+    #tommi-music .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: none;
+    }
+    #tommi-music .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(15, 22, 42, 0.85);
+    }
+    #tommi-music .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      line-height: 1;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    #tommi-music .lang-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    #tommi-music .lang-btn[aria-pressed="true"] {
+      color: #fff;
+      background: rgba(34, 211, 238, 0.16);
+      border-color: rgba(34, 211, 238, 0.65);
+    }
+    #tommi-music .flag-ico {
+      width: 15px;
+      height: 10px;
+      border-radius: 2px;
+      flex: none;
+      display: block;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+    @container (max-width: 500px) {
+      #tommi-music header {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      #tommi-music .header-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      #tommi-music .lang-btn {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+    }
+
+/* Täysleveä ja täyskorkea tausta itsenäisellä sivulla */
+#tommi-music {
+  min-height: 100vh;
+  border-radius: 0;
+}
+
+/* v0.95.9-testi: Otsikkobanneri, ⓘ yläriville, peittävät täbit ja terävämmät kehykset */
+#tommi-music {
+  --line: #4a608c;
+}
+#tommi-music header {
+  align-items: center;
+}
+#tommi-music header .about-toggle {
+  padding: 4px 8px;
+  border-color: #4a608c;
+  background: rgba(15, 22, 42, 0.85);
+}
+#tommi-music header .about-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+#tommi-music .hero-stage {
+  position: relative;
+  min-height: 126px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+#tommi-music .header-banner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 126px;
+  object-fit: cover;
+  object-position: right bottom;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+#tommi-music .hero-stage .opening {
+  position: relative;
+  z-index: 2;
+  max-width: none;
+  margin: 0;
+  padding-top: 8px;
+}
+#tommi-music .hero-stage .album-tabs {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+}
+#tommi-music .album-tab,
+#tommi-music .album-panel,
+#tommi-music .album-head,
+#tommi-music .card {
+  border-color: #4a608c;
+}
+#tommi-music .album-tab:disabled {
+  opacity: 1;
+  background: #0f1526;
+  color: #6b7b9a;
+  border-color: #34466b;
+  cursor: not-allowed;
+}
+@container (max-width: 500px) {
+  #tommi-music .header-banner {
+    display: none;
+  }
+  #tommi-music .hero-stage {
+    min-height: 0;
+    overflow: visible;
+  }
+  #tommi-music .hero-stage .opening {
+    padding-top: 2px;
+    margin-bottom: 8px;
+  }
+  #tommi-music .hero-stage .album-tabs {
+    align-self: stretch;
+  }
+  #tommi-music header .about-label {
+    display: none;
+  }
+  #tommi-music header .about-popover {
+    left: 0;
+    right: auto;
+  }
+}
+
+/* v0.95.11-testi: Mobiilin ylärivi — versionumero pois, ⓘ ja liput samalle yläriville */
+@container (max-width: 500px) {
+  #tommi-music header {
+    position: relative;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  #tommi-music .brand {
+    font-size: clamp(9.5px, 2.85cqi, 12px);
+    letter-spacing: 0.35px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #tommi-music .header-right {
+    width: auto;
+    justify-content: flex-end;
+    gap: 5px;
+    flex: none;
+  }
+  #tommi-music .version {
+    display: none;
+  }
+  #tommi-music header .about-wrap {
+    position: static;
+  }
+  #tommi-music header .about-toggle {
+    padding: 3px 6px;
+  }
+  #tommi-music header .about-popover {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    top: calc(100% + 6px);
+  }
+  #tommi-music .lang-switch {
+    gap: 2px;
+    padding: 2px;
+  }
+  #tommi-music .lang-btn {
+    padding: 3px 6px;
+    gap: 3px;
+    font-size: 10px;
+  }
+  #tommi-music .flag-ico {
+    width: 13px;
+    height: 9px;
+  }
+}
+
+/* v0.95.13-testi: Valkoinen ⓘ-ikoni paremman näkyvyyden vuoksi */
+#tommi-music header .about-icon {
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1;
+}
+#tommi-music header .about-toggle:hover {
+  border-color: #6b85ba;
+  background: rgba(25, 36, 68, 0.95);
+}
+
+/* v0.95.14-testi: Vahvemmat reunat avautuvaan tietokuplaan */
+#tommi-music .about-popover {
+  border: 1.5px solid #6e89bd;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(110, 137, 189, 0.25);
+}
+/* v0.95.15: PC-ulkoasun viimeistely (otsikkokoko, typografia, reunushierarkia, aktiivinen raita, video-placeholder) */
+@container (min-width: 501px) {
+  /* 1. Albumin nimi selkeämmin esiin */
+  #tommi-music .album-head .kicker {
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+  }
+  #tommi-music .album-head h2 {
+    font-size: 27px;
+    line-height: 1.08;
+    letter-spacing: -0.2px;
+    margin-top: 3px;
+  }
+
+  /* 2. Kuvaustekstien ja metatietojen parempi luettavuus */
+  #tommi-music .head-box {
+    font-size: 13px;
+    line-height: 1.56;
+    color: #dfe7f6;
+  }
+  #tommi-music .head-box p {
+    color: #dce5f5;
+  }
+  #tommi-music .head-box-label {
+    font-size: 10px;
+  }
+  #tommi-music .description {
+    font-size: 13.5px;
+    line-height: 1.64;
+    color: #dfe7f6;
+  }
+  #tommi-music .stat small {
+    font-size: 10.5px;
+  }
+  #tommi-music .stat span {
+    font-size: 12.5px;
+    color: #eef3fc;
+  }
+  #tommi-music .ln-track-btn .ln-name,
+  #tommi-music .pel-track-btn .ln-name {
+    font-size: 13px;
+  }
+  #tommi-music .ln-track-btn .ln-dur,
+  #tommi-music .pel-track-btn .ln-dur {
+    font-size: 11.5px;
+  }
+  #tommi-music .story {
+    font-size: 13px;
+    line-height: 1.62;
+    color: #c7d3e8;
+    padding: 13px 15px;
+  }
+  #tommi-music .story strong {
+    color: #e8eef9;
+    font-size: 13.5px;
+  }
+  #tommi-music .story p {
+    margin: 5px 0 0;
+  }
+
+  /* 3. Ulkoa sisälle pehmenevä reunushierarkia */
+  #tommi-music .card {
+    border-color: #384b73;
+  }
+  #tommi-music .video {
+    border-color: #34466b;
+  }
+  #tommi-music .ln-track-btn,
+  #tommi-music .pel-track-btn {
+    border-color: #2c3b5e;
+  }
+  #tommi-music .ln-track-btn:hover,
+  #tommi-music .pel-track-btn:hover:not(:disabled) {
+    border-color: #4c6496;
+    background: #16203a;
+  }
+  #tommi-music .stat {
+    border-color: #2f4066;
+    background: #0c1223;
+  }
+  #tommi-music .story {
+    border-color: #314268;
+    background: rgba(13, 18, 36, 0.55);
+  }
+  #tommi-music .ln-track-heading {
+    border-bottom-color: #314268;
+  }
+
+  /* 4. Valitun kappaleen selkeämpi korostus */
+  #tommi-music [data-panel="london"] .ln-track-btn[aria-pressed="true"] {
+    background: linear-gradient(#1a2748, #1a2748) padding-box, var(--uk-grad) border-box;
+    box-shadow: 0 0 0 1px rgba(120, 176, 255, 0.18), 0 4px 16px rgba(59, 111, 212, 0.24);
+  }
+  #tommi-music [data-panel="courier"] .ln-track-btn[aria-pressed="true"] {
+    background: linear-gradient(#1a2748, #1a2748) padding-box, var(--nc-grad) border-box;
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.18), 0 4px 16px rgba(34, 211, 238, 0.2);
+  }
+  #tommi-music [data-panel="pelipaiva"] .pel-track-btn[aria-pressed="true"] {
+    background: linear-gradient(#1a2748, #1a2748) padding-box, var(--jok-grad) border-box;
+    box-shadow: 0 0 0 1px rgba(241, 213, 61, 0.18), 0 4px 16px rgba(207, 33, 44, 0.22);
+  }
+  #tommi-music .ln-track-btn[aria-pressed="true"] .ln-name::before,
+  #tommi-music .pel-track-btn[aria-pressed="true"] .ln-name::before {
+    content: "▶ ";
+    font-size: 10px;
+    vertical-align: 1px;
+    margin-right: 3px;
+  }
+  #tommi-music [data-panel="london"] .ln-track-btn[aria-pressed="true"] .ln-name::before {
+    color: var(--uk-highlight);
+  }
+  #tommi-music [data-panel="courier"] .ln-track-btn[aria-pressed="true"] .ln-name::before {
+    color: var(--cyan);
+  }
+  #tommi-music [data-panel="pelipaiva"] .pel-track-btn[aria-pressed="true"] .ln-name::before {
+    color: var(--jok-yellow);
+  }
+  #tommi-music .ln-track-btn[aria-pressed="true"] .ln-dur,
+  #tommi-music .pel-track-btn[aria-pressed="true"] .ln-dur {
+    color: #dbe6f8;
+  }
+
+  /* 5. Videosoittimen tyhjän tilan visuaalinen viimeistely */
+  #tommi-music .placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 32%, rgba(59, 111, 212, 0.24), transparent 62%), #080c18;
+  }
+  #tommi-music [data-panel="london"] .placeholder {
+    background: radial-gradient(ellipse at 50% 32%, rgba(59, 111, 212, 0.24), transparent 62%),
+                radial-gradient(ellipse at 82% 85%, rgba(194, 75, 95, 0.14), transparent 55%),
+                #080c18;
+  }
+  #tommi-music [data-panel="courier"] .placeholder {
+    background: radial-gradient(ellipse at 50% 32%, rgba(34, 211, 238, 0.20), transparent 62%),
+                radial-gradient(ellipse at 82% 85%, rgba(217, 70, 239, 0.14), transparent 55%),
+                #080c18;
+  }
+  #tommi-music [data-panel="pelipaiva"] .placeholder {
+    background: radial-gradient(ellipse at 50% 32%, rgba(207, 33, 44, 0.22), transparent 62%),
+                radial-gradient(ellipse at 82% 85%, rgba(241, 213, 61, 0.12), transparent 55%),
+                #080c18;
+  }
+  #tommi-music .placeholder::before {
+    content: "▶";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding-left: 3px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 16px;
+    margin-bottom: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  #tommi-music .placeholder strong {
+    font-size: 18px;
+    letter-spacing: -0.1px;
+    color: #f1f5f9;
+    margin-bottom: 0;
+  }
+  #tommi-music .placeholder span {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(174, 187, 212, 0.26);
+    background: rgba(15, 22, 42, 0.72);
+    color: #c4d1e8;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+  }
+}
+
+@container (min-width: 721px) {
+  #tommi-music .album-head {
+    grid-template-columns: 205px minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
