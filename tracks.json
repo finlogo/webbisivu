@@ -1,7 +1,7 @@
 {
   "settings": {
-    "versio": "v0.95.15-testi",
-    "pvm": "28.12.2026",
+    "versio": "v0.95.16-testi",
+    "pvm": "29.12.2026",
     "pel_soittolista": "https://www.youtube.com/playlist?list=PLZZB9dkx7LwY",
     "courier_soittolista": "https://www.youtube.com/playlist?list=PLApRUPya0x1Q",
     "courier_tarina": "Tulossa myöhemmin.",
@@ -20,13 +20,13 @@
       "info": "Jokerit -kannattajaversio",
       "genre": "Melodic Rave Trance",
       "radio": {
-        "id": "wHiKW-2JF_U",
+        "id": "",
         "bpm": "139",
         "time": "3:49",
         "available": true
       },
       "extended": {
-        "id": "JntqGHm_lmQ",
+        "id": "6LIzSFIn-do",
         "bpm": "139",
         "time": "5:23",
         "available": true
@@ -47,7 +47,7 @@
         "available": false
       },
       "extended": {
-        "id": "CBn7R_N9AAw",
+        "id": "KdgGLuEtGvM",
         "bpm": "133",
         "time": "5:35",
         "available": true
@@ -62,13 +62,13 @@
       "info": "Jokerit -kannattajaversio",
       "genre": "Melodic Trance",
       "radio": {
-        "id": "KHiqJmvcA6c",
+        "id": "4CLo-8PAEnE",
         "bpm": "141",
         "time": "3:52",
         "available": true
       },
       "extended": {
-        "id": "qAa6uvLOUIk",
+        "id": "znNwtP9R8J8",
         "bpm": "140",
         "time": "6:00",
         "available": true
@@ -83,13 +83,13 @@
       "info": "Jokerit -kannattajaversio",
       "genre": "Melodic Choir Trance",
       "radio": {
-        "id": "48SWH2cMaMA",
+        "id": "dpK2MUve5KY",
         "bpm": "150",
         "time": "3:55",
         "available": true
       },
       "extended": {
-        "id": "UQ4353GUxSc",
+        "id": "U1-6UN4BNKA",
         "bpm": "146",
         "time": "5:24",
         "available": true
