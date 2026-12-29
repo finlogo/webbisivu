@@ -1,8 +1,8 @@
 # Tommi Vänninen | Musiikki × AI
 
-Source repository for the personal music website hosted via GitHub Pages at [music.vanninen.org](https://music.vanninen.org).
+Source repository for the personal music website hosted via GitHub Pages at [musiikki.vanninen.org](https://musiikki.vanninen.org).
 
-Henkilökohtaisen musiikkisivuston lähdekoodi ([music.vanninen.org](https://music.vanninen.org)).
+Henkilökohtaisen musiikkisivuston lähdekoodi ([musiikki.vanninen.org](https://musiikki.vanninen.org)).
 
 ## Copyright / Tekijänoikeudet
 

@@ -1,0 +1,21 @@
+# Secrets and environment variables
+.env
+.env.*
+*.pem
+*.key
+*id_rsa*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local backups & temporary files
+*.bak
+*.tmp
+*.log
