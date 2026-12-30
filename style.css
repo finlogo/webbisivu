@@ -1561,3 +1561,38 @@ html, body {
     height: 175px;
   }
 }
+
+/* v0.96.5: Mobiilin matala 120px vääristymätön studiobanneri (M2) + elävä valo/mittarikerros */
+@container (min-width: 501px) {
+  #tommi-music .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+@container (max-width: 500px) {
+  #tommi-music .hero-media {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    margin: 0 0 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+  #tommi-music .hero-media .header-banner,
+  #tommi-music .hero-media .header-fx {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    object-position: right center;
+  }
+  #tommi-music .hero-media .header-banner { z-index: 0; }
+  #tommi-music .hero-media .header-fx { z-index: 1; }
+}

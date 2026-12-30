@@ -824,6 +824,10 @@
     if (!ctx) return;
 
     const CW = 1876, CH = 350;
+    let recSpriteReady = false;
+    const recSprite = new Image();
+    recSprite.onload = () => { recSpriteReady = true; };
+    recSprite.src = 'data:image/webp;base64,UklGRv4PAABXRUJQVlA4WAoAAAAQAAAA/gAAcgAAQUxQSLEMAAABCcZtJClS98zhdP4RL9M7ov8TgFWa9SIFFSbcK6iIyCTft0JJlpBlDgh3CJKiBRyFQvKraPl9vU6ZobhtGyfS/mMn18s3IiYglgXmsKAp6pzm5UCZ1DsvPhFEbduo/EmHwfy7i5gANW7bOM7W262+B9C1rT2NWJ1PE08Rxo4ZKk7e/zGwZubEa+lL7pVk2TO/64hw4LaNI81snbZeO1Nv7wO+rW1z02jbtuOUqoQkjGQDtnHocIU753yvQ17We+5ZgDvn3LmdbWyDjUBVoCrV8QToJ89HBANHkhKd4vQuDj/YeUWJOlzQvtwqWh5ojBrjMdSHJMwjaAH7C62Kliwmsmeo/qTeW1q9Rrv2jCUf+sPYdMNYlbQ+T9F0iMB7wf+w/d7E2nc1aBxG49W40V5VD/dBGbbfJ153gBEHfYwndoGEQe4kzvvW0Lpw2y3wHUevf/rfSVXZBrct0Dvgw8vB2Q7AHzwG34SSpAT4fy+DaxWK8F21Cws0XYLB42BGyouYYZY2SklJGGc7Y4RIkLEbIVq2efASAhjRkDTahZqhiLjmKoLAEAiuc1EgBEgJ66YNQ4FrLlMTwGYJEjyHSnYiIGaSewHqwDasJS8iQgCBICNgrQgIYh0D1E0Y/3PlqjetQweoCSERMT/9gnbQqN9cjrmZyAYABUEgaw5BSCoXsiDraPywJAT+ky7b3bl6SnLUc2Fe3V3l0qRJeHf9+vdBQHwxT5SWerW8vSciRBQIKWGjMBJOBECuuf93xqt5jR2wCiVHkG6vtgY2U5pnv/8TAf0kL6CANmvfnMqa2y6TRRWFdRWJ6oDwAX6sP7SwLBV6GLq6bncEOG6EKMLE1ZOLCh8d99W75UugbFSdGXYzW9oJBPjkq/HB/XJ1+ncCJCcOZrAmQAjIf65bOdW05kILTbQy7oh2c3Ow6YUAIWirn5P4/nf2ZsnUQjdbtho3s5BxuC8iXxk9VKfJcHt79VuHsA4+PunRyPm7eqOKdbU3JECxkYp8mKKVmrjxhK2p3I0dOJJ5LY38ihD9gy9muq3A1Jnxi/EWQ3c0QjT85OH6/KLpHQw+k/8akc4/fPvJ2DIf+lfnBNRnPpsZh7a6PkMoZCEVN/5/94QhZUyuzUsumyrboYfaUQdlG0Pox/1seztCZLW/vEL495tRHH/xQFe/ulGzo698vJ28FdFfXl2dGJONhk+7FxfAwa4yaQ6U7fxvc0Lky4WvvZN3ZBuRH1jLbf5kM8S6e8AaTNTxBgQeaPMlCGkcfKm99l7sRoWRKDrM5fbVcSf64+jw0E0hn2uvp5PXsPufGRzkJxaqVzdLk/TwdLj19iqg3B9tJYBNxn8IgUKU27PZ5twW5GaTFAg2Ou4A1TygeAlUUiAGwRRzZyA+g8qwuejYTbqY3PellfNu3hWRPqvHS1fy/fD5aEvGCCvtxycuG+x9NFxdB2RbKX2T6Cdh56/nANRXS/NmAnxx4P9aE6B8wLD2UIK0KraAQRFEtZCu84I9Z4ytWmCgdSYbXLKdw5o6JXBzkx/uiPRM/VAfx5hPDor9aOKiFczdpZruPD/Oh8sxdsxqWS3MTvGF3dXtlDhoUj2tBM8O4X8LgsPP4a8zQBDvPsuq2dkKjBT0eYIgca08eW5dwemJub+AwOt89L1/1hNZ4yqdYyAF96ftzlPpdW9gVcwIkzK3Wq+CrJbsab61/c8M5nP4zpxXvynUJ0ejp/61IE4baT2iZyu90/4DQfZ1tz6j4Onn45krJLn5Zx3cbAYCJi329zVopyc3/wiI6J30v347v7m4siKJAyyBIIDJIuk2tLQFiUWOLnwsRhtkFNwWqZQVqDCflM2D6x8NErmA9GY+gSiqrJ+9cVHopWwrhyeZmt15nT/N218Sxx12etHQOkuX1bi5nBAB9DrvfxTG79++AAw0ZiSj9X4RicmtS4NQXFBK9DJoZFUCgFZr7aGMggoeZ3qwX/oxVtBWdcR3Yl8Mt/8c4qDQnXvsd+zV+/v7/c9+Rp9JFRIusQn6xvuHqcp7KU5DS0Z0cNXVnbG3JwDgnCU3MCMA+UynlQ6CrUVUpW3mcmjvhUjdPNYAdGzhNOba5f1oAb2ECkCy6mi3p5Z3hZqbDnymsrPxzSJvep8+u0O2g6U1jSmlrGQ5ftx5KlDrPAI3PlkpNRitZeZ0biDrjBuKcQqEi1wmjRZkGJoHvdWfnku1B8AjdYQsckYaUFBWgNQqJ/ppqP0KVj30qNRswmE8m6oD/f8zmHHBpPZ+Zen1APvugYBJlJhqf4OuCwOIrBcHBdZ750ABZlWZKdWi5+Wzx9bj6mI+SQtob2PEEHgkGZZwuioo8MpppNnwygenbe5TThsdK8qlTbYlaiJLEKUxk9hOo35fywwCOA2nNibDaLJO40WEIgxRFOUAvGoJUhzgM+91qnf62v77tSr6yK0XRRDLRGkvADMrFLrWQvW2Rq8Yq4dcIVWoGgUuzk0JCDreIBCvlFp52mU+LDgVIgmta3IIhAgQYZRZiEgQMBIPpVFUQqGygOJCQ/+HQvPmsvLPFbxWMBqAzddK0DN32pOt1bUqe/KYWi4GISN8vAwQTheFOE5CN+LLe9o4caYt5B0/zkb1FIAo38ay3h/B2CLrylzAw5G+01DOo9xYodJTAy5xp6+2Do8y3BSpwHShpj1AZm47Thwyb0pLxIvMPbbZUZpcO0kdMnHOZBvrvf+3RywGgnc5wkpjwc4w8zOBSbwaYL6xDJqJjPL8UmQwKmaPJbWDyhInBOKknvRhukZ8uHaH/UIqQGAkgwC0OrYpRGtNt6QOrV887PS2d6/bec8TyjtqwVoBQiFnGs4E4CFChqAgF/6ZKh9Emo4rj7aq1swcA83kQIpu1eJQsb63OLmuocs5gNQH22SAS9CY3t3ieT8dC7EqYBNCqOAAwKfwxQyZd2gu9M4wi+bOK8TeepZQR1uL9opSvHINmERzt9DpCOD1Uj+jkJ26m3WeHybL5P7NFXHWyQej7iTP7m8c6rY5Naq3dyfgqLbBgVnraqpk2uaFVksg9hDXASVr6Bslap4rONpMnHOPRf/YLtp5R1qj4Avs5J/u4GdQ1B9VNykdSBd5OVrSwdsHn5XCei5dByrVnPz2BSndPHt4++0q3S/c9T+eIlxGw/6T372tPvr2Mf/YS+GSjq4ZZLKT920lFA23iiIg71WV9Ggj5o2mi7IqbM38jmhxpNQRVGllhuawvBdJcdZb3VxsU0oplQ2okqDfB/DXmdvSCilv//bEkq6cObGduNyc/mNaQB4n3YPh+NoMnrvZX+MczmZOxYiWyQj5KcSK1oMoJj+T8SbsQaRtlBLbt8DK1Z2eApoktN5nGtK+wejQUEIK+9Niai25rhHUZxMB2OOUH0HizMFugsX961cEiT/L0wEcoK5fvz4kpOroiOB8WQ77kyXYZvroU8b9r/TM/eyZ6Mg5l5K1xgIiPs9VoyDGZ8uBjyB3WRYhKewnFY0FjobsJCARyBCYKQzi05Hj/appCYDmj9VhAqjHk9vbfSGXM8VBRLPsDLP0CsF193d/atDruevTIzA2iQQFPYuylQqn213ldUzxkGElAinoDF3EhvysQJBwu8cjSBGAJKspUP6ngAwMACSYd6c6cZoLBgJ4U2F7PwAvltl2mcnjKsLxIYyyZy/eH0NgvRosBDQpY/jJVhdEDNt2B10zEzyxtfnPzI61UR3UCOUGBBFcr4cBaxBERAohgrVCEQpnr5M+BLh549T+iPbd5bYMc+L6L39Z9IRV5Bl2KVUy21Hk26TMkFIi05ajcqz77eN5HsBEHXKJiXxCCrlxwca4wEEJoCAAYa2m/ie750KAddUtQb6/P5dukSweHkKIiOt5kxcDWFN1o4HAvershrgUvpO9J0+PTfti7DI444hBao/wJrq8zf5HTSz8j4sQEgKslYbgg2essp5SIIxIAFuukZ7Okt0SfGG4VxA8r1xe7kP8qXxmlMPcXGM3siGvwQd1mrcYD27WUrlltmqic6WW7VzYqWh2pipwFMJtjt+5sIXa3bb/0k4IH6SwzosFpnuagOQmoxUEU7dTpjwgmARHFilpc3i7wWMbzb3QynxQ2qHCIkDKHTcaIfcI6/IACaUkAQKDD6BY5zkkLiC/5uIQ1C2x56hlVHkyhPD/9XjRc2uZFua/OVizisD5ryUV0P7fmgC0KNNaCpK6K446mjpZwAcbZ8x77YBj0Dw8Xgq7QTXIAFYgyc7y7+xV2gLxwwyr92ci7RxQB725nFCl3aPPOSbQXqHVQvcUep123OnPWE/gNeYfQFHeRXqHhE7GjZyTHfQvBRm9fP/x/cerAAAAVlA4ICYDAADwGQCdASr/AHMAPjEYikQiIaETCFyAIAMEsbdwuT8ADLpzv+W/lJsf3QPxM5v7eMyb6cfwH5c/7H3c/0n2AeYB+j393/if7IdoDzAfxb+Jf5z+ke996APQA/qv9N9ID2APQA/aL0fv8T/uvgp/Zz9kvgX/Ur/mfn/s7o93TGgkdNgyhEFVvCAlFcME8i65TRI+dmnkeJ5hySInvUyoZAOgYEalL/Rao3DR2okKDVTDGXAfWqxZY3DZxm0bhJUW0w6O1Em7yhcRwVF1MqGQgJUbgvtph0dqNSAA/v17bQeOFP//xOYdOOd8mh+gnxfvyuwFVh7L3xiis23xi26ZaB994PlA+DUQtJhl7LSR02R/Vq31adyHy0kqUKXkV4MjlERf2I1wVClS/35Usn2yQdZ17j9UdZPxhg5afy815y6lzr5AlgAHprKI2+B0RIJpJ25u6n4ZmmVQ0gp5bCZJT7dY9nRf2yIGeCHAmP/zNy1e39Syz1HN039XjFhhHMkV5lcIIJIoazP78cbd+nmLdOvtMae/vi06WaWAArjogjMgBKlCmd6xQ5bfPuI9rYlVrzLD4tMvoAF4emqwnm+xUkiz7n6JC/NdhlVpe9HZVycLp3HDUAB7i8aSL0daA8UsBiVik4R1KnqL1EahBIL+8WQRzxGNsJgwM9S0GNTLX6Rw9SyN36cRZN0z6/cX+IVJdQX/2rtDnZuRBfWPQt9f4wvQF6gcbcUG4u7kzLIpKAXGv5A8fmPplHm/gj4KtOm5rXTNyfZfUu15659M7Sk6ZBwbwwHUD33plSfDYRAR9Ufn1a6N2vEzU9Qk6yv0CT4G3jDntR8ncw/TTfZPYGugcZMaVz4/Ld14tDX0e6L6LDlo6kpaOnsjICaWjqRNlo/GICrOy7g96PwOeJA/I4iaA9Ama0P25Wuyl5Ce49eIimY/yCqDo2hi0OljXXkvV4UXmaln+xUnzZbOzH3H1CHU5MaVz2NLlLiwdjnllCTcyP/gTmDgqMzIhpz+ex//2gj/9nk//9m3aTOZ8o+C163rDBKSdHjn299l2cpZS/+qNAAAAAAAAAAAAA==';
     const THEMES = {
       london: {
         wall:     [96, 150, 245],
@@ -1012,23 +1016,13 @@
       /* Oikean akustiikkaseinän albumikohtainen korostusvalo */
       drawGlow(1698, 162, 74, 104, curTheme.wall, 0.15 + 0.10 * (0.5 + 0.5 * Math.sin(flowPhase * 0.72 + 2.1)) + 0.09 * snare * energy);
 
-      /* 2. "RECORDING"-valokyltti: himmeä lepotilassa, syttyy lämpimän punaiseksi kun kappale soi */
-      if (recGlow > 0.01) {
-        const recPulse = 0.90 + 0.10 * Math.sin(flowPhase * 1.4);
+      /* 2. "RECORDING"-valokyltti: vain kirjaimet hehkuvat hillityn lämpimän punaisina kun kappale soi */
+      if (recGlow > 0.01 && recSpriteReady) {
+        const recPulse = 0.90 + 0.10 * Math.sin(flowPhase * 1.35);
         const rg = recGlow * recPulse;
-        /* Pehmeä punainen heijastus viereisiin pystyrimoihin */
-        drawGlow(1126, 42, 138, 66, [240, 42, 42], 0.24 * rg);
-        /* Itse kyltin kirkas punainen valo */
         ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.beginPath();
-        ctx.moveTo(1056, 17);
-        ctx.lineTo(1195, 31);
-        ctx.lineTo(1195, 65);
-        ctx.lineTo(1056, 52);
-        ctx.closePath();
-        ctx.fillStyle = `rgba(255, 48, 38, ${(0.34 * rg).toFixed(3)})`;
-        ctx.fill();
+        ctx.globalAlpha = Math.min(1, rg * 0.92);
+        ctx.drawImage(recSprite, 990, 0);
         ctx.restore();
       }
 
@@ -1142,7 +1136,7 @@
       if (!lastTs) lastTs = ts;
       const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
       lastTs = ts;
-      if (!document.hidden && !isMobileLayout()) {
+      if (!document.hidden) {
         drawFrame(dt);
       }
       requestAnimationFrame(tick);
