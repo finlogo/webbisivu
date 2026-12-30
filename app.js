@@ -877,10 +877,10 @@
     const curTheme = cloneTheme(THEMES[studioTargetAlbum] || THEMES.london);
 
     /* Konsolin sisäisen analysaattorilasiruudun 4 kulmaa (1876x350): TL, TR, BR, BL */
-    const SCR_TL = [1262.0, 277.0];
-    const SCR_TR = [1366.0, 269.0];
-    const SCR_BR = [1389.0, 301.0];
-    const SCR_BL = [1278.0, 312.0];
+    const SCR_TL = [1257.0, 281.0];
+    const SCR_TR = [1363.0, 273.0];
+    const SCR_BR = [1386.0, 306.0];
+    const SCR_BL = [1272.0, 314.0];
     /* Bilineaarinen projektio (u: 0 vasen -> 1 oikea, v: 0 pohja -> 1 yläreuna) */
     function scrPt(u, v) {
       const bx = SCR_BL[0] + u * (SCR_BR[0] - SCR_BL[0]);
