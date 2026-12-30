@@ -879,18 +879,34 @@
       { x: 1482, y: 80, rx: 30, ry: 18, phase: 3.1, warm: true }
     ];
 
-    /* Miksauspöydän perspektiiviin upotettu 12-kanavainen LED-tasomittari (ylänuppirivin takana) */
-    const METER_COUNT = 12;
-    const METER_SEGS = 6;
+    /* Miksauspöydän vasemmalle tasolle upotettu 3D-perspektiiviin lukittu 10-kanavainen LED-tasomittari */
+    const METER_COUNT = 10;
+    const METER_SEGS = 7;
+    const DESK_P0 = [1262.0, 314.0];     /* etuvasen kulma */
+    const DESK_U  = [108.0, -10.8];      /* nuppirivien suunta (vasen -> oikea) */
+    const DESK_V  = [-20.0, -26.0];      /* liukusäätimien syvyyssuunta (etu -> taka) */
+    function deskPt(u, v) {
+      return [
+        DESK_P0[0] + u * DESK_U[0] + v * DESK_V[0],
+        DESK_P0[1] + u * DESK_U[1] + v * DESK_V[1]
+      ];
+    }
+    function traceDeskQuad(u0, v0, u1, v1) {
+      const a = deskPt(u0, v0), b = deskPt(u1, v0), c = deskPt(u1, v1), d = deskPt(u0, v1);
+      ctx.beginPath();
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(b[0], b[1]);
+      ctx.lineTo(c[0], c[1]);
+      ctx.lineTo(d[0], d[1]);
+      ctx.closePath();
+    }
     const meters = [];
     for (let i = 0; i < METER_COUNT; i++) {
       const u = i / (METER_COUNT - 1);
-      const bx = 1368 + u * (1554 - 1368);
-      const by = 276 + u * (257 - 276);
       const bassW = 0.72 * Math.exp(-Math.pow((u - 0.18) / 0.28, 2)) + 0.18;
       const midW  = 0.65 * Math.exp(-Math.pow((u - 0.56) / 0.28, 2)) + 0.16;
       const hiW   = 0.52 * Math.exp(-Math.pow((u - 0.88) / 0.24, 2)) + 0.14;
-      meters.push({ i, u, bx, by, bassW, midW, hiW, level: 0.18, peak: 0.22 });
+      meters.push({ i, u, bassW, midW, hiW, level: 0.18, peak: 0.22 });
     }
 
     /* Miksauspöydän nuppirivin ja oikean laidan LED-painikkeiden pisteet */
@@ -977,14 +993,33 @@
       /* Oikean akustiikkaseinän albumikohtainen korostusvalo */
       drawGlow(1692, 160, 74, 102, curTheme.wall, 0.16 + 0.10 * (0.5 + 0.5 * Math.sin(flowPhase * 0.72 + 2.1)) + 0.09 * snare * energy);
 
-      /* 2. Miksauspöydän perspektiiviin upotettu LED-tasomittari (meter bridge) */
-      const tiltAngle = -0.102; /* pöydän perspektiivikulma */
+      /* 2. Pöytään upotettu fyysinen LED-tasomittaripaneeli (vasen taso, liukujen ja nuppien kulmassa) */
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      /* Upotettu kehys + tumma lasipinta */
+      traceDeskQuad(-0.045, -0.065, 1.045, 1.065);
+      ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(54, 72, 108, 0.48)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      traceDeskQuad(0.0, 0.0, 1.0, 1.0);
+      ctx.fillStyle = 'rgba(4, 7, 14, 0.92)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(26, 36, 58, 0.65)';
+      ctx.lineWidth = 1.0;
+      ctx.stroke();
+
+      /* 10 kanavaa x 7 LED-segmenttiä suoraan pöydän perspektiivissä */
+      const colSpan = 0.90 / METER_COUNT;
+      const segSpan = 0.84 / METER_SEGS;
       for (let idx = 0; idx < meters.length; idx++) {
         const m = meters[idx];
         const w1 = 0.5 + 0.5 * Math.sin(flowPhase * 2.1 - m.u * 7.5 + m.i * 0.4);
         const w2 = 0.5 + 0.5 * Math.cos(flowPhase * 3.4 + m.u * 11.0 - m.i * 0.9);
         const pulse = m.bassW * kick + m.midW * snare * 0.82 + m.hiW * w2 * 0.55;
-        const targetLvl = Math.min(1.0, (0.14 + 0.24 * w1 + 0.52 * pulse) * (0.38 + 0.68 * energy));
+        const targetLvl = Math.min(1.0, (0.14 + 0.24 * w1 + 0.52 * pulse) * (0.40 + 0.66 * energy));
         const rise = targetLvl > m.level ? Math.min(1, dt * 18) : Math.min(1, dt * 7.5);
         m.level += (targetLvl - m.level) * rise;
         if (m.level > m.peak) m.peak = m.level;
@@ -992,25 +1027,30 @@
 
         const activeSegs = Math.round(m.level * METER_SEGS);
         const peakSeg = Math.min(METER_SEGS - 1, Math.floor(m.peak * METER_SEGS));
+        const u0 = 0.05 + idx * colSpan;
+        const u1 = u0 + colSpan * 0.68;
 
-        ctx.save();
-        ctx.translate(m.bx, m.by);
-        ctx.rotate(tiltAngle);
         for (let seg = 0; seg < METER_SEGS; seg++) {
+          const v0 = 0.08 + seg * segSpan;
+          const v1 = v0 + segSpan * 0.62;
           const isLit = seg < activeSegs;
-          const isPeak = seg === peakSeg && m.peak > 0.24;
-          if (!isLit && !isPeak) continue;
-          const segCol = seg < 3 ? curTheme.ledLow : (seg < 5 ? curTheme.ledMid : curTheme.ledPeak);
-          const segAlpha = isLit ? (0.48 + 0.34 * energy) : (0.55 + 0.30 * energy);
-          const sy = -seg * 3.1;
-          ctx.fillStyle = rgbaStr(segCol, Math.min(0.92, segAlpha));
-          ctx.shadowColor = rgbaStr(segCol, 0.55);
-          ctx.shadowBlur = 5;
-          ctx.fillRect(-3.2, sy - 1.7, 6.4, 1.9);
+          const isPeak = seg === peakSeg && m.peak > 0.22;
+          traceDeskQuad(u0, v0, u1, v1);
+          if (isLit || isPeak) {
+            const segCol = seg < 4 ? curTheme.ledLow : (seg < 6 ? curTheme.ledMid : curTheme.ledPeak);
+            const segAlpha = isLit ? (0.56 + 0.34 * energy) : (0.64 + 0.28 * energy);
+            ctx.fillStyle = rgbaStr(segCol, Math.min(0.95, segAlpha));
+            ctx.shadowColor = rgbaStr(segCol, 0.55);
+            ctx.shadowBlur = 4;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          } else {
+            ctx.fillStyle = 'rgba(26, 36, 58, 0.42)';
+            ctx.fill();
+          }
         }
-        ctx.restore();
       }
-      ctx.shadowBlur = 0;
+      ctx.restore();
 
       /* 3. Miksauspöydän meripihkanuppien ja oikean laidan LED-painikkeiden elävä hehku */
       for (let i = 0; i < KNOBS.length; i++) {

@@ -1548,6 +1548,5 @@ html, body {
     z-index: 1;
     pointer-events: none;
     user-select: none;
-    mix-blend-mode: screen;
   }
 }
