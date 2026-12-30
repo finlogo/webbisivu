@@ -548,6 +548,7 @@
     if (album === next) return;
     const previous = album;
     album = next;
+    studioSetAlbum(album);
     $$('[data-album]').forEach(button => {
       button.setAttribute('aria-selected', String(button.dataset.album === album));
     });
@@ -809,105 +810,121 @@
     else if (state === 0 || state === 2 || state === -1) waveSetPlaying(false);
   });
 
-  (function initHeaderWave() {
-    const canvas = $('#header-wave');
-    const gearImg = $('#header-gear-img');
+  let studioTargetAlbum = album;
+  function studioSetAlbum(nextAlbum) {
+    if (nextAlbum === 'london' || nextAlbum === 'courier' || nextAlbum === 'pelipaiva') {
+      studioTargetAlbum = nextAlbum;
+    }
+  }
+
+  (function initStudioFx() {
+    const canvas = $('#header-fx');
     if (!canvas || !canvas.getContext) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    if (gearImg) {
-      gearImg.addEventListener('error', () => {
-        if (gearImg.dataset.fallbackApplied) return;
-        gearImg.dataset.fallbackApplied = '1';
-        waveEnabled = false;
-        canvas.style.display = 'none';
-        gearImg.src = 'img/header-banner.webp';
-      });
-    }
-
-    const CW = 1876, CH = 252, SCALE = 0.95;
-    const xEnd = CW - 16.0;
-    const span = 976.0 * SCALE;
-    const xStart = xEnd - span;
-    const barStep = 18.9 * SCALE;
-    const barW = 9.2 * SCALE;
-    const rad = barW * 0.5;
-    const halfHMult = 61.2 * SCALE;
-    const halfHMax = 73.8 * SCALE;
-    const cy = 130.0;
-    const posX = CW - 348 - 24;
-    const posY = CH - 214 - 12;
-
-    const PALETTE = [
-      [0.00, [34, 211, 238]],
-      [0.28, [56, 152, 245]],
-      [0.56, [129, 140, 248]],
-      [0.80, [192, 76, 232]],
-      [1.00, [230, 58, 201]]
-    ];
-    function samplePalette(t) {
-      const c = Math.max(0, Math.min(1, t));
-      for (let k = 0; k < PALETTE.length - 1; k++) {
-        const [t0, c0] = PALETTE[k], [t1, c1] = PALETTE[k + 1];
-        if (c <= t1) {
-          const f = (c - t0) / Math.max(t1 - t0, 1e-6);
-          return [
-            Math.round(c0[0] + (c1[0] - c0[0]) * f),
-            Math.round(c0[1] + (c1[1] - c0[1]) * f),
-            Math.round(c0[2] + (c1[2] - c0[2]) * f)
-          ];
-        }
+    const CW = 1876, CH = 320;
+    const THEMES = {
+      london: {
+        wall:     [96, 150, 245],
+        overhead: [120, 176, 255],
+        ledLow:   [110, 176, 255],
+        ledMid:   [238, 186, 92],
+        ledPeak:  [214, 84, 108],
+        btn:      [120, 176, 255]
+      },
+      courier: {
+        wall:     [230, 58, 201],
+        overhead: [34, 211, 238],
+        ledLow:   [34, 211, 238],
+        ledMid:   [129, 140, 248],
+        ledPeak:  [230, 58, 201],
+        btn:      [34, 211, 238]
+      },
+      pelipaiva: {
+        wall:     [207, 33, 44],
+        overhead: [241, 213, 61],
+        ledLow:   [241, 213, 61],
+        ledMid:   [238, 132, 46],
+        ledPeak:  [220, 42, 54],
+        btn:      [241, 213, 61]
       }
-      return PALETTE[PALETTE.length - 1][1];
+    };
+
+    function cloneTheme(t) {
+      return {
+        wall: t.wall.slice(),
+        overhead: t.overhead.slice(),
+        ledLow: t.ledLow.slice(),
+        ledMid: t.ledMid.slice(),
+        ledPeak: t.ledPeak.slice(),
+        btn: t.btn.slice()
+      };
+    }
+    function lerpRgb(cur, tgt, k) {
+      cur[0] += (tgt[0] - cur[0]) * k;
+      cur[1] += (tgt[1] - cur[1]) * k;
+      cur[2] += (tgt[2] - cur[2]) * k;
+    }
+    function rgbaStr(c, a) {
+      return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a.toFixed(3)})`;
     }
 
-    /* Taustan staattinen pehmeä hehku offscreen-canvakselle */
-    const glowCanvas = document.createElement('canvas');
-    glowCanvas.width = CW; glowCanvas.height = CH;
-    const gctx = glowCanvas.getContext('2d');
-    function drawEllipseGlow(cx, gy, rx, ry, rgb, peakA) {
-      gctx.save();
-      gctx.translate(cx, gy);
-      gctx.scale(1, ry / rx);
-      const grad = gctx.createRadialGradient(0, 0, 0, 0, 0, rx * 1.85);
-      grad.addColorStop(0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${peakA})`);
-      grad.addColorStop(0.5, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(peakA * 0.35).toFixed(3)})`);
-      grad.addColorStop(1, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
-      gctx.fillStyle = grad;
-      gctx.beginPath();
-      gctx.arc(0, 0, rx * 1.85, 0, Math.PI * 2);
-      gctx.fill();
-      gctx.restore();
-    }
-    const cyanX = xStart + (1100.0 - 884.0) * SCALE;
-    drawEllipseGlow(cyanX, CH * 0.52, 240 * SCALE, 80 * SCALE, [34, 211, 238], 0.17);
-    drawEllipseGlow(posX - 80 * SCALE, CH * 0.50, 235 * SCALE, 88 * SCALE, [129, 140, 248], 0.19);
-    drawEllipseGlow(posX + 348 * 0.85, posY + 214 * 0.44, 195 * SCALE, 102 * SCALE, [230, 58, 201], 0.24);
+    const curTheme = cloneTheme(THEMES[studioTargetAlbum] || THEMES.london);
 
-    const bars = [];
-    for (let i = 0, bx = xStart; bx < xEnd; i++, bx += barStep) {
-      const u = (bx - xStart) / (xEnd - xStart);
-      const bassHump   = 0.88 * Math.exp(-Math.pow((u - 0.16) / 0.14, 2));
-      const lowMid     = 0.72 * Math.exp(-Math.pow((u - 0.42) / 0.13, 2));
-      const upperMid   = 0.58 * Math.exp(-Math.pow((u - 0.68) / 0.12, 2));
-      const treblePeak = 0.78 * Math.exp(-Math.pow((u - 0.90) / 0.12, 2));
-      const macro = 0.24 + Math.max(bassHump, lowMid, upperMid, treblePeak);
-      const detail = 0.78 + 0.18 * Math.sin(i * 1.15 + 0.4) + 0.14 * Math.cos(i * 2.05 - 0.6);
-      const leftEdge  = Math.max(0.32, Math.min(1.0, (u + 0.025) / 0.075));
-      const rightEdge = Math.max(0.42, Math.min(1.0, (1.0 - u) / 0.055));
-      const baseHh = Math.max(rad, Math.min(halfHMax, halfHMult * macro * detail * leftEdge * rightEdge));
-      const alpha = Math.min(0.95, 0.84 + 0.12 * macro) * (0.45 + 0.55 * leftEdge) * (0.60 + 0.40 * rightEdge);
-      const colC = samplePalette(u * 0.96 - 0.06);
-      const colO = samplePalette(u * 0.96 + 0.15);
-      const bassW = 0.24 * Math.exp(-Math.pow((u - 0.18) / 0.24, 2)) + 0.08;
-      const midW  = 0.18 * Math.exp(-Math.pow((u - 0.55) / 0.25, 2)) + 0.07;
-      bars.push({
-        i, bx, u, baseHh, alpha, bassW, midW,
-        cMid: `rgba(${Math.min(255, colC[0] + 24)},${Math.min(255, colC[1] + 24)},${Math.min(255, colC[2] + 24)},${alpha.toFixed(3)})`,
-        cOut: `rgba(${colO[0]},${colO[1]},${colO[2]},${alpha.toFixed(3)})`,
-        cGlow: `rgba(${colC[0]},${colC[1]},${colC[2]},${(alpha * 0.42).toFixed(3)})`
+    /* Kattospotit, pöytälamppu ja studion valokeilat (1876x320 koordinaatisto) */
+    const SPOTS = [
+      { x: 1321, y: 53, rx: 38, ry: 22, phase: 0.0, warm: true },
+      { x: 1412, y: 68, rx: 34, ry: 20, phase: 1.7, warm: true },
+      { x: 1482, y: 80, rx: 30, ry: 18, phase: 3.1, warm: true }
+    ];
+
+    /* Miksauspöydän perspektiiviin upotettu 12-kanavainen LED-tasomittari (ylänuppirivin takana) */
+    const METER_COUNT = 12;
+    const METER_SEGS = 6;
+    const meters = [];
+    for (let i = 0; i < METER_COUNT; i++) {
+      const u = i / (METER_COUNT - 1);
+      const bx = 1368 + u * (1554 - 1368);
+      const by = 276 + u * (257 - 276);
+      const bassW = 0.72 * Math.exp(-Math.pow((u - 0.18) / 0.28, 2)) + 0.18;
+      const midW  = 0.65 * Math.exp(-Math.pow((u - 0.56) / 0.28, 2)) + 0.16;
+      const hiW   = 0.52 * Math.exp(-Math.pow((u - 0.88) / 0.24, 2)) + 0.14;
+      meters.push({ i, u, bx, by, bassW, midW, hiW, level: 0.18, peak: 0.22 });
+    }
+
+    /* Miksauspöydän nuppirivin ja oikean laidan LED-painikkeiden pisteet */
+    const KNOBS = [];
+    for (let i = 0; i < 11; i++) {
+      const u = i / 10;
+      KNOBS.push({
+        x: 1378 + u * (1564 - 1378),
+        y: 286 + u * (268 - 286),
+        r: 10.5,
+        phase: i * 0.72
       });
+    }
+    const LED_BTNS = [
+      { x: 1592, y: 284, phase: 0.4 },
+      { x: 1607, y: 287, phase: 1.9 },
+      { x: 1622, y: 292, phase: 3.3 },
+      { x: 1636, y: 297, phase: 4.8 }
+    ];
+
+    function drawGlow(cx, cy, rx, ry, rgb, peakA) {
+      if (peakA <= 0.004) return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, ry / rx);
+      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      grad.addColorStop(0, rgbaStr(rgb, peakA));
+      grad.addColorStop(0.48, rgbaStr(rgb, peakA * 0.38));
+      grad.addColorStop(1, rgbaStr(rgb, 0));
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
     function beatEnv(f) {
@@ -916,51 +933,98 @@
     }
 
     let currentBpm = IDLE_BPM;
-    let energy = 0.60;
+    let energy = 0.42;
     let beatPhase = 0;
     let flowPhase = 0;
     let lastTs = 0;
 
     function drawFrame(dt) {
+      const targetTheme = THEMES[studioTargetAlbum] || THEMES.london;
+      const tk = Math.min(1, dt * 3.2);
+      lerpRgb(curTheme.wall, targetTheme.wall, tk);
+      lerpRgb(curTheme.overhead, targetTheme.overhead, tk);
+      lerpRgb(curTheme.ledLow, targetTheme.ledLow, tk);
+      lerpRgb(curTheme.ledMid, targetTheme.ledMid, tk);
+      lerpRgb(curTheme.ledPeak, targetTheme.ledPeak, tk);
+      lerpRgb(curTheme.btn, targetTheme.btn, tk);
+
       const targetBpm = waveIsPlaying ? waveTrackBpm : IDLE_BPM;
-      const targetEnergy = waveIsPlaying ? 1.10 : 0.60;
+      const targetEnergy = waveIsPlaying ? 1.0 : 0.42;
       const k = Math.min(1, dt * 2.8);
       currentBpm += (targetBpm - currentBpm) * k;
       energy += (targetEnergy - energy) * k;
 
       beatPhase = (beatPhase + (currentBpm / 60.0) * dt) % 10000;
-      flowPhase = (flowPhase + (currentBpm / 100.0) * dt * 1.85) % (Math.PI * 200);
+      flowPhase = (flowPhase + (currentBpm / 100.0) * dt * 1.65) % (Math.PI * 200);
 
       const kick = beatEnv(beatPhase % 1.0);
       const snare = beatEnv((beatPhase + 0.5) % 1.0);
+      const slowBreath = 0.5 + 0.5 * Math.sin(flowPhase * 0.55);
 
       ctx.clearRect(0, 0, CW, CH);
-      ctx.drawImage(glowCanvas, 0, 0);
 
-      for (let idx = 0; idx < bars.length; idx++) {
-        const b = bars[idx];
-        const wave1 = 0.14 * Math.sin(flowPhase * 1.65 - b.u * 8.0);
-        const wave2 = 0.10 * Math.sin(flowPhase * 2.75 + b.u * 12.5 + b.i * 0.65);
-        const pulse = b.bassW * (kick - 0.35) + b.midW * (snare - 0.35) * 0.65;
-        const mod = 0.96 + (wave1 + wave2 + pulse) * energy;
-        const hh = Math.max(rad + 1.0, Math.min(halfHMax * 1.08, b.baseHh * mod));
+      /* 1. Studion kattospotit, ylävalo, kulmalamppu ja oikean seinän albumikohtainen korostusvalo */
+      for (let s = 0; s < SPOTS.length; s++) {
+        const sp = SPOTS[s];
+        const b = 0.5 + 0.5 * Math.sin(flowPhase * 0.62 + sp.phase);
+        const alpha = (0.10 + 0.11 * b + 0.06 * kick * energy);
+        drawGlow(sp.x, sp.y, sp.rx, sp.ry, [255, 240, 212], alpha);
+      }
+      /* Keskiylävalo soittajien yläpuolella */
+      drawGlow(1522, 72, 118, 54, curTheme.overhead, 0.11 + 0.09 * slowBreath + 0.07 * kick * energy);
+      /* Vasemman kulman lämmin pöytälamppu */
+      drawGlow(1290, 152, 46, 36, [255, 186, 102], 0.09 + 0.06 * (0.5 + 0.5 * Math.sin(flowPhase * 0.48 + 1.2)));
+      /* Oikean akustiikkaseinän albumikohtainen korostusvalo */
+      drawGlow(1692, 160, 74, 102, curTheme.wall, 0.16 + 0.10 * (0.5 + 0.5 * Math.sin(flowPhase * 0.72 + 2.1)) + 0.09 * snare * energy);
 
-        const x = b.bx - rad;
-        const y = cy - hh;
-        const h = hh * 2;
-        const grad = ctx.createLinearGradient(0, y, 0, y + h);
-        grad.addColorStop(0, b.cOut);
-        grad.addColorStop(0.5, b.cMid);
-        grad.addColorStop(1, b.cOut);
+      /* 2. Miksauspöydän perspektiiviin upotettu LED-tasomittari (meter bridge) */
+      const tiltAngle = -0.102; /* pöydän perspektiivikulma */
+      for (let idx = 0; idx < meters.length; idx++) {
+        const m = meters[idx];
+        const w1 = 0.5 + 0.5 * Math.sin(flowPhase * 2.1 - m.u * 7.5 + m.i * 0.4);
+        const w2 = 0.5 + 0.5 * Math.cos(flowPhase * 3.4 + m.u * 11.0 - m.i * 0.9);
+        const pulse = m.bassW * kick + m.midW * snare * 0.82 + m.hiW * w2 * 0.55;
+        const targetLvl = Math.min(1.0, (0.14 + 0.24 * w1 + 0.52 * pulse) * (0.38 + 0.68 * energy));
+        const rise = targetLvl > m.level ? Math.min(1, dt * 18) : Math.min(1, dt * 7.5);
+        m.level += (targetLvl - m.level) * rise;
+        if (m.level > m.peak) m.peak = m.level;
+        else m.peak = Math.max(m.level, m.peak - dt * 0.42);
 
-        ctx.shadowColor = b.cGlow;
-        ctx.shadowBlur = 10;
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.roundRect(x, y, barW, h, rad);
-        ctx.fill();
+        const activeSegs = Math.round(m.level * METER_SEGS);
+        const peakSeg = Math.min(METER_SEGS - 1, Math.floor(m.peak * METER_SEGS));
+
+        ctx.save();
+        ctx.translate(m.bx, m.by);
+        ctx.rotate(tiltAngle);
+        for (let seg = 0; seg < METER_SEGS; seg++) {
+          const isLit = seg < activeSegs;
+          const isPeak = seg === peakSeg && m.peak > 0.24;
+          if (!isLit && !isPeak) continue;
+          const segCol = seg < 3 ? curTheme.ledLow : (seg < 5 ? curTheme.ledMid : curTheme.ledPeak);
+          const segAlpha = isLit ? (0.48 + 0.34 * energy) : (0.55 + 0.30 * energy);
+          const sy = -seg * 3.1;
+          ctx.fillStyle = rgbaStr(segCol, Math.min(0.92, segAlpha));
+          ctx.shadowColor = rgbaStr(segCol, 0.55);
+          ctx.shadowBlur = 5;
+          ctx.fillRect(-3.2, sy - 1.7, 6.4, 1.9);
+        }
+        ctx.restore();
       }
       ctx.shadowBlur = 0;
+
+      /* 3. Miksauspöydän meripihkanuppien ja oikean laidan LED-painikkeiden elävä hehku */
+      for (let i = 0; i < KNOBS.length; i++) {
+        const kn = KNOBS[i];
+        const flicker = 0.5 + 0.5 * Math.sin(flowPhase * 1.45 + kn.phase);
+        const a = 0.08 + 0.11 * flicker + 0.10 * kick * energy;
+        drawGlow(kn.x, kn.y, kn.r, kn.r * 0.68, [255, 190, 108], a);
+      }
+      for (let i = 0; i < LED_BTNS.length; i++) {
+        const lb = LED_BTNS[i];
+        const pulse = 0.5 + 0.5 * Math.sin(flowPhase * 2.2 + lb.phase);
+        const a = 0.22 + 0.24 * pulse + 0.18 * snare * energy;
+        drawGlow(lb.x, lb.y, 11, 7.5, curTheme.btn, a);
+      }
     }
 
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -970,7 +1034,6 @@
     }
 
     function tick(ts) {
-      if (!waveEnabled) return;
       if (!lastTs) lastTs = ts;
       const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
       lastTs = ts;
