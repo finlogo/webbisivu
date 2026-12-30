@@ -1596,3 +1596,22 @@ html, body {
   #tommi-music .hero-media .header-banner { z-index: 0; }
   #tommi-music .hero-media .header-fx { z-index: 1; }
 }
+
+/* v0.96.6: Mobiilin iso, laudoitukseton studiobanneri (aspect-ratio 652/350, 0% vääristymää, otsikko pois mobiilista) */
+@container (max-width: 500px) {
+  #tommi-music .hero-stage .opening {
+    display: none;
+  }
+  #tommi-music .hero-media {
+    height: auto;
+    aspect-ratio: 652 / 350;
+    margin: 8px 0 8px;
+    border-radius: 10px;
+  }
+  #tommi-music .hero-media .header-banner,
+  #tommi-music .hero-media .header-fx {
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+}
