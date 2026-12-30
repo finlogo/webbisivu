@@ -1514,3 +1514,19 @@ html, body {
     display: none;
   }
 }
+
+/* v0.95.21: Täysleveä studiobanneri (vain PC, korkeus 160px) */
+@container (min-width: 501px) {
+  #tommi-music .hero-stage {
+    min-height: 160px;
+  }
+  #tommi-music .header-banner {
+    height: 160px;
+    object-fit: cover;
+    object-position: right center;
+    z-index: 0;
+  }
+  #tommi-music .hero-stage .opening {
+    padding-top: 14px;
+  }
+}
