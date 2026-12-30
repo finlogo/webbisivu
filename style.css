@@ -1550,3 +1550,14 @@ html, body {
     user-select: none;
   }
 }
+
+/* v0.96.4: Uusi integroitu studiokonsoli (vain PC, korkeus 175px) */
+@container (min-width: 501px) {
+  #tommi-music .hero-stage {
+    min-height: 175px;
+  }
+  #tommi-music .header-banner,
+  #tommi-music .header-fx {
+    height: 175px;
+  }
+}

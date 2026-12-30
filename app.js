@@ -769,7 +769,7 @@
   }
 
   /* === Yläbannerin animoitu ääniaalto (60 BPM lepotila -> kappaleen BPM toistossa) === */
-  const IDLE_BPM = 60;
+  const IDLE_BPM = 40;
   let waveTrackBpm = 100;
   let waveIsPlaying = false;
   let waveEnabled = true;
@@ -823,7 +823,7 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const CW = 1876, CH = 320;
+    const CW = 1876, CH = 350;
     const THEMES = {
       london: {
         wall:     [96, 150, 245],
@@ -872,27 +872,21 @@
 
     const curTheme = cloneTheme(THEMES[studioTargetAlbum] || THEMES.london);
 
-    /* Kattospotit, pöytälamppu ja studion valokeilat (1876x320 koordinaatisto) */
-    const SPOTS = [
-      { x: 1321, y: 53, rx: 38, ry: 22, phase: 0.0, warm: true },
-      { x: 1412, y: 68, rx: 34, ry: 20, phase: 1.7, warm: true },
-      { x: 1482, y: 80, rx: 30, ry: 18, phase: 3.1, warm: true }
-    ];
-
-    /* Miksauspöydän vasemmalle tasolle upotettu 3D-perspektiiviin lukittu 10-kanavainen LED-tasomittari */
-    const METER_COUNT = 10;
-    const METER_SEGS = 9;
-    const DESK_P0 = [1252.0, 323.0];     /* etuvasen kulma (hieman vasemmalle & 2 lisäriviä etureunaan) */
-    const DESK_U  = [106.0, -10.6];      /* nuppirivien suunta (vasen -> oikea) */
-    const DESK_V  = [-27.0, -35.0];      /* liukusäätimien syvyyssuunta (etu -> taka) */
-    function deskPt(u, v) {
-      return [
-        DESK_P0[0] + u * DESK_U[0] + v * DESK_V[0],
-        DESK_P0[1] + u * DESK_U[1] + v * DESK_V[1]
-      ];
+    /* Konsolin sisäisen analysaattorilasiruudun 4 kulmaa (1876x350): TL, TR, BR, BL */
+    const SCR_TL = [1262.0, 277.0];
+    const SCR_TR = [1366.0, 269.0];
+    const SCR_BR = [1389.0, 301.0];
+    const SCR_BL = [1278.0, 312.0];
+    /* Bilineaarinen projektio (u: 0 vasen -> 1 oikea, v: 0 pohja -> 1 yläreuna) */
+    function scrPt(u, v) {
+      const bx = SCR_BL[0] + u * (SCR_BR[0] - SCR_BL[0]);
+      const by = SCR_BL[1] + u * (SCR_BR[1] - SCR_BL[1]);
+      const tx = SCR_TL[0] + u * (SCR_TR[0] - SCR_TL[0]);
+      const ty = SCR_TL[1] + u * (SCR_TR[1] - SCR_TL[1]);
+      return [bx + v * (tx - bx), by + v * (ty - by)];
     }
-    function traceDeskQuad(u0, v0, u1, v1) {
-      const a = deskPt(u0, v0), b = deskPt(u1, v0), c = deskPt(u1, v1), d = deskPt(u0, v1);
+    function traceScrQuad(u0, v0, u1, v1) {
+      const a = scrPt(u0, v0), b = scrPt(u1, v0), c = scrPt(u1, v1), d = scrPt(u0, v1);
       ctx.beginPath();
       ctx.moveTo(a[0], a[1]);
       ctx.lineTo(b[0], b[1]);
@@ -900,31 +894,52 @@
       ctx.lineTo(d[0], d[1]);
       ctx.closePath();
     }
-    const meters = [];
-    for (let i = 0; i < METER_COUNT; i++) {
-      const u = i / (METER_COUNT - 1);
-      const bassW = 0.72 * Math.exp(-Math.pow((u - 0.18) / 0.28, 2)) + 0.18;
-      const midW  = 0.65 * Math.exp(-Math.pow((u - 0.56) / 0.28, 2)) + 0.16;
-      const hiW   = 0.52 * Math.exp(-Math.pow((u - 0.88) / 0.24, 2)) + 0.14;
-      meters.push({ i, u, bassW, midW, hiW, level: 0.18, peak: 0.22 });
-    }
 
-    /* Miksauspöydän nuppirivin ja oikean laidan LED-painikkeiden pisteet */
+    const SPEC_BARS = 14;
+    const SPEC_SEGS = 8;
+    const spec = [];
+    for (let i = 0; i < SPEC_BARS; i++) {
+      const u = i / (SPEC_BARS - 1);
+      const bassW = 0.78 * Math.exp(-Math.pow((u - 0.16) / 0.24, 2)) + 0.16;
+      const midW  = 0.68 * Math.exp(-Math.pow((u - 0.52) / 0.25, 2)) + 0.14;
+      const hiW   = 0.54 * Math.exp(-Math.pow((u - 0.86) / 0.22, 2)) + 0.12;
+      spec.push({ i, u, bassW, midW, hiW, level: 0.16, peak: 0.20 });
+    }
+    const stereoVu = [
+      { level: 0.18, peak: 0.22, phase: 0.0 },
+      { level: 0.16, peak: 0.20, phase: 0.85 }
+    ];
+
+    /* 4 studion kattospottia + vasemman kitaraspotin valokeila */
+    const SPOTS = [
+      { x: 1338, y: 52, rx: 38, ry: 24, phase: 0.0 },
+      { x: 1424, y: 65, rx: 34, ry: 20, phase: 1.4 },
+      { x: 1492, y: 78, rx: 30, ry: 18, phase: 2.9 },
+      { x: 1608, y: 66, rx: 34, ry: 20, phase: 4.3 }
+    ];
+
+    /* 5 pyörönuppia analysaattorin alla + oikean puolen nupit ja LED-painikkeet */
+    const LEFT_KNOBS = [
+      { x: 1283, y: 323, phase: 0.2 },
+      { x: 1306, y: 320, phase: 1.3 },
+      { x: 1330, y: 317, phase: 2.5 },
+      { x: 1353, y: 314, phase: 3.7 },
+      { x: 1376, y: 311, phase: 4.9 }
+    ];
     const KNOBS = [];
     for (let i = 0; i < 11; i++) {
       const u = i / 10;
       KNOBS.push({
-        x: 1378 + u * (1564 - 1378),
-        y: 286 + u * (268 - 286),
-        r: 10.5,
+        x: 1404 + u * (1582 - 1404),
+        y: 275 + u * (258 - 275),
+        r: 9.5,
         phase: i * 0.72
       });
     }
     const LED_BTNS = [
-      { x: 1592, y: 284, phase: 0.4 },
-      { x: 1607, y: 287, phase: 1.9 },
-      { x: 1622, y: 292, phase: 3.3 },
-      { x: 1636, y: 297, phase: 4.8 }
+      { x: 1606, y: 276, phase: 0.5 },
+      { x: 1622, y: 279, phase: 2.0 },
+      { x: 1637, y: 284, phase: 3.6 }
     ];
 
     function drawGlow(cx, cy, rx, ry, rgb, peakA) {
@@ -934,7 +949,7 @@
       ctx.scale(1, ry / rx);
       const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
       grad.addColorStop(0, rgbaStr(rgb, peakA));
-      grad.addColorStop(0.48, rgbaStr(rgb, peakA * 0.38));
+      grad.addColorStop(0.48, rgbaStr(rgb, peakA * 0.36));
       grad.addColorStop(1, rgbaStr(rgb, 0));
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -949,7 +964,8 @@
     }
 
     let currentBpm = IDLE_BPM;
-    let energy = 0.42;
+    let energy = 0.28;
+    let recGlow = 0.0;
     let beatPhase = 0;
     let flowPhase = 0;
     let lastTs = 0;
@@ -965,13 +981,15 @@
       lerpRgb(curTheme.btn, targetTheme.btn, tk);
 
       const targetBpm = waveIsPlaying ? waveTrackBpm : IDLE_BPM;
-      const targetEnergy = waveIsPlaying ? 1.0 : 0.42;
+      const targetEnergy = waveIsPlaying ? 1.0 : 0.28;
+      const targetRec = waveIsPlaying ? 1.0 : 0.0;
       const k = Math.min(1, dt * 2.8);
       currentBpm += (targetBpm - currentBpm) * k;
       energy += (targetEnergy - energy) * k;
+      recGlow += (targetRec - recGlow) * Math.min(1, dt * 3.8);
 
       beatPhase = (beatPhase + (currentBpm / 60.0) * dt) % 10000;
-      flowPhase = (flowPhase + (currentBpm / 100.0) * dt * 1.65) % (Math.PI * 200);
+      flowPhase = (flowPhase + (currentBpm / 100.0) * dt * 1.55) % (Math.PI * 200);
 
       const kick = beatEnv(beatPhase % 1.0);
       const snare = beatEnv((beatPhase + 0.5) % 1.0);
@@ -979,91 +997,138 @@
 
       ctx.clearRect(0, 0, CW, CH);
 
-      /* 1. Studion kattospotit, ylävalo, kulmalamppu ja oikean seinän albumikohtainen korostusvalo */
+      /* 1. Studion valot (4 kattospottia + kitaravalokeila + ylävalo + kulmalamppu + oikean seinän albumivalo) */
       for (let s = 0; s < SPOTS.length; s++) {
         const sp = SPOTS[s];
-        const b = 0.5 + 0.5 * Math.sin(flowPhase * 0.62 + sp.phase);
-        const alpha = (0.10 + 0.11 * b + 0.06 * kick * energy);
-        drawGlow(sp.x, sp.y, sp.rx, sp.ry, [255, 240, 212], alpha);
+        const b = 0.5 + 0.5 * Math.sin(flowPhase * 0.70 + sp.phase);
+        drawGlow(sp.x, sp.y, sp.rx, sp.ry, [255, 240, 212], 0.08 + 0.11 * b + 0.06 * kick * energy);
       }
+      /* Vasemman kitaraspotin pehmeä vinovalo seinäkitaroihin */
+      drawGlow(1306, 118, 66, 78, [255, 216, 152], 0.05 + 0.07 * (0.5 + 0.5 * Math.sin(flowPhase * 0.52 + 0.6)) + 0.04 * kick * energy);
       /* Keskiylävalo soittajien yläpuolella */
-      drawGlow(1522, 72, 118, 54, curTheme.overhead, 0.11 + 0.09 * slowBreath + 0.07 * kick * energy);
+      drawGlow(1532, 68, 122, 56, curTheme.overhead, 0.10 + 0.09 * slowBreath + 0.07 * kick * energy);
       /* Vasemman kulman lämmin pöytälamppu */
-      drawGlow(1290, 152, 46, 36, [255, 186, 102], 0.09 + 0.06 * (0.5 + 0.5 * Math.sin(flowPhase * 0.48 + 1.2)));
+      drawGlow(1306, 165, 44, 34, [255, 186, 102], 0.08 + 0.06 * (0.5 + 0.5 * Math.sin(flowPhase * 0.45 + 1.2)));
       /* Oikean akustiikkaseinän albumikohtainen korostusvalo */
-      drawGlow(1692, 160, 74, 102, curTheme.wall, 0.16 + 0.10 * (0.5 + 0.5 * Math.sin(flowPhase * 0.72 + 2.1)) + 0.09 * snare * energy);
+      drawGlow(1698, 162, 74, 104, curTheme.wall, 0.15 + 0.10 * (0.5 + 0.5 * Math.sin(flowPhase * 0.72 + 2.1)) + 0.09 * snare * energy);
 
-      /* 2. Pöytään upotettu fyysinen LED-tasomittaripaneeli (vasen taso, liukujen ja nuppien kulmassa) */
+      /* 2. "RECORDING"-valokyltti: himmeä lepotilassa, syttyy lämpimän punaiseksi kun kappale soi */
+      if (recGlow > 0.01) {
+        const recPulse = 0.90 + 0.10 * Math.sin(flowPhase * 1.4);
+        const rg = recGlow * recPulse;
+        /* Pehmeä punainen heijastus viereisiin pystyrimoihin */
+        drawGlow(1126, 42, 138, 66, [240, 42, 42], 0.24 * rg);
+        /* Itse kyltin kirkas punainen valo */
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.beginPath();
+        ctx.moveTo(1056, 17);
+        ctx.lineTo(1195, 31);
+        ctx.lineTo(1195, 65);
+        ctx.lineTo(1056, 52);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(255, 48, 38, ${(0.34 * rg).toFixed(3)})`;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* 3. Konsolin sisäisen näytön elävä spektrianalysaattori (14 kanavaa) + Stereo L/R VU */
       ctx.save();
-      ctx.globalCompositeOperation = 'source-over';
-      /* Pöydän lämpimään tummaan hiilisävyyn (RGB 33,29,26) sovitettu upotettu kehys + lasipinta */
-      traceDeskQuad(-0.038, -0.045, 1.038, 1.045);
-      ctx.fillStyle = 'rgba(14, 13, 13, 0.86)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(48, 42, 38, 0.48)';
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
+      /* Hento taustaruudukko lasiruudun sisään */
+      ctx.strokeStyle = 'rgba(130, 165, 215, 0.09)';
+      ctx.lineWidth = 0.8;
+      for (let g = 1; g <= 3; g++) {
+        const gv = g * 0.25;
+        const pL = scrPt(0.03, gv), pR = scrPt(0.97, gv);
+        ctx.beginPath();
+        ctx.moveTo(pL[0], pL[1]);
+        ctx.lineTo(pR[0], pR[1]);
+        ctx.stroke();
+      }
 
-      traceDeskQuad(0.0, 0.0, 1.0, 1.0);
-      ctx.fillStyle = 'rgba(8, 8, 10, 0.91)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(28, 25, 24, 0.62)';
-      ctx.lineWidth = 1.0;
-      ctx.stroke();
-
-      /* 10 kanavaa x 9 LED-segmenttiä suoraan pöydän perspektiivissä */
-      const colSpan = 0.91 / METER_COUNT;
-      const segSpan = 0.89 / METER_SEGS;
-      for (let idx = 0; idx < meters.length; idx++) {
-        const m = meters[idx];
-        const w1 = 0.5 + 0.5 * Math.sin(flowPhase * 2.1 - m.u * 7.5 + m.i * 0.4);
-        const w2 = 0.5 + 0.5 * Math.cos(flowPhase * 3.4 + m.u * 11.0 - m.i * 0.9);
-        const pulse = m.bassW * kick + m.midW * snare * 0.82 + m.hiW * w2 * 0.55;
-        const targetLvl = Math.min(1.0, (0.14 + 0.24 * w1 + 0.52 * pulse) * (0.40 + 0.66 * energy));
+      const barSpan = 0.74 / SPEC_BARS;
+      const segSpan = 0.84 / SPEC_SEGS;
+      for (let idx = 0; idx < spec.length; idx++) {
+        const m = spec[idx];
+        const w1 = 0.5 + 0.5 * Math.sin(flowPhase * 2.1 - m.u * 7.8 + m.i * 0.45);
+        const w2 = 0.5 + 0.5 * Math.cos(flowPhase * 3.3 + m.u * 11.2 - m.i * 0.85);
+        const pulse = m.bassW * kick + m.midW * snare * 0.82 + m.hiW * w2 * 0.58;
+        const targetLvl = Math.min(1.0, (0.14 + 0.26 * w1 + 0.54 * pulse) * (0.34 + 0.72 * energy));
         const rise = targetLvl > m.level ? Math.min(1, dt * 18) : Math.min(1, dt * 7.5);
         m.level += (targetLvl - m.level) * rise;
         if (m.level > m.peak) m.peak = m.level;
-        else m.peak = Math.max(m.level, m.peak - dt * 0.42);
+        else m.peak = Math.max(m.level, m.peak - dt * 0.44);
 
-        const activeSegs = Math.round(m.level * METER_SEGS);
-        const peakSeg = Math.min(METER_SEGS - 1, Math.floor(m.peak * METER_SEGS));
-        const u0 = 0.045 + idx * colSpan;
-        const u1 = u0 + colSpan * 0.68;
+        const activeSegs = Math.max(1, Math.round(m.level * SPEC_SEGS));
+        const peakSeg = Math.min(SPEC_SEGS - 1, Math.floor(m.peak * SPEC_SEGS));
+        const u0 = 0.04 + idx * barSpan;
+        const u1 = u0 + barSpan * 0.68;
 
-        for (let seg = 0; seg < METER_SEGS; seg++) {
-          const v0 = 0.055 + seg * segSpan;
-          const v1 = v0 + segSpan * 0.62;
+        for (let seg = 0; seg < SPEC_SEGS; seg++) {
+          const v0 = 0.08 + seg * segSpan;
+          const v1 = v0 + segSpan * 0.64;
           const isLit = seg < activeSegs;
           const isPeak = seg === peakSeg && m.peak > 0.20;
-          traceDeskQuad(u0, v0, u1, v1);
+          traceScrQuad(u0, v0, u1, v1);
           if (isLit || isPeak) {
             const segCol = seg < 5 ? curTheme.ledLow : (seg < 7 ? curTheme.ledMid : curTheme.ledPeak);
-            const segAlpha = isLit ? (0.56 + 0.34 * energy) : (0.64 + 0.28 * energy);
-            ctx.fillStyle = rgbaStr(segCol, Math.min(0.95, segAlpha));
-            ctx.shadowColor = rgbaStr(segCol, 0.52);
+            const segAlpha = isLit ? (0.58 + 0.36 * energy) : (0.68 + 0.26 * energy);
+            ctx.fillStyle = rgbaStr(segCol, Math.min(0.96, segAlpha));
+            ctx.shadowColor = rgbaStr(segCol, 0.55);
             ctx.shadowBlur = 4;
             ctx.fill();
             ctx.shadowBlur = 0;
           } else {
-            ctx.fillStyle = 'rgba(34, 30, 28, 0.46)';
+            ctx.fillStyle = 'rgba(28, 42, 66, 0.26)';
+            ctx.fill();
+          }
+        }
+      }
+
+      /* Oikean reunan 2 Stereo L/R VU -palkkia näytön sisällä */
+      for (let ch = 0; ch < 2; ch++) {
+        const vu = stereoVu[ch];
+        const vuWave = 0.5 + 0.5 * Math.sin(flowPhase * 2.5 + vu.phase);
+        const vuTarget = Math.min(1.0, (0.18 + 0.26 * vuWave + 0.52 * (ch === 0 ? kick : snare)) * (0.36 + 0.70 * energy));
+        vu.level += (vuTarget - vu.level) * Math.min(1, dt * (vuTarget > vu.level ? 16 : 7));
+        if (vu.level > vu.peak) vu.peak = vu.level;
+        else vu.peak = Math.max(vu.level, vu.peak - dt * 0.4);
+
+        const u0 = 0.835 + ch * 0.068;
+        const u1 = u0 + 0.046;
+        const activeSegs = Math.max(1, Math.round(vu.level * SPEC_SEGS));
+        for (let seg = 0; seg < SPEC_SEGS; seg++) {
+          const v0 = 0.08 + seg * segSpan;
+          const v1 = v0 + segSpan * 0.64;
+          traceScrQuad(u0, v0, u1, v1);
+          if (seg < activeSegs) {
+            const c = seg < 5 ? curTheme.ledMid : curTheme.ledPeak;
+            ctx.fillStyle = rgbaStr(c, Math.min(0.95, 0.55 + 0.38 * energy));
+            ctx.fill();
+          } else {
+            ctx.fillStyle = 'rgba(28, 42, 66, 0.24)';
             ctx.fill();
           }
         }
       }
       ctx.restore();
 
-      /* 3. Miksauspöydän meripihkanuppien ja oikean laidan LED-painikkeiden elävä hehku */
+      /* 4. Konsolin pyörönuppien ja oikean laidan LED-painikkeiden elävä hehku */
+      for (let i = 0; i < LEFT_KNOBS.length; i++) {
+        const lk = LEFT_KNOBS[i];
+        const p = 0.5 + 0.5 * Math.sin(flowPhase * 1.4 + lk.phase);
+        const c = i < 3 ? [255, 192, 110] : curTheme.btn;
+        drawGlow(lk.x, lk.y, 11, 7.5, c, 0.09 + 0.11 * p + 0.08 * kick * energy);
+      }
       for (let i = 0; i < KNOBS.length; i++) {
         const kn = KNOBS[i];
         const flicker = 0.5 + 0.5 * Math.sin(flowPhase * 1.45 + kn.phase);
-        const a = 0.08 + 0.11 * flicker + 0.10 * kick * energy;
-        drawGlow(kn.x, kn.y, kn.r, kn.r * 0.68, [255, 190, 108], a);
+        drawGlow(kn.x, kn.y, kn.r, kn.r * 0.66, [255, 190, 108], 0.07 + 0.10 * flicker + 0.09 * kick * energy);
       }
       for (let i = 0; i < LED_BTNS.length; i++) {
         const lb = LED_BTNS[i];
         const pulse = 0.5 + 0.5 * Math.sin(flowPhase * 2.2 + lb.phase);
-        const a = 0.22 + 0.24 * pulse + 0.18 * snare * energy;
-        drawGlow(lb.x, lb.y, 11, 7.5, curTheme.btn, a);
+        drawGlow(lb.x, lb.y, 10.5, 7.0, curTheme.btn, 0.20 + 0.22 * pulse + 0.18 * snare * energy);
       }
     }
 
