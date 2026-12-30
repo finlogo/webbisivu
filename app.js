@@ -881,10 +881,10 @@
 
     /* Miksauspöydän vasemmalle tasolle upotettu 3D-perspektiiviin lukittu 10-kanavainen LED-tasomittari */
     const METER_COUNT = 10;
-    const METER_SEGS = 7;
-    const DESK_P0 = [1262.0, 314.0];     /* etuvasen kulma */
-    const DESK_U  = [108.0, -10.8];      /* nuppirivien suunta (vasen -> oikea) */
-    const DESK_V  = [-20.0, -26.0];      /* liukusäätimien syvyyssuunta (etu -> taka) */
+    const METER_SEGS = 9;
+    const DESK_P0 = [1252.0, 323.0];     /* etuvasen kulma (hieman vasemmalle & 2 lisäriviä etureunaan) */
+    const DESK_U  = [106.0, -10.6];      /* nuppirivien suunta (vasen -> oikea) */
+    const DESK_V  = [-27.0, -35.0];      /* liukusäätimien syvyyssuunta (etu -> taka) */
     function deskPt(u, v) {
       return [
         DESK_P0[0] + u * DESK_U[0] + v * DESK_V[0],
@@ -996,24 +996,24 @@
       /* 2. Pöytään upotettu fyysinen LED-tasomittaripaneeli (vasen taso, liukujen ja nuppien kulmassa) */
       ctx.save();
       ctx.globalCompositeOperation = 'source-over';
-      /* Upotettu kehys + tumma lasipinta */
-      traceDeskQuad(-0.045, -0.065, 1.045, 1.065);
-      ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+      /* Pöydän lämpimään tummaan hiilisävyyn (RGB 33,29,26) sovitettu upotettu kehys + lasipinta */
+      traceDeskQuad(-0.038, -0.045, 1.038, 1.045);
+      ctx.fillStyle = 'rgba(14, 13, 13, 0.86)';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(54, 72, 108, 0.48)';
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(48, 42, 38, 0.48)';
+      ctx.lineWidth = 1.1;
       ctx.stroke();
 
       traceDeskQuad(0.0, 0.0, 1.0, 1.0);
-      ctx.fillStyle = 'rgba(4, 7, 14, 0.92)';
+      ctx.fillStyle = 'rgba(8, 8, 10, 0.91)';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(26, 36, 58, 0.65)';
+      ctx.strokeStyle = 'rgba(28, 25, 24, 0.62)';
       ctx.lineWidth = 1.0;
       ctx.stroke();
 
-      /* 10 kanavaa x 7 LED-segmenttiä suoraan pöydän perspektiivissä */
-      const colSpan = 0.90 / METER_COUNT;
-      const segSpan = 0.84 / METER_SEGS;
+      /* 10 kanavaa x 9 LED-segmenttiä suoraan pöydän perspektiivissä */
+      const colSpan = 0.91 / METER_COUNT;
+      const segSpan = 0.89 / METER_SEGS;
       for (let idx = 0; idx < meters.length; idx++) {
         const m = meters[idx];
         const w1 = 0.5 + 0.5 * Math.sin(flowPhase * 2.1 - m.u * 7.5 + m.i * 0.4);
@@ -1027,25 +1027,25 @@
 
         const activeSegs = Math.round(m.level * METER_SEGS);
         const peakSeg = Math.min(METER_SEGS - 1, Math.floor(m.peak * METER_SEGS));
-        const u0 = 0.05 + idx * colSpan;
+        const u0 = 0.045 + idx * colSpan;
         const u1 = u0 + colSpan * 0.68;
 
         for (let seg = 0; seg < METER_SEGS; seg++) {
-          const v0 = 0.08 + seg * segSpan;
+          const v0 = 0.055 + seg * segSpan;
           const v1 = v0 + segSpan * 0.62;
           const isLit = seg < activeSegs;
-          const isPeak = seg === peakSeg && m.peak > 0.22;
+          const isPeak = seg === peakSeg && m.peak > 0.20;
           traceDeskQuad(u0, v0, u1, v1);
           if (isLit || isPeak) {
-            const segCol = seg < 4 ? curTheme.ledLow : (seg < 6 ? curTheme.ledMid : curTheme.ledPeak);
+            const segCol = seg < 5 ? curTheme.ledLow : (seg < 7 ? curTheme.ledMid : curTheme.ledPeak);
             const segAlpha = isLit ? (0.56 + 0.34 * energy) : (0.64 + 0.28 * energy);
             ctx.fillStyle = rgbaStr(segCol, Math.min(0.95, segAlpha));
-            ctx.shadowColor = rgbaStr(segCol, 0.55);
+            ctx.shadowColor = rgbaStr(segCol, 0.52);
             ctx.shadowBlur = 4;
             ctx.fill();
             ctx.shadowBlur = 0;
           } else {
-            ctx.fillStyle = 'rgba(26, 36, 58, 0.42)';
+            ctx.fillStyle = 'rgba(34, 30, 28, 0.46)';
             ctx.fill();
           }
         }
