@@ -1679,23 +1679,52 @@ html, body {
     margin: 0 auto;
   }
 }
+/* v0.97.2: 3-palkkinen animoitu tasomittari soivalle kappaleelle + ❚❚ pause-ikoni PC-hoverilla */
+@keyframes lnEqBars {
+  0%, 100% { background-size: 2px 35%, 2px 95%, 2px 55%; }
+  25%      { background-size: 2px 92%, 2px 38%, 2px 82%; }
+  50%      { background-size: 2px 48%, 2px 88%, 2px 28%; }
+  75%      { background-size: 2px 82%, 2px 34%, 2px 96%; }
+}
 #tommi-music.is-playing .ln-track-btn[aria-pressed="true"] .ln-name::after,
 #tommi-music.is-playing .pel-track-btn[aria-pressed="true"] .ln-name::after {
   box-sizing: border-box;
-  width: 7px;
-  height: 9px;
-  background: transparent;
+  width: 10px;
+  height: 10px;
   clip-path: none;
-  border-left: 2.5px solid currentColor;
-  border-right: 2.5px solid currentColor;
+  border: 0;
+  background-color: transparent;
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%, 4px 100%, 8px 100%;
+  background-size: 2px 55%, 2px 95%, 2px 70%;
+  animation: lnEqBars 0.85s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  #tommi-music.is-playing .ln-track-btn[aria-pressed="true"] .ln-name::after,
+  #tommi-music.is-playing .pel-track-btn[aria-pressed="true"] .ln-name::after {
+    animation: none;
+  }
+}
+@media (hover: hover) {
+  #tommi-music.is-playing .ln-track-btn[aria-pressed="true"]:hover .ln-name::after,
+  #tommi-music.is-playing .pel-track-btn[aria-pressed="true"]:hover .ln-name::after {
+    width: 7px;
+    height: 9px;
+    margin-right: 3px;
+    background-image: none;
+    animation: none;
+    border-left: 2.5px solid currentColor;
+    border-right: 2.5px solid currentColor;
+  }
 }
 @container (max-width: 500px) {
   #tommi-music.is-playing .ln-track-btn[aria-pressed="true"] .ln-name::after,
   #tommi-music.is-playing .pel-track-btn[aria-pressed="true"] .ln-name::after {
-    box-sizing: border-box;
-    width: 6px;
-    height: 8px;
-    border-left: 2px solid currentColor;
-    border-right: 2px solid currentColor;
+    width: 10px;
+    height: 9px;
   }
 }
