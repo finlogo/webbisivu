@@ -329,9 +329,10 @@
 
   function video(element, id, title, autoplay) {
     const nextId = id || '';
-    const key = nextId ? nextId + ':' + lang : '';
+    const key = nextId;
     const existing = element.querySelector('iframe');
     if (key && element.dataset.videoId === key && existing) {
+      existing.title = title;
       if (autoplay && existing.dataset.ytApi === '1' && existing.contentWindow) {
         try {
           const cmd = waveIsPlaying ? 'pauseVideo' : 'playVideo';
@@ -384,8 +385,12 @@
   }
 
   function videoPlaylist(element, listId, title) {
-    const key = 'pl:' + (listId || '') + ':' + lang;
-    if (listId && element.dataset.videoId === key && element.querySelector('iframe')) return;
+    const key = listId ? 'pl:' + listId : '';
+    const existing = element.querySelector('iframe');
+    if (listId && element.dataset.videoId === key && existing) {
+      existing.title = title;
+      return;
+    }
     element.dataset.videoId = key;
     element.replaceChildren();
     if (!listId) return;
