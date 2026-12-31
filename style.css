@@ -1625,3 +1625,15 @@ html, body {
     mix-blend-mode: screen;
   }
 }
+
+/* v0.96.12: Mobiilin vaakaviiva pääkuvan ja albumivälilehtien väliin (vain mobiili <= 500px) */
+@container (max-width: 500px) {
+  #tommi-music .hero-media {
+    margin: 8px 0 0;
+  }
+  #tommi-music .hero-stage .album-tabs {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+}
