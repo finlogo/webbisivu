@@ -254,8 +254,14 @@
   function renderPlaylistButton(wrapId, url, emptyTitle) {
     const wrap = $('#' + wrapId);
     if (!wrap) return;
-    wrap.replaceChildren();
     if (url) {
+      const existingLink = wrap.querySelector('a.playlist');
+      if (existingLink && wrap.children.length === 1) {
+        if (existingLink.getAttribute('href') !== url) existingLink.href = url;
+        existingLink.textContent = T().openYt;
+        return;
+      }
+      wrap.replaceChildren();
       const link = document.createElement('a');
       link.className = 'playlist';
       link.href = url;
@@ -264,6 +270,13 @@
       link.textContent = T().openYt;
       wrap.append(link);
     } else {
+      const existingBtn = wrap.querySelector('button.courier-playlist');
+      if (existingBtn && wrap.children.length === 1) {
+        existingBtn.title = emptyTitle;
+        existingBtn.textContent = T().plSoon;
+        return;
+      }
+      wrap.replaceChildren();
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'courier-playlist';
@@ -370,7 +383,7 @@
     });
   }
 
-  function updatePel(autoplay) {
+  function updatePel(autoplay, keepVideo) {
     if (!pel[style]) return;
     const selected = pel[style];
     if (!selected) return;
@@ -390,10 +403,13 @@
     put('pel-bpm', track.bpm);
     put('pel-duration', track.time);
     waveSetTrackBpm(track.bpm);
-    video($('#pel-video'), track.id, 'Pelipäivä – ' + fullHeading, Boolean(autoplay));
+    const pelBox = $('#pel-video');
+    if (!(keepVideo && pelBox && pelBox.querySelector('iframe'))) {
+      video(pelBox, track.id, 'Pelipäivä – ' + fullHeading, Boolean(autoplay));
+    }
   }
 
-  function updateCourier(autoplay) {
+  function updateCourier(autoplay, keepVideo) {
     if (!courier[episode]) return;
     const track = courier[episode];
     if (!track) return;
@@ -418,10 +434,13 @@
     put('courier-bpm', track.bpm);
     put('courier-duration', track.time);
     waveSetTrackBpm(track.bpm);
-    video($('#courier-video'), track.videoId || '', track.name, Boolean(autoplay));
+    const cBox = $('#courier-video');
+    if (!(keepVideo && cBox && cBox.querySelector('iframe'))) {
+      video(cBox, track.videoId || '', track.name, Boolean(autoplay));
+    }
   }
 
-  function updateLondon(autoplay) {
+  function updateLondon(autoplay, keepVideo) {
     if (!london[londonIdx]) return;
     const track = london[londonIdx];
     if (!track) return;
@@ -447,7 +466,10 @@
     put('london-bpm', track.bpm || '');
     put('london-duration', track.time || '');
     waveSetTrackBpm(track.bpm);
-    video($('#london-video'), track.videoId || '', num + '. ' + track.name, Boolean(autoplay));
+    const lBox = $('#london-video');
+    if (!(keepVideo && lBox && lBox.querySelector('iframe'))) {
+      video(lBox, track.videoId || '', num + '. ' + track.name, Boolean(autoplay));
+    }
   }
 
   function selectAlbum(next, skipHash) {
@@ -589,7 +611,9 @@
   });
 
   function applyLanguage(nextLang) {
-    if (nextLang === 'fi' || nextLang === 'en') {
+    const isSwitch = nextLang === 'fi' || nextLang === 'en';
+    if (isSwitch) {
+      if (nextLang === lang) return;
       lang = nextLang;
       try { window.localStorage && window.localStorage.setItem('tv_music_lang', lang); } catch (e) {}
     }
@@ -637,12 +661,13 @@
     if (pelSides[0]) pelSides[0].textContent = t.pelSide1;
     if (pelSides[1]) pelSides[1].textContent = t.pelSide2;
     $$('.stats .stat small').forEach(s => { if (s.textContent === 'Kesto' || s.textContent === 'Duration') s.textContent = t.durLbl; });
-    const foot = $('footer'); if (foot) foot.textContent = t.footer;
+    const footCopy = $('footer > div:first-child') || $('footer');
+    if (footCopy) footCopy.textContent = t.footer;
     applySettings();
     syncPelButtons();
-    if (album === 'pelipaiva') updatePel();
-    else if (album === 'london') updateLondon();
-    else updateCourier();
+    if (album === 'pelipaiva') updatePel(false, isSwitch);
+    else if (album === 'london') updateLondon(false, isSwitch);
+    else updateCourier(false, isSwitch);
   }
 
   $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyLanguage(b.dataset.lang)));
