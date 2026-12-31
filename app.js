@@ -354,7 +354,9 @@
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.allowFullscreen = true;
-    if (isIOS) {
+    let inIframe = false;
+    try { inIframe = window.self !== window.top; } catch (_) { inIframe = true; }
+    if (inIframe && isIOS) {
       frame.src = playerUrl + '?v=' + encodeURIComponent(nextId) + '&hl=' + encodeURIComponent(lang);
     } else {
       const originParam = (window.location.origin && window.location.origin !== 'null')
@@ -377,7 +379,17 @@
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.allowFullscreen = true;
-    frame.src = playerUrl + '?list=' + encodeURIComponent(listId) + '&hl=' + encodeURIComponent(lang);
+    let inIframe = false;
+    try { inIframe = window.self !== window.top; } catch (_) { inIframe = true; }
+    if (inIframe) {
+      frame.src = playerUrl + '?list=' + encodeURIComponent(listId) + '&hl=' + encodeURIComponent(lang);
+    } else {
+      const originParam = (window.location.origin && window.location.origin !== 'null')
+        ? '&origin=' + encodeURIComponent(window.location.origin)
+        : '';
+      frame.src = 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(listId) + '&playsinline=1&enablejsapi=1&hl=' + encodeURIComponent(lang) + originParam;
+      frame.addEventListener('load', () => subscribeYtEvents(frame));
+    }
     element.append(frame);
   }
 
@@ -794,6 +806,8 @@
     };
     ping();
     setTimeout(ping, 450);
+    setTimeout(ping, 1200);
+    setTimeout(ping, 2500);
   }
 
   window.addEventListener('message', event => {
