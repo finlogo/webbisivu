@@ -1256,9 +1256,7 @@ html, body {
     gap: 5px;
     flex: none;
   }
-  #tommi-music .version {
-    display: none;
-  }
+  /* v0.96.14: versionumero näkyy footerissa sekä PC:llä että mobiilissa */
   #tommi-music header .about-wrap {
     position: static;
   }
@@ -1635,5 +1633,33 @@ html, body {
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid var(--line);
+  }
+}
+
+/* v0.96.14: Versionumero copyrightin alla (PC + mobiili) & valitun kappaleen ▶-ikoni myös mobiilissa */
+#tommi-music footer .version {
+  display: block;
+  margin-top: 4px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  opacity: 0.8;
+}
+@container (max-width: 500px) {
+  #tommi-music .ln-track-btn[aria-pressed="true"] .ln-name::before,
+  #tommi-music .pel-track-btn[aria-pressed="true"] .ln-name::before {
+    content: "▶ ";
+    font-size: 9px;
+    vertical-align: 1px;
+    margin-right: 3px;
+  }
+  #tommi-music [data-panel="london"] .ln-track-btn[aria-pressed="true"] .ln-name::before {
+    color: var(--uk-highlight);
+  }
+  #tommi-music [data-panel="courier"] .ln-track-btn[aria-pressed="true"] .ln-name::before {
+    color: var(--cyan);
+  }
+  #tommi-music [data-panel="pelipaiva"] .pel-track-btn[aria-pressed="true"] .ln-name::before {
+    color: var(--jok-yellow);
   }
 }

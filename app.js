@@ -300,11 +300,7 @@
   function applySettings() {
     const ver = $('#site-version');
     if (ver) {
-      ver.replaceChildren(
-        document.createTextNode(settings.versio || ''),
-        document.createElement('br'),
-        document.createTextNode(settings.pvm || '')
-      );
+      ver.textContent = String(settings.versio || '').replace(/-testi$/i, '');
     }
     renderPlaylistButton('pel-playlist-wrap', settings.pel_soittolista, T().emptyPlPel, {
       btnId: 'pel-playlist-embed-btn',
@@ -331,10 +327,26 @@
       : window.matchMedia('(max-width:500px)').matches;
   }
 
-  function video(element, id, title) {
+  function video(element, id, title, autoplay) {
     const nextId = id || '';
     const key = nextId ? nextId + ':' + lang : '';
-    if (key && element.dataset.videoId === key && element.querySelector('iframe')) return;
+    const existing = element.querySelector('iframe');
+    if (key && element.dataset.videoId === key && existing) {
+      if (autoplay && existing.dataset.ytApi === '1' && existing.contentWindow) {
+        try {
+          existing.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), 'https://www.youtube.com');
+        } catch (_) {}
+      }
+      return;
+    }
+    if (autoplay && nextId && existing && existing.dataset.ytApi === '1' && existing.contentWindow) {
+      element.dataset.videoId = key;
+      existing.title = title;
+      try {
+        existing.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'loadVideoById', args: [nextId] }), 'https://www.youtube.com');
+        return;
+      } catch (_) {}
+    }
     element.dataset.videoId = key;
     element.replaceChildren();
     waveSetPlaying(false);
@@ -357,12 +369,14 @@
     let inIframe = false;
     try { inIframe = window.self !== window.top; } catch (_) { inIframe = true; }
     if (inIframe && isIOS) {
-      frame.src = playerUrl + '?v=' + encodeURIComponent(nextId) + '&hl=' + encodeURIComponent(lang);
+      frame.src = playerUrl + '?v=' + encodeURIComponent(nextId) + '&hl=' + encodeURIComponent(lang) + (autoplay ? '&autoplay=1' : '');
     } else {
       const originParam = (window.location.origin && window.location.origin !== 'null')
         ? '&origin=' + encodeURIComponent(window.location.origin)
         : '';
-      frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(nextId) + '?playsinline=1&enablejsapi=1&hl=' + encodeURIComponent(lang) + originParam;
+      const autoParam = autoplay ? '&autoplay=1' : '';
+      frame.dataset.ytApi = '1';
+      frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(nextId) + '?playsinline=1&enablejsapi=1' + autoParam + '&hl=' + encodeURIComponent(lang) + originParam;
       frame.addEventListener('load', () => subscribeYtEvents(frame));
     }
     element.append(frame);
@@ -416,7 +430,7 @@
     });
   }
 
-  function updatePel() {
+  function updatePel(autoplay) {
     if (!pel[style]) return;
     const selected = pel[style];
     if (!selected) return;
@@ -456,10 +470,10 @@
     put('pel-bpm', track.bpm);
     put('pel-duration', track.time);
     waveSetTrackBpm(track.bpm);
-    video($('#pel-video'), track.id, 'Pelipäivä – ' + fullHeading);
+    video($('#pel-video'), track.id, 'Pelipäivä – ' + fullHeading, Boolean(autoplay));
   }
 
-  function updateCourier() {
+  function updateCourier(autoplay) {
     if (!courier[episode]) return;
     const track = courier[episode];
     if (!track) return;
@@ -504,10 +518,10 @@
     put('courier-bpm', track.bpm);
     put('courier-duration', track.time);
     waveSetTrackBpm(track.bpm);
-    video($('#courier-video'), track.videoId || '', track.name);
+    video($('#courier-video'), track.videoId || '', track.name, Boolean(autoplay));
   }
 
-  function updateLondon() {
+  function updateLondon(autoplay) {
     if (!london[londonIdx]) return;
     const track = london[londonIdx];
     if (!track) return;
@@ -553,7 +567,7 @@
     put('london-bpm', track.bpm || '');
     put('london-duration', track.time || '');
     waveSetTrackBpm(track.bpm);
-    video($('#london-video'), track.videoId || '', num + '. ' + track.name);
+    video($('#london-video'), track.videoId || '', num + '. ' + track.name, Boolean(autoplay));
   }
 
   function selectAlbum(next) {
@@ -621,11 +635,10 @@
       if (btn.disabled) return;
       const nextS = btn.dataset.pelStyle;
       const nextE = btn.dataset.pelEdit;
-      if (!pelPlaylistMode && style === nextS && edit === nextE) return;
       pelPlaylistMode = false;
       style = nextS;
       edit = nextE;
-      updatePel();
+      updatePel(true);
     });
   });
   function stepPel(delta) {
@@ -639,7 +652,7 @@
     const next = order[(i + delta + order.length) % order.length];
     style = next[0];
     edit = next[1];
-    updatePel();
+    updatePel(true);
   }
   $('#pel-prev')?.addEventListener('click', () => stepPel(-1));
   $('#pel-next')?.addEventListener('click', () => stepPel(1));
@@ -647,41 +660,39 @@
   $$('[data-episode]').forEach(button => {
     button.addEventListener('click', () => {
       const next = Number(button.dataset.episode);
-      if (!courierPlaylistMode && episode === next) return;
       courierPlaylistMode = false;
       episode = next;
-      updateCourier();
+      updateCourier(true);
     });
   });
   $('#nc-prev')?.addEventListener('click', () => {
     courierPlaylistMode = false;
     episode = (episode - 1 + courier.length) % courier.length;
-    updateCourier();
+    updateCourier(true);
   });
   $('#nc-next')?.addEventListener('click', () => {
     courierPlaylistMode = false;
     episode = (episode + 1) % courier.length;
-    updateCourier();
+    updateCourier(true);
   });
 
   $$('[data-london]').forEach(button => {
     button.addEventListener('click', () => {
       const next = Number(button.dataset.london);
-      if (!londonPlaylistMode && londonIdx === next) return;
       londonPlaylistMode = false;
       londonIdx = next;
-      updateLondon();
+      updateLondon(true);
     });
   });
   $('#ln-prev')?.addEventListener('click', () => {
     londonPlaylistMode = false;
     londonIdx = (londonIdx - 1 + london.length) % london.length;
-    updateLondon();
+    updateLondon(true);
   });
   $('#ln-next')?.addEventListener('click', () => {
     londonPlaylistMode = false;
     londonIdx = (londonIdx + 1) % london.length;
-    updateLondon();
+    updateLondon(true);
   });
 
   /* Alkurenderöinti tehdään kun tracks.json on ladattu */
