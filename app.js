@@ -1043,12 +1043,18 @@
       /* Oikean akustiikkaseinän albumikohtainen korostusvalo */
       drawGlow(1698, 162, 74, 104, curTheme.wall, 0.15 + 0.10 * (0.5 + 0.5 * Math.sin(flowPhase * 0.72 + 2.1)) + 0.09 * snare * energy);
 
-      /* 2. "RECORDING"-valokyltti: vain kirjaimet hehkuvat hillityn lämpimän punaisina kun kappale soi */
+      /* 2. "RECORDING"-valokyltti: lämmin punainen studiokyltin valokehä + additiivinen neonhehku kun kappale soi */
       if (recGlow > 0.01 && recSpriteReady) {
-        const recPulse = 0.90 + 0.10 * Math.sin(flowPhase * 1.35);
-        const rg = recGlow * recPulse;
+        const recPulse = 0.78 + 0.22 * (0.5 + 0.5 * Math.sin(flowPhase * 1.45)) + 0.08 * kick;
+        const rg = Math.min(1.08, recGlow * recPulse);
+        /* Ympäröivä lämmin punainen seinä-/kehyshehku + tiiviimpi valolaatikon ydin */
+        drawGlow(1130, 42, 138, 62, [255, 38, 28], 0.34 * rg);
+        drawGlow(1130, 42, 82, 30, [255, 76, 52], 0.42 * rg);
         ctx.save();
-        ctx.globalAlpha = Math.min(1, rg * 0.92);
+        ctx.globalAlpha = Math.min(1, rg * 0.95);
+        ctx.drawImage(recSprite, 990, 0);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = Math.min(1, rg * 0.72);
         ctx.drawImage(recSprite, 990, 0);
         ctx.restore();
       }
