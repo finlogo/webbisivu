@@ -1681,6 +1681,7 @@ html, body {
 }
 #tommi-music.is-playing .ln-track-btn[aria-pressed="true"] .ln-name::after,
 #tommi-music.is-playing .pel-track-btn[aria-pressed="true"] .ln-name::after {
+  box-sizing: border-box;
   width: 7px;
   height: 9px;
   background: transparent;
@@ -1691,6 +1692,7 @@ html, body {
 @container (max-width: 500px) {
   #tommi-music.is-playing .ln-track-btn[aria-pressed="true"] .ln-name::after,
   #tommi-music.is-playing .pel-track-btn[aria-pressed="true"] .ln-name::after {
+    box-sizing: border-box;
     width: 6px;
     height: 8px;
     border-left: 2px solid currentColor;
