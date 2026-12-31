@@ -1,14 +1,14 @@
 {
   "settings": {
-    "versio": "v0.96.7-testi",
-    "pvm": "30.12.2026",
+    "versio": "v0.96.8",
+    "pvm": "31.12.2026",
     "pel_soittolista": "https://www.youtube.com/playlist?list=PLZZB9dkx7LwY",
     "courier_soittolista": "https://www.youtube.com/playlist?list=PLApRUPya0x1Q",
     "courier_tarina": "Tulossa myöhemmin.",
     "courier_tarina_en": "Coming later.",
     "london_soittolista": "",
-    "london_tarina": "Lähes kaksi vuosikymmentä Lontoon jalkapallomatkoja, kymmeniä otteluita, yli 20 brittiseuraa ja toistakymmentä stadionia, tutut kulmapubit sekä kolmen ystävän vuosittainen pitkän viikonlopun perinne koottuna yhdeksi 10 kappaleen albumiksi (kokonaiskesto 48:11).",
-    "london_tarina_en": "Nearly two decades of London football trips — dozens of matches, over 20 British clubs, more than a dozen stadiums, familiar corner pubs, and three friends' annual long-weekend tradition gathered into a 10-track album (total runtime 48:11)."
+    "london_tarina": "Lähes kaksi vuosikymmentä Lontoon jalkapallomatkoja, kymmeniä otteluita, yli 20 brittiseuraa ja toistakymmentä stadionia, tutut kulmapubit sekä kolmen ystävän vuosittainen pitkän viikonlopun perinne koottuna yhdeksi 10 kappaleen albumiksi (kokonaiskesto 50:29).",
+    "london_tarina_en": "Nearly two decades of London football trips — dozens of matches, over 20 British clubs, more than a dozen stadiums, familiar corner pubs, and three friends' annual long-weekend tradition gathered into a 10-track album (total runtime 50:29)."
   },
   "pelipaiva": {
     "energinen": {
@@ -149,8 +149,8 @@
       "infoEn": "Helsinki → London",
       "genre": "Octave Mandolin Pub Roots",
       "videoId": "",
-      "bpm": "109",
-      "time": "4:27"
+      "bpm": "110",
+      "time": "4:28"
     },
     {
       "name": "Tap the Oyster",
@@ -165,20 +165,20 @@
       "time": "4:17"
     },
     {
-      "name": "Two Hours Before Kickoff",
+      "name": "Two Hours Before Kick-Off",
       "text": "Pelipäivän parhaat hetket alkavat jo kaksi tuntia ennen aloituspotkua stadionin lähikulmapubeissa. Pöydässä kiertävät London Pride ja Strongbow, ja tunnelma tiivistyy rauhassa.\n\nVaatetus pidetään neutraalina — vain West Hamin kotipeleissä ystävän yllä näkyy tuttu pelipaita.",
       "mobile": "Kaksi tuntia ennen aloituspotkua stadionin kulmapubissa: London Pride, Strongbow ja pelipäivän kiireetön odotus.",
-      "textEn": "The best moments of matchday start two hours before kickoff in the neighborhood pubs near the ground. London Pride and Strongbow make the rounds as anticipation builds at an unhurried pace.\n\nColors stay neutral — only at West Ham home games does a friend wear his familiar shirt.",
-      "mobileEn": "Two hours before kickoff in a corner pub near the stadium: London Pride, Strongbow, and the unhurried matchday buildup.",
+      "textEn": "The best moments of matchday start two hours before kick-off in the neighborhood pubs near the ground. London Pride and Strongbow make the rounds as anticipation builds at an unhurried pace.\n\nColors stay neutral — only at West Ham home games does a friend wear his familiar shirt.",
+      "mobileEn": "Two hours before kick-off in a corner pub near the stadium: London Pride, Strongbow, and the unhurried matchday buildup.",
       "info": "Länsi- & Itä-Lontoo",
       "infoEn": "West & East London",
       "genre": "Warm Pub Folk Ballad",
       "videoId": "",
-      "bpm": "90",
-      "time": "5:05"
+      "bpm": "89",
+      "time": "5:10"
     },
     {
-      "name": "Friends in the Away End",
+      "name": "Welcome to the Away End",
       "text": "Lämmin brittiläinen vieraanvaraisuus nousee pääosaan Craven Cottagen vieraskatsomossa Watfordin fanien keskellä, Stamford Bridgen päädyssä ja Emiratesilla Arsenal Finlandin porukassa.\n\nLoftus Roadilla koetaan myös suomalainen tähtihetki, kun Teemu Pukki iskee voittomaalin Norwichin paidassa.",
       "mobile": "Lämmin vastaanotto Craven Cottagella, Stamford Bridgellä ja Emiratesilla — sekä Teemu Pukin voittomaali Loftus Roadilla.",
       "textEn": "Warm British hospitality takes center stage in the Craven Cottage away end among Watford fans, behind the goal at Stamford Bridge, and at the Emirates with the Arsenal Finland crew.\n\nLoftus Road even delivers a proud Finnish highlight as Teemu Pukki nets the winner for Norwich.",
@@ -187,7 +187,7 @@
       "genre": "British Indie Folk-Rock",
       "videoId": "",
       "bpm": "112",
-      "time": "4:25"
+      "time": "4:47"
     },
     {
       "name": "Waiting at the Argyll Arms",
@@ -198,20 +198,20 @@
       "info": "Oxford Circus / Soho",
       "genre": "Irish / Celtic Pub Folk",
       "videoId": "",
-      "bpm": "108",
-      "time": "4:18"
+      "bpm": "107",
+      "time": "4:49"
     },
     {
       "name": "Spitfires, Steel & Stone",
-      "text": "Välipäivänä Lontoo avautuu historian ja nähtävyyksien kautta: Royal Air Force Museum, HMS Belfast Thamesilla, Churchill War Rooms, Greenwichin nollameridiaani sekä Big Ben ja Tower Bridge.\n\nPäivään mahtuvat myös hiljaiset stadionkierrokset Wembleyllä, Stamford Bridgellä, Emiratesilla ja Stratfordissa.",
-      "mobile": "Välipäivän historiaa ja nähtävyyksiä: RAF Museum, HMS Belfast, Churchill War Rooms, Greenwich ja stadionkierrokset.",
-      "textEn": "On the rest day, London opens up through history and landmarks: the Royal Air Force Museum, HMS Belfast on the Thames, Churchill War Rooms, the Greenwich Meridian, Big Ben, and Tower Bridge.\n\nThe day also fits quiet stadium tours at Wembley, Stamford Bridge, the Emirates, and Stratford.",
-      "mobileEn": "Rest-day history and landmarks: RAF Museum, HMS Belfast, Churchill War Rooms, Greenwich, and quiet stadium tours.",
+      "text": "Pelipäivien lomassa Lontoo avautuu historian ja nähtävyyksien kautta: RAF Museum Hendonissa, HMS Belfast Thamesilla, Churchill War Rooms, British Museum, National Gallery sekä Greenwichin nollameridiaani.\n\nMatkoihin mahtuvat myös hiljaiset stadionkierrokset — tyhjät katsomot, VIP-tilat, pukuhuoneet ja kentän laita.",
+      "mobile": "Historiaa ja nähtävyyksiä pelien lomassa: RAF Museum, HMS Belfast, Churchill War Rooms, Greenwich ja stadionkierrokset.",
+      "textEn": "Around the matches, London opens up through history and landmarks: the RAF Museum in Hendon, HMS Belfast on the Thames, Churchill War Rooms, the British Museum, the National Gallery, and Greenwich Mean Time.\n\nQuiet stadium tours add behind-the-scenes magic — empty stands, VIP lounges, dressing rooms, and pitchside views.",
+      "mobileEn": "History and landmarks around matchdays: RAF Museum, HMS Belfast, Churchill War Rooms, Greenwich, and stadium tours.",
       "info": "Westminster & Greenwich",
       "genre": "Heartland Country & Banjo",
       "videoId": "",
       "bpm": "97",
-      "time": "5:37"
+      "time": "5:58"
     },
     {
       "name": "West End to Stratford Lights",
@@ -223,10 +223,10 @@
       "genre": "Urban Americana / Folk-Rock",
       "videoId": "",
       "bpm": "100",
-      "time": "4:49"
+      "time": "4:53"
     },
     {
-      "name": "Wrong-Shaped Ball (Trains & Detours)",
+      "name": "Trains & Detours",
       "text": "Matkoille osuu yllättäviä käänteitä: junareissut Watfordiin, Birminghamin kautta The Hawthornsille ja Brightonin rantaan, Notting Hill Carnivalin syke liepeiltä aistittuna sekä Ronaldon poissaolo Craven Cottagelta.\n\nKerran tie vei Wembleylle rugbyn MM-kisojen ennätysyleisöön — vääränmuotoisen pallon pariin.",
       "mobile": "Junareissut The Hawthornsille ja Brightoniin, Notting Hill Carnivalin liepeet, Ronaldon poissaolo ja rugbyn MM-kisat Wembleyllä.",
       "textEn": "Every trip has its surprises: train rides to Watford, through Birmingham to The Hawthorns, and down to Brighton beach; catching the edge of Notting Hill Carnival; and Ronaldo missing out at Craven Cottage.\n\nOnce, the road even led to Wembley for a record Rugby World Cup crowd — and a wrong-shaped ball.",
@@ -235,31 +235,31 @@
       "genre": "Train-Beat Americana",
       "videoId": "",
       "bpm": "104",
-      "time": "5:12"
+      "time": "5:17"
     },
     {
       "name": "Ghosts of the Old Grounds",
-      "text": "Kunnianosoitus jo puretuille legendoille: ensimmäinen brittipeli Upton Parkilla ratsupoliisien keskellä sekä vanhan White Hart Lanen kaikuva tunnelma ja jälkipelit No. 8 Tottenhamin pihalla.\n\nHiljaiset pandemiavuodet muistuttivat, kuinka arvokkaita nämä yhteiset illat ovat.",
-      "mobile": "Muistoja puretuilta stadioneilta: Upton Park, vanha White Hart Lane, No. 8 Tottenham ja hiljaiset pandemiavuodet.",
-      "textEn": "A tribute to legendary grounds now gone: a first British match at Upton Park amidst mounted police, and the echoing atmosphere of old White Hart Lane followed by post-match drinks in the yard of No. 8 Tottenham.\n\nQuiet pandemic years were a reminder of just how precious these shared nights are.",
-      "mobileEn": "Memories of lost stadiums: Upton Park, old White Hart Lane, No. 8 Tottenham, and the quiet pandemic years.",
+      "text": "Kunnianosoitus jo puretuille legendoille: ensimmäinen brittipeli Upton Parkilla, vanhan White Hart Lanen kaikuva tunnelma ja jälkipelit Bell and Haren pihalla suomalaisten kohtaamisten kera.\n\nHiljaiset sulkuvuodet, vanha Highbury ja Craven Cottagen uusi Riverside Stand muistuttavat, miten aika muuttaa stadioneita.",
+      "mobile": "Muistoja puretuilta ja muuttuneilta stadioneilta: Upton Park, vanha White Hart Lane, Bell and Hare, Highbury ja sulkuvuodet.",
+      "textEn": "A tribute to legendary grounds now gone: a first British match at Upton Park, the echoing atmosphere of old White Hart Lane, and post-match pints in the yard of the Bell and Hare.\n\nQuiet lockdown years, old Highbury, and Craven Cottage's rebuilt Riverside Stand recall how stadiums evolve while memories last.",
+      "mobileEn": "Memories of lost and changing grounds: Upton Park, old White Hart Lane, the Bell and Hare, Highbury, and the lockdown years.",
       "info": "Upton Park & White Hart Lane",
-      "genre": "Gritty Folk Bluegrass",
+      "genre": "Gritty Folk Bluegrass + Harmonica",
       "videoId": "",
-      "bpm": "108",
-      "time": "4:56"
+      "bpm": "110",
+      "time": "5:35"
     },
     {
       "name": "Three Nights, One More Round",
-      "text": "Finaali palaa Paddingtonin tuttuihin pubeihin: The Victoriaan suomalaisten Fulham-fanien ja Litmas-paidan äärelle sekä The Sussex Armsiin ja The Sawyers Armsiin muistelemaan The Valleyn ja The Denin iltoja.\n\nAamulla vielä viimeinen Oyster-napautus ja Gatwick Express kohti kotilentoa — kunnes ensi vuonna palataan taas.",
-      "mobile": "Viimeinen kierros Paddingtonin pubeissa, muistot The Valleylta ja The Deniltä sekä maanantaiaamun Gatwick Express kohti kotia.",
-      "textEn": "The finale returns to Paddington's familiar pubs: The Victoria with Finnish Fulham fans and a Litmanen shirt, plus The Sussex Arms and The Sawyers Arms recalling nights at The Valley and The Den.\n\nIn the morning, one last Oyster tap and the Gatwick Express home — until next year's return.",
-      "mobileEn": "One last round in Paddington's pubs, memories of The Valley and The Den, and the morning Gatwick Express home.",
-      "info": "Paddington → Gatwick",
+      "text": "Finaali palaa sunnuntai-iltana Paddingtonin The Victoriaan suomalaisten Fulham-fanien ja Litmas-paidan äärelle muistelemaan The Valleyn ja The Denin iltoja sekä ystävän Argyle-vierasmatkoja.\n\nMaanantaina lento vie takaisin Helsinkiin — ja katse kääntyy jo kesäkuun otteluohjelmaan ja ensi syksyn reissuun.",
+      "mobile": "Viimeinen kierros Paddingtonin The Victoriassa, muistot The Valleylta ja The Deniltä sekä kotimatka kohti ensi vuoden reissua.",
+      "textEn": "The finale returns on Sunday night to Paddington's The Victoria with Finnish Fulham fans and a Litmanen shirt, recalling nights at The Valley and The Den and Argyle away days.\n\nMonday brings the flight back to Helsinki — already waiting for June fixtures and next autumn's return.",
+      "mobileEn": "One last round at Paddington's The Victoria, memories of The Valley and The Den, and the flight home looking ahead to next year.",
+      "info": "Paddington → Helsinki",
       "genre": "Folk-Country Finale",
       "videoId": "",
       "bpm": "111",
-      "time": "5:05"
+      "time": "5:14"
     }
   ]
 }
