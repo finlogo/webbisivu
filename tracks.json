@@ -1,6 +1,6 @@
 {
   "settings": {
-    "versio": "v0.96.12",
+    "versio": "v0.96.13",
     "pvm": "31.12.2026",
     "pel_soittolista": "https://www.youtube.com/playlist?list=PLZZB9dkx7LwY",
     "courier_soittolista": "https://www.youtube.com/playlist?list=PLApRUPya0x1Q",
@@ -148,7 +148,7 @@
       "info": "Helsinki → Lontoo",
       "infoEn": "Helsinki → London",
       "genre": "Octave Mandolin Pub Roots",
-      "videoId": "",
+      "videoId": "cSglKLWp1dQ",
       "bpm": "110",
       "time": "4:28"
     },
@@ -160,7 +160,7 @@
       "mobileEn": "Friday lunch at The Montagu Pyke, tapping the Oyster card on the Tube and Elizabeth line, and an early pint at Ye Olde Mitre.",
       "info": "Paddington & Holborn",
       "genre": "London Skiffle",
-      "videoId": "",
+      "videoId": "PjiqsBnEjHw",
       "bpm": "107",
       "time": "4:17"
     },
@@ -173,7 +173,7 @@
       "info": "Länsi- & Itä-Lontoo",
       "infoEn": "West & East London",
       "genre": "Warm Pub Folk Ballad",
-      "videoId": "",
+      "videoId": "DtTZBphCr8A",
       "bpm": "89",
       "time": "5:10"
     },
@@ -185,7 +185,7 @@
       "mobileEn": "Warm hospitality at Craven Cottage, Stamford Bridge, and the Emirates — plus Teemu Pukki's match-winner at Loftus Road.",
       "info": "Craven Cottage & Emirates",
       "genre": "British Indie Folk-Rock",
-      "videoId": "",
+      "videoId": "mC8eEm-tOvs",
       "bpm": "112",
       "time": "4:47"
     },
@@ -197,7 +197,7 @@
       "mobileEn": "Post-match pints at Soho's Argyll Arms, waiting for a Plymouth Argyle friend returning from his away trip in green.",
       "info": "Oxford Circus / Soho",
       "genre": "Irish / Celtic Pub Folk",
-      "videoId": "",
+      "videoId": "1SHi1zhAn8E",
       "bpm": "107",
       "time": "4:49"
     },
@@ -209,7 +209,7 @@
       "mobileEn": "History and landmarks around matchdays: RAF Museum, HMS Belfast, Churchill War Rooms, Greenwich, and stadium tours.",
       "info": "Westminster & Greenwich",
       "genre": "Heartland Country & Banjo",
-      "videoId": "",
+      "videoId": "jV87gD2iOK0",
       "bpm": "97",
       "time": "5:58"
     },
@@ -221,7 +221,7 @@
       "mobileEn": "From West End musicals via the Elizabeth line to Stratford's lights: West Ham at London Stadium and ABBA Voyage.",
       "info": "Leicester Sq & Stratford",
       "genre": "Urban Americana / Folk-Rock",
-      "videoId": "",
+      "videoId": "Do7DXk-bMAA",
       "bpm": "100",
       "time": "4:53"
     },
@@ -233,7 +233,7 @@
       "mobileEn": "Trains to The Hawthorns and Brighton, the edge of Notting Hill Carnival, Ronaldo's absence, and the Rugby World Cup at Wembley.",
       "info": "Brighton, WBA & Notting Hill",
       "genre": "Train-Beat Americana",
-      "videoId": "",
+      "videoId": "Hn5RzSbV7A0",
       "bpm": "104",
       "time": "5:17"
     },
@@ -245,7 +245,7 @@
       "mobileEn": "Memories of lost and changing grounds: Upton Park, old White Hart Lane, the Bell and Hare, Highbury, and the lockdown years.",
       "info": "Upton Park & White Hart Lane",
       "genre": "Gritty Folk Bluegrass + Harmonica",
-      "videoId": "",
+      "videoId": "BWlJkIXluFo",
       "bpm": "110",
       "time": "5:35"
     },
