@@ -1,14 +1,14 @@
 {
   "settings": {
-    "versio": "v0.96.9",
+    "versio": "v0.96.10",
     "pvm": "31.12.2026",
     "pel_soittolista": "https://www.youtube.com/playlist?list=PLZZB9dkx7LwY",
     "courier_soittolista": "https://www.youtube.com/playlist?list=PLApRUPya0x1Q",
     "courier_tarina": "Tulossa myöhemmin.",
     "courier_tarina_en": "Coming later.",
     "london_soittolista": "",
-    "london_tarina": "Lähes kaksi vuosikymmentä Lontoon jalkapallomatkoja, kymmeniä otteluita, yli 20 brittiseuraa ja toistakymmentä stadionia, tutut kulmapubit sekä kolmen ystävän vuosittainen pitkän viikonlopun perinne koottuna yhdeksi 10 kappaleen albumiksi (kokonaiskesto 50:29).",
-    "london_tarina_en": "Nearly two decades of London football trips — dozens of matches, over 20 British clubs, more than a dozen stadiums, familiar corner pubs, and three friends' annual long-weekend tradition gathered into a 10-track album (total runtime 50:29)."
+    "london_tarina": "Lähes kaksi vuosikymmentä reissuja, kymmeniä otteluita, yli 20 brittiseuraa ja toistakymmentä stadionia – niin nykyisiä kuin jo purettuja legendoja. Albumi kulkee perjantain saapumisesta maanantain kotimatkaan ja kokoaa matkojen muistot yhteen (10 kappaletta, kokonaiskesto 50:29).",
+    "london_tarina_en": "Nearly two decades of trips, dozens of matches, over 20 British clubs, and more than a dozen stadiums — both living grounds and lost legends. Following the journey from Friday arrival to Monday's flight home, the album gathers those memories into one record (10 tracks, total runtime 50:29)."
   },
   "pelipaiva": {
     "energinen": {

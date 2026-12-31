@@ -111,8 +111,8 @@
           'Elokuvallinen tarina kulkee auringonlaskusta sateisten katujen kiihkeään sykkeeseen ja yön pimeiden tuntien sekä aamunkoiton jännityksen kautta auringonnousun maaliin. Neljä kappaletta. Yksi yö. Yksi matka.'
         ],
         london: [
-          'Levy on tehty hyödyntäen erilaisia brittiläisen pubimusiikin, folkin ja akustisen countryn tyylejä. Vauhdikkaat pubikappaleet ja kiireettömät balladit vuorottelevat, ja yhteinen akustinen soundi sekä lämmin lauluääni kuljettavat iltaa eteenpäin.',
-          'Kymmenen tarinaa perinteisistä pitkän viikonlopun jalkapallomatkoista Lontooseen. Kappaleet vievät pelipäivien futiskohtaamisista ja viikonlopun tapahtumista kaupungin sykkeeseen sekä pubitunnelman aistimiseen ennen kotiinlähtöä.'
+          'Kantavana ideana on tarinankerronta, jota tukee brittiläinen musiikkityyli eri vivahteineen. Levy yhdistelee pubimusiikkia, folk-rockia, skiffleä ja country-Americanaa. Menevät pubiraidat ja kiireettömämmät tarinabiisit vuorottelevat, ja yhteinen akustinen bändisoundi sekä lämmin baritonilaulu sitovat kokonaisuuden yhteen.',
+          'Kolmen ystävän pitkän viikonlopun jalkapallomatkoista on kasvanut vuosien mittaan oma perinteensä. Kymmenen tarinaa Lontoosta ja sen ympäristöstä – stadioneista, pubeista, nähtävyyksistä, kulttuurista ja kaikesta siitä, mitä matkan varrelle sattuu.'
         ],
         pelipaiva: [
           'Sama Jokerit-henkinen kappale herää eloon neljänä erilaisena musiikillisena tulkintana — energisestä rave-trancesta ja areenarockista aina melodiseen tranceen ja juhlalliseen kuoroversioon. Tarjolla on sekä napakoita perus- että pitkäversioita.',
@@ -181,8 +181,8 @@
           'A cinematic journey from sunset into rain-slicked city streets, through the dark hours of a harbor blackout and pre-dawn tension, all the way to the sunrise finish line. Four tracks. One night. One journey.'
         ],
         london: [
-          'Built around classic British pub music, folk, and acoustic country styles. Lively pub anthems alternate with unhurried ballads, held together by a warm acoustic sound and storytelling vocals that carry the evening forward.',
-          'Ten stories from long-weekend football trips to London — capturing matchday encounters, city highlights, and the unmistakable atmosphere of neighborhood pubs before heading back home.'
+          'Built around storytelling supported by British musical traditions in all their shades. The album blends pub music, folk-rock, skiffle, and country-Americana — upbeat pub anthems alternate with unhurried story songs, tied together by an acoustic band sound and a warm baritone vocal.',
+          'Three friends\' long-weekend football trips have grown into a lasting tradition over the years. Ten stories from London and beyond — stadiums, pubs, sights, culture, and everything that happens along the way.'
         ],
         pelipaiva: [
           'One Finnish ice hockey game-day song for Jokerit Helsinki fans, reimagined in four distinct musical styles — from energetic rave trance and arena rock to melodic trance and a grand choir version, in both radio and extended edits.',
@@ -948,12 +948,13 @@
 
     function drawGlow(cx, cy, rx, ry, rgb, peakA) {
       if (peakA <= 0.004) return;
+      const effA = Math.min(0.95, peakA * (isMobileLayout() ? 1.28 : 1.0));
       ctx.save();
       ctx.translate(cx, cy);
       ctx.scale(1, ry / rx);
       const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
-      grad.addColorStop(0, rgbaStr(rgb, peakA));
-      grad.addColorStop(0.48, rgbaStr(rgb, peakA * 0.36));
+      grad.addColorStop(0, rgbaStr(rgb, effA));
+      grad.addColorStop(0.48, rgbaStr(rgb, effA * 0.36));
       grad.addColorStop(1, rgbaStr(rgb, 0));
       ctx.fillStyle = grad;
       ctx.beginPath();
