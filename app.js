@@ -92,8 +92,6 @@
       styleLbl: 'Musiikillinen tyyli',
       storyLbl: 'Tarina & tunnelma',
       durLbl: 'Kesto',
-      playPl: '▶ Soita soittolista',
-      activePl: '✓ Soittolista',
       openYt: 'Avaa YouTubessa ↗',
       plSoon: 'Soittolista tulossa',
       footer: '© 2027 Tommi Vänninen | Musiikki',
@@ -118,21 +116,6 @@
           'Sama Jokerit-henkinen kappale herää eloon neljänä erilaisena musiikillisena tulkintana — energisestä rave-trancesta ja areenarockista aina melodiseen tranceen ja juhlalliseen kuoroversioon. Tarjolla on sekä napakoita perus- että pitkäversioita.',
           'Pelipäivän odotusta, punakeltaista fiilistä ja oikean tunnelman hakemista ennen kiekon pudotusta. Tehty jokerikannattajalle kuunneltavaksi silloin, kun pelipäivä kutsuu — valitse alta juuri sen illan tunnelmaan sopiva versio.'
         ]
-      },
-      plInfo: {
-        pelTitle: 'Pelipäivä – Koko soittolista',
-        pelMob: 'Koko soittolista',
-        pelDesc: 'Kaikki Pelipäivä-kappaleen tyyliversiot peräkkäin samassa soittimessa. Voit vaihtaa versiota soittimen yläkulman listakuvakkeesta tai klikkaamalla yllä olevaa versiolistaa.',
-        pelInfo: 'Jokerit -kannattajaversiot',
-        pelDur: 'Kaikki versiot',
-        ncTitle: 'Night Courier – Koko soittolista',
-        ncMob: 'Koko soittolista (01–04)',
-        ncDesc: 'Kaikki neljä Night Courier -saagan osaa peräkkäin samassa soittimessa. Voit vaihtaa kappaletta soittimen yläkulman listakuvakkeesta tai klikkaamalla yllä olevaa kappalelistaa.',
-        ncInfo: 'Osat I–IV',
-        lnTitle: 'London Nights – Koko soittolista',
-        lnMob: 'Koko soittolista (01–10)',
-        lnDesc: 'Kaikki kymmenen London Nights -albumin kappaletta peräkkäin samassa soittimessa. Voit vaihtaa kappaletta soittimen yläkulman listakuvakkeesta tai klikkaamalla yllä olevaa kappalelistaa.',
-        lnInfo: 'Kappaleet 01–10'
       }
     },
     en: {
@@ -162,8 +145,6 @@
       styleLbl: 'Musical Style',
       storyLbl: 'Story & Mood',
       durLbl: 'Duration',
-      playPl: '▶ Play Playlist',
-      activePl: '✓ Playlist',
       openYt: 'Open on YouTube ↗',
       plSoon: 'Playlist Coming Soon',
       footer: '© 2027 Tommi Vänninen | Music',
@@ -188,21 +169,6 @@
           'One Finnish ice hockey game-day song for Jokerit Helsinki fans, reimagined in four distinct musical styles — from energetic rave trance and arena rock to melodic trance and a grand choir version, in both radio and extended edits.',
           'Game-day anticipation, red-and-yellow spirit, and getting into the right mood before puck drop. Made for Jokerit fans whenever matchday calls — pick the version below that fits the night.'
         ]
-      },
-      plInfo: {
-        pelTitle: 'Pelipäivä – Full Playlist',
-        pelMob: 'Full Playlist',
-        pelDesc: 'All stylistic versions of Pelipäivä back to back in the same player. Switch tracks using the playlist icon in the player corner or by clicking the version list above.',
-        pelInfo: 'Jokerit Fan Versions',
-        pelDur: 'All versions',
-        ncTitle: 'Night Courier – Full Playlist',
-        ncMob: 'Full Playlist (01–04)',
-        ncDesc: 'All four chapters of the Night Courier saga back to back in the same player. Switch tracks using the playlist icon in the player corner or by clicking the tracklist above.',
-        ncInfo: 'Parts I–IV',
-        lnTitle: 'London Nights – Full Playlist',
-        lnMob: 'Full Playlist (01–10)',
-        lnDesc: 'All ten tracks of the London Nights album back to back in the same player. Switch tracks using the playlist icon in the player corner or by clicking the tracklist above.',
-        lnInfo: 'Tracks 01–10'
       }
     }
   };
@@ -218,9 +184,6 @@
   let style = 'energinen';
   let edit = 'extended';
   let episode = 0;
-  let courierPlaylistMode = false;
-  let pelPlaylistMode = false;
-  let londonPlaylistMode = false;
   let londonIdx = 0;
 
   function put(id, value) {
@@ -240,52 +203,18 @@
     el.append(wrap, label);
   }
 
-  function extractPlaylistId(url) {
-    if (!url) return '';
-    try {
-      return new URL(url).searchParams.get('list') || '';
-    } catch (_) {
-      const m = String(url).match(/[?&]list=([^&]+)/);
-      return m ? decodeURIComponent(m[1]) : '';
-    }
-  }
-
-  function renderPlaylistButton(wrapId, url, emptyTitle, options) {
+  function renderPlaylistButton(wrapId, url, emptyTitle) {
     const wrap = $('#' + wrapId);
     if (!wrap) return;
     wrap.replaceChildren();
     if (url) {
-      const listId = extractPlaylistId(url);
-      if (options && options.btnId && listId) {
-        const row = document.createElement('div');
-        row.className = 'playlist-actions';
-        const isActive = Boolean(options.getActive && options.getActive());
-        const embedBtn = document.createElement('button');
-        embedBtn.type = 'button';
-        embedBtn.id = options.btnId;
-        embedBtn.className = 'playlist-embed-btn';
-        embedBtn.setAttribute('aria-pressed', String(isActive));
-        embedBtn.textContent = isActive ? T().activePl : T().playPl;
-        embedBtn.addEventListener('click', () => {
-          if (options.onToggle) options.onToggle();
-        });
-        const link = document.createElement('a');
-        link.className = 'playlist';
-        link.href = url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = T().openYt;
-        row.append(embedBtn, link);
-        wrap.append(row);
-      } else {
-        const link = document.createElement('a');
-        link.className = 'playlist';
-        link.href = url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = T().openYt;
-        wrap.append(link);
-      }
+      const link = document.createElement('a');
+      link.className = 'playlist';
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = T().openYt;
+      wrap.append(link);
     } else {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -302,21 +231,9 @@
     if (ver) {
       ver.textContent = String(settings.versio || '').replace(/-testi$/i, '');
     }
-    renderPlaylistButton('pel-playlist-wrap', settings.pel_soittolista, T().emptyPlPel, {
-      btnId: 'pel-playlist-embed-btn',
-      getActive: () => pelPlaylistMode,
-      onToggle: () => { pelPlaylistMode = !pelPlaylistMode; updatePel(); }
-    });
-    renderPlaylistButton('courier-playlist-wrap', settings.courier_soittolista, T().emptyPlCourier, {
-      btnId: 'courier-playlist-embed-btn',
-      getActive: () => courierPlaylistMode,
-      onToggle: () => { courierPlaylistMode = !courierPlaylistMode; updateCourier(); }
-    });
-    renderPlaylistButton('london-playlist-wrap', settings.london_soittolista, T().emptyPlLondon, {
-      btnId: 'london-playlist-embed-btn',
-      getActive: () => londonPlaylistMode,
-      onToggle: () => { londonPlaylistMode = !londonPlaylistMode; updateLondon(); }
-    });
+    renderPlaylistButton('pel-playlist-wrap', settings.pel_soittolista, T().emptyPlPel);
+    renderPlaylistButton('courier-playlist-wrap', settings.courier_soittolista, T().emptyPlCourier);
+    renderPlaylistButton('london-playlist-wrap', settings.london_soittolista, T().emptyPlLondon);
     put('courier-story-text', (lang === 'en' && settings.courier_tarina_en) ? settings.courier_tarina_en : (settings.courier_tarina || ''));
     put('london-story-text', (lang === 'en' && settings.london_tarina_en) ? settings.london_tarina_en : (settings.london_tarina || ''));
   }
@@ -384,38 +301,7 @@
     element.append(frame);
   }
 
-  function videoPlaylist(element, listId, title) {
-    const key = listId ? 'pl:' + listId : '';
-    const existing = element.querySelector('iframe');
-    if (listId && element.dataset.videoId === key && existing) {
-      existing.title = title;
-      return;
-    }
-    element.dataset.videoId = key;
-    element.replaceChildren();
-    if (!listId) return;
-    const frame = document.createElement('iframe');
-    frame.title = title;
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.allowFullscreen = true;
-    let inIframe = false;
-    try { inIframe = window.self !== window.top; } catch (_) { inIframe = true; }
-    if (inIframe) {
-      frame.src = playerUrl + '?list=' + encodeURIComponent(listId) + '&hl=' + encodeURIComponent(lang);
-    } else {
-      const originParam = (window.location.origin && window.location.origin !== 'null')
-        ? '&origin=' + encodeURIComponent(window.location.origin)
-        : '';
-      frame.src = 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(listId) + '&playsinline=1&enablejsapi=1&hl=' + encodeURIComponent(lang) + originParam;
-      frame.addEventListener('load', () => subscribeYtEvents(frame));
-    }
-    element.append(frame);
-  }
-
   function syncPelButtons() {
-    const listId = extractPlaylistId(settings.pel_soittolista);
-    const activePlaylist = Boolean(pelPlaylistMode && listId);
     $$('.pel-track-btn').forEach(btn => {
       const s = btn.dataset.pelStyle;
       const e = btn.dataset.pelEdit;
@@ -432,7 +318,7 @@
       }
       const durEl = btn.querySelector('.ln-dur');
       if (durEl) durEl.textContent = avail && item.time ? item.time : '—';
-      btn.setAttribute('aria-pressed', String(!activePlaylist && s === style && e === edit));
+      btn.setAttribute('aria-pressed', String(s === style && e === edit));
     });
   }
 
@@ -442,26 +328,6 @@
     if (!selected) return;
     if (selected[edit].available === false) edit = 'extended';
     syncPelButtons();
-    const listId = extractPlaylistId(settings.pel_soittolista);
-    const activePlaylist = Boolean(pelPlaylistMode && listId);
-    const embedBtn = $('#pel-playlist-embed-btn');
-    if (embedBtn) {
-      embedBtn.setAttribute('aria-pressed', String(activePlaylist));
-      embedBtn.textContent = activePlaylist ? T().activePl : T().playPl;
-    }
-    if (activePlaylist) {
-      putHeading('pel-title', PEL_ICONS.energinen, T().plInfo.pelTitle);
-      put('pel-mobile-heading', T().plInfo.pelMob);
-      put('pel-desc', T().plInfo.pelDesc);
-      put('pel-info', T().plInfo.pelInfo);
-      put('pel-genre', 'Trance / Rock / Choir');
-      put('pel-bpm', '139–150');
-      put('pel-duration', T().plInfo.pelDur);
-      waveSetTrackBpm(142);
-      waveSetPlaying(true);
-      videoPlaylist($('#pel-video'), listId, T().plInfo.pelTitle);
-      return;
-    }
     const track = selected[edit];
     const styleLabel = (lang === 'en' ? PEL_LABELS_EN[style] : PEL_LABELS[style]) || selected.name;
     const editLabel = edit === 'extended' ? T().extLbl : T().radioLbl;
@@ -483,8 +349,6 @@
     if (!courier[episode]) return;
     const track = courier[episode];
     if (!track) return;
-    const listId = extractPlaylistId(settings.courier_soittolista);
-    const activePlaylist = Boolean(courierPlaylistMode && listId);
     $$('[data-episode]').forEach(btn => {
       const idx = Number(btn.dataset.episode);
       const t = courier[idx];
@@ -494,26 +358,8 @@
         if (nEl) nEl.textContent = t.name + ' (' + (t.info || '') + ')';
         if (dEl) dEl.textContent = t.time || '';
       }
-      btn.setAttribute('aria-pressed', String(!activePlaylist && idx === episode));
+      btn.setAttribute('aria-pressed', String(idx === episode));
     });
-    const embedBtn = $('#courier-playlist-embed-btn');
-    if (embedBtn) {
-      embedBtn.setAttribute('aria-pressed', String(activePlaylist));
-      embedBtn.textContent = activePlaylist ? T().activePl : T().playPl;
-    }
-    if (activePlaylist) {
-      putHeading('courier-title', NC_ICON, T().plInfo.ncTitle);
-      put('courier-mobile-heading', T().plInfo.ncMob);
-      put('courier-desc', T().plInfo.ncDesc);
-      put('courier-info', T().plInfo.ncInfo);
-      put('courier-genre', 'Synthwave / Synth-Pop');
-      put('courier-bpm', '112–133');
-      put('courier-duration', '15:37');
-      waveSetTrackBpm(122);
-      waveSetPlaying(true);
-      videoPlaylist($('#courier-video'), listId, T().plInfo.ncTitle);
-      return;
-    }
     const num = String(episode + 1).padStart(2, '0');
     const partLabel = track.info || ('Part ' + (['I', 'II', 'III', 'IV'][episode] || (episode + 1)));
     putHeading('courier-title', NC_ICON, num + '. ' + track.name);
@@ -531,8 +377,6 @@
     if (!london[londonIdx]) return;
     const track = london[londonIdx];
     if (!track) return;
-    const listId = extractPlaylistId(settings.london_soittolista);
-    const activePlaylist = Boolean(londonPlaylistMode && listId);
     $$('[data-london]').forEach(btn => {
       const idx = Number(btn.dataset.london);
       const t = london[idx];
@@ -542,26 +386,8 @@
         if (nEl) nEl.textContent = t.name;
         if (dEl) dEl.textContent = t.time || '';
       }
-      btn.setAttribute('aria-pressed', String(!activePlaylist && idx === londonIdx));
+      btn.setAttribute('aria-pressed', String(idx === londonIdx));
     });
-    const embedBtn = $('#london-playlist-embed-btn');
-    if (embedBtn) {
-      embedBtn.setAttribute('aria-pressed', String(activePlaylist));
-      embedBtn.textContent = activePlaylist ? T().activePl : T().playPl;
-    }
-    if (activePlaylist) {
-      putHeading('london-title', LN_ICONS[0], T().plInfo.lnTitle);
-      put('london-mobile-heading', T().plInfo.lnMob);
-      put('london-desc', T().plInfo.lnDesc);
-      put('london-info', T().plInfo.lnInfo);
-      put('london-genre', 'British Folk & Pub Rock');
-      put('london-bpm', '90–112');
-      put('london-duration', '48:11');
-      waveSetTrackBpm(105);
-      waveSetPlaying(true);
-      videoPlaylist($('#london-video'), listId, T().plInfo.lnTitle);
-      return;
-    }
     const num = String(londonIdx + 1).padStart(2, '0');
     putHeading('london-title', LN_ICONS[londonIdx] || LN_ICONS[4], num + '. ' + track.name);
     put('london-mobile-heading', num + ' · ' + track.name);
@@ -641,14 +467,12 @@
       if (btn.disabled) return;
       const nextS = btn.dataset.pelStyle;
       const nextE = btn.dataset.pelEdit;
-      pelPlaylistMode = false;
       style = nextS;
       edit = nextE;
       updatePel(true);
     });
   });
   function stepPel(delta) {
-    pelPlaylistMode = false;
     const order = [
       ['energinen', 'radio'], ['rokkaava', 'radio'], ['melodinen', 'radio'], ['lumoava', 'radio'],
       ['energinen', 'extended'], ['rokkaava', 'extended'], ['melodinen', 'extended'], ['lumoava', 'extended']
@@ -666,18 +490,15 @@
   $$('[data-episode]').forEach(button => {
     button.addEventListener('click', () => {
       const next = Number(button.dataset.episode);
-      courierPlaylistMode = false;
       episode = next;
       updateCourier(true);
     });
   });
   $('#nc-prev')?.addEventListener('click', () => {
-    courierPlaylistMode = false;
     episode = (episode - 1 + courier.length) % courier.length;
     updateCourier(true);
   });
   $('#nc-next')?.addEventListener('click', () => {
-    courierPlaylistMode = false;
     episode = (episode + 1) % courier.length;
     updateCourier(true);
   });
@@ -685,18 +506,15 @@
   $$('[data-london]').forEach(button => {
     button.addEventListener('click', () => {
       const next = Number(button.dataset.london);
-      londonPlaylistMode = false;
       londonIdx = next;
       updateLondon(true);
     });
   });
   $('#ln-prev')?.addEventListener('click', () => {
-    londonPlaylistMode = false;
     londonIdx = (londonIdx - 1 + london.length) % london.length;
     updateLondon(true);
   });
   $('#ln-next')?.addEventListener('click', () => {
-    londonPlaylistMode = false;
     londonIdx = (londonIdx + 1) % london.length;
     updateLondon(true);
   });
@@ -777,13 +595,13 @@
 
   function syncMobileDesc() {
     const selectedPel = pel[style];
-    if (selectedPel && !pelPlaylistMode) {
+    if (selectedPel) {
       const pelTxt = (lang === 'en' && selectedPel.textEn) ? selectedPel.textEn : selectedPel.text;
       const pelMob = (lang === 'en' && selectedPel.mobileEn) ? selectedPel.mobileEn : (lang === 'en' ? pelTxt : (selectedPel.mobile || selectedPel.text));
       put('pel-desc', isMobileLayout() ? pelMob : pelTxt);
     }
     const selectedLn = london[londonIdx];
-    if (selectedLn && !londonPlaylistMode) {
+    if (selectedLn) {
       const lnTxt = (lang === 'en' && selectedLn.textEn) ? selectedLn.textEn : selectedLn.text;
       const lnMob = (lang === 'en' && selectedLn.mobileEn) ? selectedLn.mobileEn : (lang === 'en' ? lnTxt : (selectedLn.mobile || selectedLn.text));
       put('london-desc', isMobileLayout() ? lnMob : lnTxt);
@@ -832,7 +650,6 @@
 
   function advanceNextTrack() {
     if (album === 'london') {
-      if (londonPlaylistMode) return false;
       for (let i = londonIdx + 1; i < london.length; i++) {
         if (london[i] && london[i].videoId) {
           londonIdx = i;
@@ -843,7 +660,6 @@
       return false;
     }
     if (album === 'courier') {
-      if (courierPlaylistMode) return false;
       for (let i = episode + 1; i < courier.length; i++) {
         if (courier[i] && courier[i].videoId) {
           episode = i;
@@ -854,7 +670,6 @@
       return false;
     }
     if (album === 'pelipaiva') {
-      if (pelPlaylistMode) return false;
       const order = [
         ['energinen', 'radio'], ['rokkaava', 'radio'], ['melodinen', 'radio'], ['lumoava', 'radio'],
         ['energinen', 'extended'], ['rokkaava', 'extended'], ['melodinen', 'extended'], ['lumoava', 'extended']
