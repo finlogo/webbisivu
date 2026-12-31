@@ -334,7 +334,8 @@
     if (key && element.dataset.videoId === key && existing) {
       if (autoplay && existing.dataset.ytApi === '1' && existing.contentWindow) {
         try {
-          existing.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), 'https://www.youtube.com');
+          const cmd = waveIsPlaying ? 'pauseVideo' : 'playVideo';
+          existing.contentWindow.postMessage(JSON.stringify({ event: 'command', func: cmd, args: [] }), 'https://www.youtube.com');
         } catch (_) {}
       }
       return;
@@ -805,7 +806,7 @@
     return (isFinite(v) && v >= 40 && v <= 220) ? v : 100;
   }
   function waveSetTrackBpm(raw) { waveTrackBpm = parseBpmValue(raw); }
-  function waveSetPlaying(playing) { waveIsPlaying = Boolean(playing); }
+  function waveSetPlaying(playing) { waveIsPlaying = Boolean(playing); if (root) root.classList.toggle('is-playing', waveIsPlaying); }
 
   function subscribeYtEvents(frame) {
     const ping = () => {

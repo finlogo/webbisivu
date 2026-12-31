@@ -1404,10 +1404,14 @@ html, body {
   }
   #tommi-music .ln-track-btn[aria-pressed="true"] .ln-name::before,
   #tommi-music .pel-track-btn[aria-pressed="true"] .ln-name::before {
-    content: "▶ ";
-    font-size: 10px;
-    vertical-align: 1px;
-    margin-right: 3px;
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 9px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
   #tommi-music [data-panel="london"] .ln-track-btn[aria-pressed="true"] .ln-name::before {
     color: var(--uk-highlight);
@@ -1648,10 +1652,14 @@ html, body {
 @container (max-width: 500px) {
   #tommi-music .ln-track-btn[aria-pressed="true"] .ln-name::before,
   #tommi-music .pel-track-btn[aria-pressed="true"] .ln-name::before {
-    content: "▶ ";
-    font-size: 9px;
-    vertical-align: 1px;
-    margin-right: 3px;
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 8px;
+    margin-right: 5px;
+    vertical-align: -0.5px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
   #tommi-music [data-panel="london"] .ln-track-btn[aria-pressed="true"] .ln-name::before {
     color: var(--uk-highlight);
@@ -1661,5 +1669,31 @@ html, body {
   }
   #tommi-music [data-panel="pelipaiva"] .pel-track-btn[aria-pressed="true"] .ln-name::before {
     color: var(--jok-yellow);
+  }
+}
+
+/* v0.96.15: PC-yläpalkin kohdistus .shell-leveyteen (938px) + puhdas CSS Pause-ikoni (❚❚) kun kappale soi */
+@container (min-width: 501px) {
+  #tommi-music header {
+    max-width: 938px;
+    margin: 0 auto;
+  }
+}
+#tommi-music.is-playing .ln-track-btn[aria-pressed="true"] .ln-name::before,
+#tommi-music.is-playing .pel-track-btn[aria-pressed="true"] .ln-name::before {
+  width: 7px;
+  height: 9px;
+  background: transparent;
+  clip-path: none;
+  border-left: 2.5px solid currentColor;
+  border-right: 2.5px solid currentColor;
+}
+@container (max-width: 500px) {
+  #tommi-music.is-playing .ln-track-btn[aria-pressed="true"] .ln-name::before,
+  #tommi-music.is-playing .pel-track-btn[aria-pressed="true"] .ln-name::before {
+    width: 6px;
+    height: 8px;
+    border-left: 2px solid currentColor;
+    border-right: 2px solid currentColor;
   }
 }
