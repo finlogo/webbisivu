@@ -827,8 +827,55 @@
     setTimeout(ping, 2500);
   }
 
+  let ytLastState = -1;
+  let ytLastAdvanceTs = 0;
+
+  function advanceNextTrack() {
+    if (album === 'london') {
+      if (londonPlaylistMode) return false;
+      for (let i = londonIdx + 1; i < london.length; i++) {
+        if (london[i] && london[i].videoId) {
+          londonIdx = i;
+          updateLondon(true);
+          return true;
+        }
+      }
+      return false;
+    }
+    if (album === 'courier') {
+      if (courierPlaylistMode) return false;
+      for (let i = episode + 1; i < courier.length; i++) {
+        if (courier[i] && courier[i].videoId) {
+          episode = i;
+          updateCourier(true);
+          return true;
+        }
+      }
+      return false;
+    }
+    if (album === 'pelipaiva') {
+      if (pelPlaylistMode) return false;
+      const order = [
+        ['energinen', 'radio'], ['rokkaava', 'radio'], ['melodinen', 'radio'], ['lumoava', 'radio'],
+        ['energinen', 'extended'], ['rokkaava', 'extended'], ['melodinen', 'extended'], ['lumoava', 'extended']
+      ].filter(([s, e]) => pel[s] && pel[s][e] && pel[s][e].available !== false && pel[s][e].id);
+      const i = order.findIndex(([s, e]) => s === style && e === edit);
+      if (i >= 0 && i + 1 < order.length) {
+        style = order[i + 1][0];
+        edit = order[i + 1][1];
+        updatePel(true);
+        return true;
+      }
+      return false;
+    }
+    return false;
+  }
+
   window.addEventListener('message', event => {
     if (event.origin !== 'https://www.youtube.com' && event.origin !== 'https://www.youtube-nocookie.com') return;
+    const activeSel = album === 'pelipaiva' ? '#pel-video iframe' : (album === 'london' ? '#london-video iframe' : '#courier-video iframe');
+    const activeFrame = $(activeSel);
+    if (activeFrame && activeFrame.contentWindow && event.source !== activeFrame.contentWindow) return;
     let msg = event.data;
     if (typeof msg === 'string') {
       try { msg = JSON.parse(msg); } catch (_) { return; }
@@ -837,8 +884,20 @@
     let state = null;
     if (msg.event === 'onStateChange' && typeof msg.info === 'number') state = msg.info;
     else if (msg.event === 'infoDelivery' && msg.info && typeof msg.info.playerState === 'number') state = msg.info.playerState;
-    if (state === 1) waveSetPlaying(true);
-    else if (state === 0 || state === 2 || state === -1) waveSetPlaying(false);
+    if (state === null) return;
+    const prevState = ytLastState;
+    ytLastState = state;
+    if (state === 1) {
+      waveSetPlaying(true);
+    } else if (state === 0) {
+      waveSetPlaying(false);
+      const now = Date.now();
+      if (prevState !== 0 && (now - ytLastAdvanceTs) > 1200) {
+        if (advanceNextTrack()) ytLastAdvanceTs = now;
+      }
+    } else if (state === 2 || state === -1) {
+      waveSetPlaying(false);
+    }
   });
 
   let studioTargetAlbum = album;
