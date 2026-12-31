@@ -180,11 +180,59 @@
   const courier = [];
   const london = [];
 
-  let album = 'london';
+  const ALBUM_HASH = {
+    london: 'london-nights',
+    courier: 'night-courier',
+    pelipaiva: 'jokerit'
+  };
+  const ALBUM_ALIASES = {
+    'london': 'london',
+    'london-nights': 'london',
+    'londonnights': 'london',
+    'courier': 'courier',
+    'night-courier': 'courier',
+    'nightcourier': 'courier',
+    'jokerit': 'pelipaiva',
+    'pelipaiva': 'pelipaiva',
+    'pelipäivä': 'pelipaiva'
+  };
+
+  function resolveAlbumFromUrl() {
+    try {
+      const rawHash = decodeURIComponent(window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+      if (rawHash && ALBUM_ALIASES[rawHash]) return ALBUM_ALIASES[rawHash];
+      const qp = new URLSearchParams(window.location.search);
+      const rawParam = (qp.get('album') || qp.get('tab') || '').trim().toLowerCase();
+      if (rawParam && ALBUM_ALIASES[rawParam]) return ALBUM_ALIASES[rawParam];
+    } catch (_) {}
+    return null;
+  }
+
+  function syncUrlHash(activeAlbum) {
+    const slug = ALBUM_HASH[activeAlbum];
+    if (!slug) return;
+    try {
+      const nextHash = '#' + slug;
+      if (window.location.hash !== nextHash && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
+      }
+    } catch (_) {}
+  }
+
+  let album = resolveAlbumFromUrl() || 'london';
   let style = 'energinen';
   let edit = 'extended';
   let episode = 0;
   let londonIdx = 0;
+
+  if (album !== 'london') {
+    $$('[data-album]').forEach(button => {
+      button.setAttribute('aria-selected', String(button.dataset.album === album));
+    });
+    $$('[data-panel]').forEach(panel => {
+      panel.hidden = panel.dataset.panel !== album;
+    });
+  }
 
   function put(id, value) {
     const el = $('#' + id);
@@ -402,10 +450,11 @@
     video($('#london-video'), track.videoId || '', num + '. ' + track.name, Boolean(autoplay));
   }
 
-  function selectAlbum(next) {
-    if (album === next) return;
+  function selectAlbum(next, skipHash) {
+    if (!ALBUM_HASH[next] || album === next) return;
     const previous = album;
     album = next;
+    if (!skipHash) syncUrlHash(album);
     studioSetAlbum(album);
     $$('[data-album]').forEach(button => {
       button.setAttribute('aria-selected', String(button.dataset.album === album));
@@ -448,8 +497,9 @@
       }
 
       applyLanguage();
-      $('#pel-video').replaceChildren();
-      $('#courier-video').replaceChildren();
+      if (album !== 'pelipaiva') $('#pel-video').replaceChildren();
+      if (album !== 'courier') $('#courier-video').replaceChildren();
+      if (album !== 'london') $('#london-video').replaceChildren();
       if (album === 'pelipaiva') updatePel();
       else if (album === 'london') updateLondon();
       else updateCourier();
@@ -460,6 +510,11 @@
 
   $$('[data-album]').forEach(button => {
     button.addEventListener('click', () => selectAlbum(button.dataset.album));
+  });
+
+  window.addEventListener('hashchange', () => {
+    const next = resolveAlbumFromUrl();
+    if (next && next !== album) selectAlbum(next, true);
   });
 
   $$('.pel-track-btn').forEach(btn => {
