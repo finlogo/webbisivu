@@ -109,7 +109,7 @@
           'Elokuvallinen tarina kulkee auringonlaskusta sateisten katujen kiihkeään sykkeeseen ja yön pimeiden tuntien sekä aamunkoiton jännityksen kautta auringonnousun maaliin. Neljä kappaletta. Yksi yö. Yksi matka.'
         ],
         london: [
-          'Kantavana ideana on tarinankerronta, jota tukee brittiläinen musiikkityyli eri vivahteineen. Levy yhdistelee pubimusiikkia, folk-rockia, skiffleä ja country-Americanaa. Menevät pubiraidat ja kiireettömämmät tarinabiisit vuorottelevat, ja yhteinen akustinen bändisoundi sekä lämmin baritonilaulu sitovat kokonaisuuden yhteen.',
+          'Tarinavetoinen kokonaisuus yhdistelee brittiläisen pubimusiikin ja folk-rockin sävyjä. Vauhdikkaat pubiraidat ja rauhallisemmat tarinabiisit vuorottelevat, ja yhtenäinen akustinen bändisoundi sekä lämmin baritonilaulu sitovat levyn yhteen.',
           'Kolmen ystävän pitkän viikonlopun jalkapallomatkoista on kasvanut vuosien mittaan oma perinteensä. Kymmenen tarinaa Lontoosta ja sen ympäristöstä – stadioneista, pubeista, nähtävyyksistä, kulttuurista ja kaikesta siitä, mitä matkan varrelle sattuu.'
         ],
         pelipaiva: [
@@ -162,7 +162,7 @@
           'A cinematic journey from sunset into rain-slicked city streets, through the dark hours of a harbor blackout and pre-dawn tension, all the way to the sunrise finish line. Four tracks. One night. One journey.'
         ],
         london: [
-          'Built around storytelling supported by British musical traditions in all their shades. The album blends pub music, folk-rock, skiffle, and country-Americana — upbeat pub anthems alternate with unhurried story songs, tied together by an acoustic band sound and a warm baritone vocal.',
+          'A story-driven album blending shades of British pub music and folk-rock. Upbeat pub tracks alternate with unhurried story songs, tied together by a cohesive acoustic band sound and a warm baritone vocal.',
           'Three friends\' long-weekend football trips have grown into a lasting tradition over the years. Ten stories from London and beyond — stadiums, pubs, sights, culture, and everything that happens along the way.'
         ],
         pelipaiva: [
