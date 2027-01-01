@@ -1,12 +1,12 @@
 {
   "settings": {
-    "versio": "v0.97.10",
+    "versio": "v0.97.11",
     "pvm": "1.1.2027",
     "pel_soittolista": "https://www.youtube.com/playlist?list=PLZZB9dkx7LwY",
     "courier_soittolista": "https://www.youtube.com/playlist?list=PLApRUPya0x1Q",
     "courier_tarina": "Tulossa myöhemmin.",
     "courier_tarina_en": "Coming later.",
-    "london_soittolista": "",
+    "london_soittolista": "https://www.youtube.com/playlist?list=PLAJYW_NA_1mk",
     "london_tarina": "Lähes kaksi vuosikymmentä reissuja, kymmeniä otteluita, yli 20 brittiseuraa ja toistakymmentä stadionia – niin nykyisiä kuin jo purettuja legendoja. Albumi kulkee perjantain saapumisesta maanantain kotimatkaan ja kokoaa matkojen muistot yhteen (10 kappaletta, kokonaiskesto 50:29).",
     "london_tarina_en": "Nearly two decades of trips, dozens of matches, over 20 British clubs, and more than a dozen stadiums — both living grounds and lost legends. Following the journey from Friday arrival to Monday's flight home, the album gathers those memories into one record (10 tracks, total runtime 50:29)."
   },
